@@ -61,3 +61,4 @@
     .banner img { object-position: 67% 66%; }
     .banner a { padding: 7px 11px; font-size: .78rem; min-height: 34px; }
 }
+.demoNote { margin-bottom: 8px; color: var(--text-secondary); font-size: .75rem; }

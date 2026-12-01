@@ -3,9 +3,14 @@
 import { useEffect, useState } from 'react';
 import PropertyCard from '@/components/PropertyCard';
 import { api } from '@/lib/api-client';
+import { properties } from '@/lib/data';
 import styles from './page.module.css';
 
 type Listing = { id: string; title?: string; address?: string; images?: string[] };
+
+const examples = ['Appartement', 'Villa', 'Terrain']
+    .map(type => properties.find(property => property.type === type))
+    .filter((property): property is (typeof properties)[number] => property !== undefined);
 
 export default function HomeListings() {
     const [listings, setListings] = useState<Listing[] | null>(null);
@@ -29,10 +34,19 @@ export default function HomeListings() {
         return () => { active = false; };
     }, []);
 
+    if (unavailable) {
+        return <>
+            <p className={styles.demoNote} role="status">Catalogue indisponible · Exemples de présentation</p>
+            <div className={styles.listings}>
+                {examples.map(property => <PropertyCard key={property.id} property={property} />)}
+            </div>
+        </>;
+    }
+
     if (!listings?.length) {
         return <p className={styles.listingStatus} role="status">
-            {listings === null ? 'Chargement des annonces…' : unavailable
-                ? 'Les annonces sont momentanément indisponibles.' : 'Aucune annonce à vendre pour le moment.'}
+            {listings === null ? 'Chargement des annonces…' :
+                'Aucune annonce à vendre pour le moment.'}
         </p>;
     }
 
