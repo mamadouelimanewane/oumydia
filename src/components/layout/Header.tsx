@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import Brand from './Brand';
 import styles from './Header.module.css';
 import { useLanguage } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
-import { ChevronDown, Globe, Home, Menu } from 'lucide-react';
+import { Bell, ChevronDown, Globe, Menu } from 'lucide-react';
 
 export default function Header() {
     const { language, setLanguage, t } = useLanguage();
@@ -17,7 +18,7 @@ export default function Header() {
     return (
         <header className={styles.header}>
             <div className={styles.container}>
-                <Link href="/" className={styles.logo}><Home size={23} aria-hidden="true" /> Noor Immo</Link>
+                <Brand className={styles.logo} />
                 <nav className={styles.quick} aria-label="Navigation principale">
                     <Link href="/search">{t.buy}</Link>
                     <Link href="/search?filter=rent">{t.rent}</Link>
@@ -25,6 +26,7 @@ export default function Header() {
                 </nav>
                 <div className={styles.actions}>
                     <Link href="/dashboard" className={styles.account}>Mon espace</Link>
+                    <Link href={isAuthenticated ? "/rent/manager/inbox" : "/login"} className={styles.inbox} aria-label={isAuthenticated ? "Messagerie" : "Se connecter pour accéder à la messagerie"}><Bell size={23} aria-hidden="true" /></Link>
                     <details className={styles.menu}>
                         <summary aria-label="Menu"><Menu size={21} aria-hidden="true" /></summary>
                         <div className={styles.panel} onClick={event => {

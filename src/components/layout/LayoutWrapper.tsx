@@ -3,17 +3,20 @@
 import { usePathname } from 'next/navigation';
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import MobileNav from './MobileNav';
 import WorkspaceLayout from './WorkspaceLayout';
 import DiwaanBot from "@/components/DiwaanBot";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     if (pathname === '/') {
-        return <><Header key={pathname} />{children}<Footer /></>;
+        return <><Header key={pathname} />{children}<Footer /><MobileNav pathname={pathname} /></>;
     }
     if (pathname && (pathname === '/dashboard' || pathname.startsWith('/dashboard/') || pathname.startsWith('/agency/') || pathname === '/rent/manager' || pathname.startsWith('/rent/manager/'))) {
         return <WorkspaceLayout pathname={pathname}>{children}</WorkspaceLayout>;
     }
+
+    if (pathname?.startsWith('/homes/')) return <main>{children}</main>;
 
     // Hide public header/footer on admin routes and login page
     const isAdminOrLogin = pathname?.startsWith('/admin') || pathname?.startsWith('/login');
@@ -24,6 +27,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
             <main>{children}</main>
             {!isAdminOrLogin && <Footer />}
             {!isAdminOrLogin && <DiwaanBot />}
+            {!isAdminOrLogin && pathname && <MobileNav pathname={pathname} />}
         </>
     );
 }

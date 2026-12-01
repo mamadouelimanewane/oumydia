@@ -1,67 +1,74 @@
 'use client';
 
-import { Heart } from 'lucide-react';
+import { Bath, Bed, Check, Heart, MapPin, Maximize } from 'lucide-react';
 import Link from 'next/link';
 import { useFavorites } from '@/context/FavoritesContext';
 import styles from './PropertyCard.module.css';
 
+const typeLabels: Record<string, string> = {
+    APARTMENT: 'Appartement', HOUSE: 'Maison', VILLA: 'Villa',
+    LAND: 'Terrain', STUDIO: 'Studio', COMMERCIAL: 'Local commercial',
+};
+
 interface PropertyData {
     id: string;
+    title?: string;
+    address?: string;
+    city?: string;
+    neighborhood?: string;
     imageUrl?: string;
     images?: string[];
-    price: number;
+    price?: number;
+    pricePerMonth?: number;
+    transactionType?: string;
+    listingType?: string;
     beds?: number;
     bedrooms?: number;
     baths?: number;
     bathrooms?: number;
     sqft?: number;
     surface?: number;
-    address: string;
-    city: string;
-    type: string;
+    type?: string;
+    verified?: boolean;
 }
 
-interface PropertyCardProps {
-    property: PropertyData | any; // Allow any to be safe during migration
-}
-
-export default function PropertyCard({ property }: PropertyCardProps) {
+export default function PropertyCard({ property }: { property: PropertyData }) {
     const { isFavorite, toggleFavorite } = useFavorites();
     const favorite = isFavorite(property.id);
-
-    // Compatibilité entre les données statiques (lib/data) et la BD (Prisma)
-    const imageUrl = property.imageUrl || (property.images && property.images.length > 0 ? property.images[0] : '/placeholder.jpg'); // Fallback image needed?
-    const beds = property.beds || property.bedrooms || 0;
-    const baths = property.baths || property.bathrooms || 0;
-    const surface = property.sqft || property.surface || 0;
+    const image = property.imageUrl || property.images?.[0] || '/property-placeholder.svg';
+    const title = property.title || (property.type && (typeLabels[property.type] || property.type)) || 'Bien immobilier';
+    const location = [property.neighborhood || property.address, property.city].filter(Boolean).join(', ');
+    const price = property.pricePerMonth ?? property.price;
+    const stats = [
+        { icon: Bed, label: 'chambres', value: property.bedrooms ?? property.beds },
+        { icon: Bath, label: 'salles d’eau', value: property.bathrooms ?? property.baths },
+        { icon: Maximize, label: 'surface', value: property.surface ?? property.sqft, unit: ' m²' },
+    ];
 
     return (
-        <div className={styles.card}>
-            <div className={styles.imageContainer}>
-                <img src={imageUrl} alt={property.address} className={styles.image} />
-                <button
-                    className={`${styles.favoriteBtn} ${favorite ? styles.active : ''}`}
-                    onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        toggleFavorite(property.id);
-                    }}
-                >
-                    <Heart size={20} fill={favorite ? 'currentColor' : 'none'} />
-                </button>
-                <div className={styles.badge}>{property.type?.toUpperCase()}</div>
-            </div>
-            <Link href={`/homes/${property.id}`}>
+        <article className={styles.card}>
+            <Link href={'/homes/' + property.id} className={styles.link}>
+                <div className={styles.imageContainer}>
+                    <img src={image} alt="" loading="lazy" className={styles.image} />
+                    {property.verified && <span className={styles.badge}><Check size={13} aria-hidden="true" /> Vérifié</span>}
+                </div>
                 <div className={styles.content}>
-                    <div className={styles.price}>{property.price?.toLocaleString()} FCFA</div>
+                    {price != null && <p className={styles.price}>{price.toLocaleString('fr-FR')} FCFA
+                        {(property.transactionType === 'RENT' || property.listingType === 'rent') && <small> / mois</small>}
+                    </p>}
+                    <p className={styles.title}>{title}</p>
+                    {location && <p className={styles.address}><MapPin size={15} aria-hidden="true" />{location}</p>}
                     <div className={styles.stats}>
-                        {beds} ch | {baths} sdb | {surface} m²
-                    </div>
-                    <div className={styles.address}>
-                        {property.address}, {property.city}
+                        {stats.map(({ icon: Icon, label, value, unit }) => value != null && <span key={label} aria-label={label + ' : ' + value + (unit || '')}>
+                            <Icon size={16} aria-hidden="true" />{value}{unit}
+                        </span>)}
                     </div>
                 </div>
             </Link>
-        </div>
+            <button className={styles.favorite} type="button" aria-pressed={favorite}
+                aria-label={favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'} onClick={() => toggleFavorite(property.id)}>
+                <Heart size={19} fill={favorite ? 'currentColor' : 'none'} aria-hidden="true" />
+            </button>
+        </article>
     );
 }

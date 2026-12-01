@@ -8,6 +8,7 @@ import { Plane } from 'lucide-react';
 
 interface FlyoverMapProps {
     zoom: number;
+    height?: number;
     center: [number, number];
 }
 
@@ -42,11 +43,11 @@ function FlyoverController() {
     return null;
 }
 
-export default function FlyoverMap({ center, zoom }: FlyoverMapProps) {
+export default function FlyoverMap({ center, zoom, height = 400 }: FlyoverMapProps) {
     const [isFlying, setIsFlying] = useState(false);
 
     return (
-        <div style={{ position: 'relative', height: '400px', width: '100%', borderRadius: '12px', overflow: 'hidden' }}>
+        <div style={{ position: 'relative', height, width: '100%', borderRadius: '12px', overflow: 'hidden' }}>
             <MapContainer center={center} zoom={zoom} style={{ height: '100%', width: '100%' }} zoomControl={false}>
                 <TileLayer
                     // Using Satellite style tiles (ESRI World Imagery) for "Flyover" feel
