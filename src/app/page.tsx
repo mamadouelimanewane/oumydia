@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Bot, Coins, Construction, Home, Key, Search, SlidersHorizontal, Trees } from 'lucide-react';
+import { ArrowRight, BookOpen, Bot, Coins, Construction, Home, Key, Search, SlidersHorizontal, Trees, Users } from 'lucide-react';
 import HomeHighlights from './HomeHighlights';
 import HomeListings from './HomeListings';
 import styles from './page.module.css';
@@ -13,6 +13,7 @@ const paths = [
     { label: 'Terrain', href: '/search?type=LAND', icon: Trees },
     { label: 'Guides', href: '/guides', icon: BookOpen },
     { label: 'Assistant IA', href: '/legal-assistant', icon: Bot },
+    { label: 'Agents', href: '/agents', icon: Users },
 ];
 
 export default function HomePage() {
