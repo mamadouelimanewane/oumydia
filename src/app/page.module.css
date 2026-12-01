@@ -12,7 +12,7 @@
 .search input:focus-visible { outline-offset: -3px; }
 .search button { display: grid; place-items: center; flex: 0 0 55px; min-height: 49px; border: 0; border-radius: 12px; background: var(--accent); color: var(--text-primary); }
 .search button:focus-visible { outline-offset: -4px; }
-.shortcuts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: -36px 0 23px; position: relative; }
+.shortcuts { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin: -36px 0 23px; position: relative; }
 .shortcuts a { display: grid; justify-items: center; align-content: center; gap: 7px; min-height: 81px; padding: 8px 2px; border: 1px solid var(--border); border-radius: 13px; background: var(--card); box-shadow: var(--shadow-md); font-weight: 750; font-size: clamp(.65rem, 2.35vw, .95rem); }
 .shortcuts a:hover { background: var(--warm-surface); }
 .shortcuts svg { fill: var(--accent); stroke: var(--nav-deep); }
@@ -62,3 +62,18 @@
     .banner a { padding: 7px 11px; font-size: .78rem; min-height: 34px; }
 }
 .demoNote { margin-bottom: 8px; color: var(--text-secondary); font-size: .75rem; }
+
+@media (max-width: 740px) {
+    .shortcuts { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    .shortcuts a { grid-column: span 2; }
+    .shortcuts a:nth-child(n+6) {
+        grid-column: span 5;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: .78rem;
+    }
+    .shortcuts a:nth-child(n+6) svg { width: 22px; height: 22px; }
+}
