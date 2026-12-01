@@ -3,10 +3,10 @@ import Link from 'next/link';
 export default function DownPaymentAssistancePage() {
     return (
         <div className="container" style={{ padding: '60px 24px', maxWidth: '800px' }}>
-            <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '24px', color: '#006AFF' }}>Aide à l'Apport Personnel</h1>
+            <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '24px', color: 'var(--primary)' }}>Aide à l'Apport Personnel</h1>
             <p style={{ fontSize: '18px', lineHeight: 1.6, color: '#666', marginBottom: '40px' }}>
                 L'achat d'une maison est un grand pas, et constituer un apport personnel peut être difficile.
-                Diwaan s'associe à des organismes pour vous aider à franchir cette étape.
+                Noor Immo s'associe à des organismes pour vous aider à franchir cette étape.
             </p>
 
             <div style={{ display: 'grid', gap: '30px' }}>

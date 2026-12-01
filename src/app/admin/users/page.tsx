@@ -60,10 +60,10 @@ export default function UsersPage() {
     return (
         <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B' }}>Utilisateurs ({users.length})</h1>
+                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Utilisateurs ({users.length})</h1>
                 <button
                     onClick={() => setShowAddModal(true)}
-                    style={{ background: '#006AFF', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
+                    style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
                 >
                     + Nouvel Utilisateur
                 </button>
@@ -87,7 +87,7 @@ export default function UsersPage() {
                         <tbody>
                             {users.map((user) => (
                                 <tr key={user.id} style={{ borderBottom: '1px solid #f9f9f9', fontSize: '14px' }}>
-                                    <td style={{ padding: '16px', fontWeight: 'bold', color: '#1B254B' }}>{user.name}</td>
+                                    <td style={{ padding: '16px', fontWeight: 'bold', color: 'var(--text-primary)' }}>{user.name}</td>
                                     <td style={{ padding: '16px', color: '#666' }}>{user.email}</td>
                                     <td style={{ padding: '16px' }}>
                                         <span style={{
@@ -144,7 +144,7 @@ export default function UsersPage() {
             {showAddModal && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '500px', maxWidth: '90%' }}>
-                        <h2 style={{ marginBottom: '24px', color: '#1B254B' }}>Ajouter un utilisateur</h2>
+                        <h2 style={{ marginBottom: '24px', color: 'var(--text-primary)' }}>Ajouter un utilisateur</h2>
                         <form onSubmit={(e) => { e.preventDefault(); alert('Utilisateur ajouté!'); setShowAddModal(false); }}>
                             <div style={{ marginBottom: '16px' }}>
                                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold', color: '#666' }}>Nom complet</label>
@@ -164,7 +164,7 @@ export default function UsersPage() {
                             </div>
                             <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
                                 <button type="button" onClick={() => setShowAddModal(false)} style={{ flex: 1, padding: '12px', background: '#eee', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Annuler</button>
-                                <button type="submit" style={{ flex: 1, padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Ajouter</button>
+                                <button type="submit" style={{ flex: 1, padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Ajouter</button>
                             </div>
                         </form>
                     </div>
@@ -175,7 +175,7 @@ export default function UsersPage() {
             {showEditModal && selectedUser && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '500px', maxWidth: '90%' }}>
-                        <h2 style={{ marginBottom: '24px', color: '#1B254B' }}>Modifier l'utilisateur</h2>
+                        <h2 style={{ marginBottom: '24px', color: 'var(--text-primary)' }}>Modifier l'utilisateur</h2>
                         <form onSubmit={(e) => { e.preventDefault(); alert('Utilisateur modifié!'); setShowEditModal(false); }}>
                             <div style={{ marginBottom: '16px' }}>
                                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold', color: '#666' }}>Nom</label>
@@ -202,7 +202,7 @@ export default function UsersPage() {
                             </div>
                             <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
                                 <button type="button" onClick={() => setShowEditModal(false)} style={{ flex: 1, padding: '12px', background: '#eee', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Annuler</button>
-                                <button type="submit" style={{ flex: 1, padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Enregistrer</button>
+                                <button type="submit" style={{ flex: 1, padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Enregistrer</button>
                             </div>
                         </form>
                     </div>

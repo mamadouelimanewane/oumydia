@@ -7,20 +7,20 @@ export default function GuideAcheteurPage() {
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 24px' }}>
             {/* Breadcrumb */}
             <div style={{ marginBottom: '30px', fontSize: '14px', color: '#666' }}>
-                <Link href="/guides" style={{ color: '#006AFF' }}>← Retour aux guides</Link>
+                <Link href="/guides" style={{ color: 'var(--primary)' }}>← Retour aux guides</Link>
             </div>
 
             {/* Header */}
             <div style={{ marginBottom: '40px', textAlign: 'center' }}>
                 <div style={{ fontSize: '64px', marginBottom: '20px' }}>🏠</div>
-                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px' }}>
+                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>
                     Guide Complet de l'Acheteur Immobilier
                 </h1>
                 <p style={{ fontSize: '18px', color: '#666', lineHeight: '1.6' }}>
                     Tout ce que vous devez savoir pour acheter votre propriété au Sénégal en toute sécurité
                 </p>
                 <div style={{ marginTop: '20px', display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                    <span style={{ padding: '6px 16px', background: '#E6F2FF', color: '#006AFF', borderRadius: '20px', fontSize: '14px', fontWeight: '500' }}>
+                    <span style={{ padding: '6px 16px', background: 'var(--muted)', color: 'var(--primary)', borderRadius: '20px', fontSize: '14px', fontWeight: '500' }}>
                         ⏱️  Temps de lecture : 15 min
                     </span>
                     <span style={{ padding: '6px 16px', background: '#E6F8F1', color: '#05CD99', borderRadius: '20px', fontSize: '14px', fontWeight: '500' }}>
@@ -34,20 +34,20 @@ export default function GuideAcheteurPage() {
 
             {/* Table des matières */}
             <div style={{ background: '#F9FAFB', padding: '30px', borderRadius: '12px', marginBottom: '40px' }}>
-                <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '20px', color: '#1B254B' }}>
+                <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '20px', color: 'var(--text-primary)' }}>
                     📋 Table des Matières
                 </h2>
                 <ol style={{ marginLeft: '20px', lineHeight: '2' }}>
-                    <li><a href="#etape1" style={{ color: '#006AFF' }}>Définir votre projet et budget</a></li>
-                    <li><a href="#etape2" style={{ color: '#006AFF' }}>Obtenir un financement bancaire</a></li>
-                    <li><a href="#etape3" style={{ color: '#006AFF' }}>Rechercher le bien idéal</a></li>
-                    <li><a href="#etape4" style={{ color: '#006AFF' }}>Visiter et évaluer</a></li>
-                    <li><a href="#etape5" style={{ color: '#006AFF' }}>Faire une offre d'achat</a></li>
-                    <li><a href="#etape6" style={{ color: '#006AFF' }}>Signer le compromis de vente</a></li>
-                    <li><a href="#etape7" style={{ color: '#006AFF' }}>Finaliser chez le notaire</a></li>
-                    <li><a href="#etape8" style={{ color: '#006AFF' }}>Réception et emménagement</a></li>
-                    <li><a href="#couts" style={{ color: '#006AFF' }}>Coûts et frais détaillés</a></li>
-                    <li><a href="#conseils" style={{ color: '#006AFF' }}>Conseils d'experts</a></li>
+                    <li><a href="#etape1" style={{ color: 'var(--primary)' }}>Définir votre projet et budget</a></li>
+                    <li><a href="#etape2" style={{ color: 'var(--primary)' }}>Obtenir un financement bancaire</a></li>
+                    <li><a href="#etape3" style={{ color: 'var(--primary)' }}>Rechercher le bien idéal</a></li>
+                    <li><a href="#etape4" style={{ color: 'var(--primary)' }}>Visiter et évaluer</a></li>
+                    <li><a href="#etape5" style={{ color: 'var(--primary)' }}>Faire une offre d'achat</a></li>
+                    <li><a href="#etape6" style={{ color: 'var(--primary)' }}>Signer le compromis de vente</a></li>
+                    <li><a href="#etape7" style={{ color: 'var(--primary)' }}>Finaliser chez le notaire</a></li>
+                    <li><a href="#etape8" style={{ color: 'var(--primary)' }}>Réception et emménagement</a></li>
+                    <li><a href="#couts" style={{ color: 'var(--primary)' }}>Coûts et frais détaillés</a></li>
+                    <li><a href="#conseils" style={{ color: 'var(--primary)' }}>Conseils d'experts</a></li>
                 </ol>
             </div>
 
@@ -56,11 +56,11 @@ export default function GuideAcheteurPage() {
 
                 {/* Étape 1 */}
                 <section id="etape1" style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #006AFF', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #006AFF', paddingLeft: '20px' }}>
                         1️⃣ Définir votre Projet et Budget
                     </h2>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         🎯 Clarifier vos besoins
                     </h3>
                     <p style={{ marginBottom: '15px' }}>
@@ -74,11 +74,11 @@ export default function GuideAcheteurPage() {
                         <li><strong>État</strong> : Neuf, ancien, à rénover ?</li>
                     </ul>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         💰 Calculer votre capacité d'achat
                     </h3>
-                    <div style={{ background: '#E6F2FF', padding: '25px', borderRadius: '12px', marginBottom: '20px' }}>
-                        <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '15px', color: '#006AFF' }}>
+                    <div style={{ background: 'var(--muted)', padding: '25px', borderRadius: '12px', marginBottom: '20px' }}>
+                        <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '15px', color: 'var(--primary)' }}>
                             📊 Formule de calcul
                         </h4>
                         <p style={{ marginBottom: '10px' }}>
@@ -92,7 +92,7 @@ export default function GuideAcheteurPage() {
                         </p>
                     </div>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         💵 Constituer votre apport personnel
                     </h3>
                     <ul style={{ marginLeft: '30px', marginBottom: '20px' }}>
@@ -104,11 +104,11 @@ export default function GuideAcheteurPage() {
 
                 {/* Étape 2 */}
                 <section id="etape2" style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #05CD99', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #05CD99', paddingLeft: '20px' }}>
                         2️⃣ Obtenir un Financement Bancaire
                     </h2>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         🏦 Banques au Sénégal
                     </h3>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '15px', marginBottom: '25px' }}>
@@ -119,7 +119,7 @@ export default function GuideAcheteurPage() {
                         ))}
                     </div>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         📄 Documents à préparer
                     </h3>
                     <div style={{ background: '#FFF7E6', padding: '25px', borderRadius: '12px', marginBottom: '20px' }}>
@@ -136,7 +136,7 @@ export default function GuideAcheteurPage() {
                         </ul>
                     </div>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         💳 Taux d'intérêt moyens (2025)
                     </h3>
                     <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '25px' }}>
@@ -181,22 +181,22 @@ export default function GuideAcheteurPage() {
 
                 {/* Étape 3 */}
                 <section id="etape3" style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #FFB547', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #FFB547', paddingLeft: '20px' }}>
                         3️⃣ Rechercher le Bien Idéal
                     </h2>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         🔍 Où chercher ?
                     </h3>
                     <ul style={{ marginLeft: '30px', marginBottom: '25px', lineHeight: '2' }}>
-                        <li><strong>Plateformes en ligne</strong> : Diwaan, Expat-Dakar, LogisSn, Immobilier.sn</li>
+                        <li><strong>Plateformes en ligne</strong> : Noor Immo, Expat-Dakar, LogisSn, Immobilier.sn</li>
                         <li><strong>Agences immobilières</strong> : Spécialisées dans votre quartier cible</li>
                         <li><strong>Réseaux sociaux</strong> : Groupes Facebook spécialisés</li>
                         <li><strong>Bouche à oreille</strong> : Famille, amis, collègues</li>
                         <li><strong>Promoteurs</strong> : Pour le neuf (SNHLM, Promogim, etc.)</li>
                     </ul>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         📍 Quartiers populaires à Dakar
                     </h3>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '15px', marginBottom: '25px' }}>
@@ -220,7 +220,7 @@ export default function GuideAcheteurPage() {
                 {/* Pour économiser l'espace, je vais résumer les sections suivantes */}
 
                 <section id="couts" style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #E63946', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #E63946', paddingLeft: '20px' }}>
                         💰 Coûts et Frais Détaillés
                     </h2>
 
@@ -266,7 +266,7 @@ export default function GuideAcheteurPage() {
 
                 {/* Conseils experts */}
                 <section id="conseils" style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
                         🎓 Conseils d'Experts
                     </h2>
 
@@ -284,8 +284,8 @@ export default function GuideAcheteurPage() {
                         </ul>
                     </div>
 
-                    <div style={{ background: '#E6F2FF', padding: '30px', borderRadius: '12px' }}>
-                        <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '20px', color: '#006AFF' }}>
+                    <div style={{ background: 'var(--muted)', padding: '30px', borderRadius: '12px' }}>
+                        <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '20px', color: 'var(--primary)' }}>
                             ✅ Checklist finale avant signature
                         </h3>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '15px' }}>
@@ -322,7 +322,7 @@ export default function GuideAcheteurPage() {
                             display: 'inline-block',
                             padding: '16px 40px',
                             background: 'white',
-                            color: '#006AFF',
+                            color: 'var(--primary)',
                             borderRadius: '12px',
                             fontWeight: 'bold',
                             fontSize: '18px',

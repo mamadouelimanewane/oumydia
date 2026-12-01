@@ -68,7 +68,7 @@ export default function FlyoverMap({ center, zoom }: FlyoverMapProps) {
                     right: '20px',
                     zIndex: 1000,
                     background: 'white',
-                    color: '#006AFF',
+                    color: 'var(--primary)',
                     border: 'none',
                     padding: '12px 20px',
                     borderRadius: '30px',

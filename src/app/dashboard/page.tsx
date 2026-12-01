@@ -1,12 +1,15 @@
 'use client';
 
 import Link from 'next/link';
+import { Heart } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import PropertyCard from '@/components/PropertyCard';
 import { api } from '@/lib/api-client';
 import { useEffect, useState } from 'react';
 
 export default function DashboardPage() {
+    const { user } = useAuth();
     const { favorites } = useFavorites();
     const [savedProperties, setSavedProperties] = useState<any[]>([]);
     const [loading, setLoading] = useState(false);
@@ -36,36 +39,42 @@ export default function DashboardPage() {
     }, [favorites]);
 
     return (
-        <div className="container" style={{ padding: '40px 24px' }}>
-            <h1 style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '30px' }}>Mon Tableau de Bord</h1>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: '40px' }}>
-                <div style={{ borderRight: '1px solid #eee', paddingRight: '20px' }}>
-                    <div style={{ fontWeight: 'bold', marginBottom: '16px', color: '#006AFF' }}>Vue d'ensemble</div>
-                    <div style={{ marginBottom: '16px', cursor: 'pointer', fontWeight: 'bold' }}>Maisons Sauvegardées ({savedProperties.length})</div>
-                    <div style={{ marginBottom: '16px', cursor: 'pointer' }}>Recherches Sauvegardées</div>
-                    <div style={{ marginBottom: '16px', cursor: 'pointer' }}>Ma Maison</div>
-                    <div style={{ marginBottom: '16px', cursor: 'pointer' }}>Paramètres du Compte</div>
-                </div>
-
+        <div className="container" style={{ padding: 'clamp(20px, 4vw, 40px) 16px' }}>
+            <div className="workspace-banner">
                 <div>
-                    <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '20px' }}>Maisons Sauvegardées</h2>
-
-                    {savedProperties.length === 0 ? (
-                        <div style={{ padding: '40px', background: 'var(--muted)', borderRadius: 'var(--radius)', textAlign: 'center', color: 'var(--text-secondary)' }}>
-                            Vous n'avez pas encore sauvegardé de maisons.
-                            <br />
-                            <Link href="/search" className="btn btn-primary" style={{ marginTop: '20px' }}>Commencer à chercher</Link>
-                        </div>
-                    ) : (
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
-                            {savedProperties.map(property => (
-                                <PropertyCard key={property.id} property={property} />
-                            ))}
-                        </div>
-                    )}
+                    <h1>{user?.role === 'OWNER' ? 'Espace propriétaire' : 'Mon espace'}</h1>
+                    <p>{user?.name ? 'Bonjour, ' + user.name : 'Retrouvez les biens que vous avez enregistrés.'}</p>
                 </div>
+                {user?.role === 'OWNER' && (
+                    <Link className="btn btn-primary" href="/rent/manager/list">Publier une location</Link>
+                )}
             </div>
+            <section aria-labelledby="favorites-title">
+                <div className="metric-grid" style={{ maxWidth: '300px' }}>
+                    <div className="metric-card" data-tone="purple">
+                        <span className="metric-icon" aria-hidden="true"><Heart size={21} /></span>
+                        <dl><dt>Biens enregistrés</dt><dd>{favorites.length}</dd></dl>
+                    </div>
+                </div>
+                <h2 id="favorites-title" style={{ marginBottom: '16px' }}>Mes favoris</h2>
+
+                {loading ? (
+                    <p role="status">Chargement des favoris…</p>
+                ) : savedProperties.length === 0 ? (
+                    <div style={{ padding: '32px 16px', background: 'var(--muted)', borderRadius: 'var(--radius)', textAlign: 'center' }}>
+                        <p>Vous n’avez pas encore enregistré de bien.</p>
+                        <Link href="/search" className="btn btn-primary" style={{ marginTop: '16px' }}>
+                            Rechercher un bien
+                        </Link>
+                    </div>
+                ) : (
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '20px' }}>
+                        {savedProperties.map(property => (
+                            <PropertyCard key={property.id} property={property} />
+                        ))}
+                    </div>
+                )}
+            </section>
         </div>
     );
 }

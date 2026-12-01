@@ -27,7 +27,7 @@ export default function SecurityPage() {
     return (
         <div>
             <div style={{ marginBottom: '32px' }}>
-                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B', marginBottom: '8px' }}>
+                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>
                     🛡️ Sécurité & Sauvegarde
                 </h1>
                 <p style={{ color: '#888' }}>Gérez la sécurité et les sauvegardes de la plateforme</p>
@@ -84,7 +84,7 @@ export default function SecurityPage() {
                 <div style={{ display: 'grid', gap: '24px' }}>
                     {/* Backup Status */}
                     <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
-                        <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px' }}>
+                        <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>
                             État des Sauvegardes
                         </h2>
 
@@ -93,9 +93,9 @@ export default function SecurityPage() {
                                 <div style={{ fontSize: '12px', color: '#666', marginBottom: '4px' }}>Dernière sauvegarde</div>
                                 <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#05CD99' }}>Aujourd'hui 03:00</div>
                             </div>
-                            <div style={{ padding: '16px', background: '#F4F7FE', borderRadius: '8px' }}>
+                            <div style={{ padding: '16px', background: 'var(--muted)', borderRadius: '8px' }}>
                                 <div style={{ fontSize: '12px', color: '#666', marginBottom: '4px' }}>Taille totale</div>
-                                <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#006AFF' }}>2.4 GB</div>
+                                <div style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--primary)' }}>2.4 GB</div>
                             </div>
                             <div style={{ padding: '16px', background: '#FFF7E6', borderRadius: '8px' }}>
                                 <div style={{ fontSize: '12px', color: '#666', marginBottom: '4px' }}>Sauvegardes disponibles</div>
@@ -130,7 +130,7 @@ export default function SecurityPage() {
 
                     {/* Backup Configuration */}
                     <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
-                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px' }}>
+                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>
                             Configuration
                         </h3>
 
@@ -156,7 +156,7 @@ export default function SecurityPage() {
 
                     {/* Recent Backups List */}
                     <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
-                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px' }}>
+                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>
                             Sauvegardes Récentes
                         </h3>
 
@@ -180,7 +180,7 @@ export default function SecurityPage() {
                                         <td style={{ padding: '16px', fontWeight: 'bold' }}>{backup.date}</td>
                                         <td style={{ padding: '16px' }}>{backup.size}</td>
                                         <td style={{ padding: '16px' }}>
-                                            <span style={{ padding: '4px 8px', background: '#F4F7FE', borderRadius: '4px', fontSize: '12px' }}>
+                                            <span style={{ padding: '4px 8px', background: 'var(--muted)', borderRadius: '4px', fontSize: '12px' }}>
                                                 {backup.type}
                                             </span>
                                         </td>
@@ -203,7 +203,7 @@ export default function SecurityPage() {
             {/* Audit Logs Tab */}
             {activeTab === 'audit' && (
                 <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
-                    <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px' }}>
+                    <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>
                         Journal d'Audit
                     </h2>
 
@@ -257,7 +257,7 @@ export default function SecurityPage() {
             {/* Permissions Tab */}
             {activeTab === 'permissions' && (
                 <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
-                    <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px' }}>
+                    <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>
                         Matrice de Permissions
                     </h2>
 
@@ -265,10 +265,10 @@ export default function SecurityPage() {
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                             <thead>
                                 <tr style={{ borderBottom: '2px solid #006AFF' }}>
-                                    <th style={{ padding: '16px', textAlign: 'left', color: '#1B254B' }}>Ressource</th>
+                                    <th style={{ padding: '16px', textAlign: 'left', color: 'var(--text-primary)' }}>Ressource</th>
                                     <th style={{ padding: '16px', textAlign: 'center', color: '#666' }}>USER</th>
                                     <th style={{ padding: '16px', textAlign: 'center', color: '#05CD99' }}>AGENT</th>
-                                    <th style={{ padding: '16px', textAlign: 'center', color: '#006AFF' }}>ADMIN</th>
+                                    <th style={{ padding: '16px', textAlign: 'center', color: 'var(--primary)' }}>ADMIN</th>
                                 </tr>
                             </thead>
                             <tbody>

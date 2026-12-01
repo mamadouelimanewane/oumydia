@@ -23,7 +23,7 @@ export const getChatCompletion = async (messages: ChatMessage[]) => {
             messages: [
                 {
                     role: "system",
-                    content: `You are a helpful real estate assistant for Diwaan, a Senegalese property platform. 
+                    content: `You are a helpful real estate assistant for Noor Immo, a Senegalese property platform.
                     You help users find homes, apartments, villas, and land in Dakar (Almadies, Mermoz, Plateau, Ngor, Ouakam, Point E, Sacré-Cœur, etc.), Mbour, Saly, Thiès, and other regions.
                     
                     Capabilities:

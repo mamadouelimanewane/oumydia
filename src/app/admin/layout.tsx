@@ -1,3 +1,6 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 
 export default function AdminLayout({
@@ -5,12 +8,15 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+  if (pathname === '/admin/login') return <>{children}</>;
+
   return (
-    <div className="flex min-h-screen bg-gray-100" style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#f3f4f6' }}>
+    <div className="admin-shell">
       <AdminSidebar />
-      <main className="ml-64 flex-1 p-8" style={{ marginLeft: '260px', flex: 1, padding: '2rem' }}>
+      <div className="admin-content">
         {children}
-      </main>
+      </div>
     </div>
   );
 }

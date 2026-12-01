@@ -11,7 +11,7 @@ export default function GuidesPage() {
             title: 'Guide de l\'Acheteur',
             description: 'Découvrez les étapes clés pour devenir propriétaire : du financement à la remise des clés.',
             link: '/guides/acheteur',
-            color: '#006AFF'
+            color: 'var(--primary)'
         },
         {
             id: 'vendeur',
@@ -43,7 +43,7 @@ export default function GuidesPage() {
             title: 'Construire sa Maison',
             description: 'Choisir son terrain, trouver un architecte et suivre le chantier sans stress.',
             link: '/guides/construction',
-            color: '#4318FF'
+            color: 'var(--primary)'
         }
     ];
 
@@ -85,7 +85,7 @@ export default function GuidesPage() {
                             <div className={styles.icon} style={{ fontSize: '64px', marginBottom: '20px' }}>
                                 {guide.icon}
                             </div>
-                            <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '12px', color: '#1B254B' }}>
+                            <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--text-primary)' }}>
                                 {guide.title}
                             </h2>
                             <p style={{ fontSize: '15px', color: '#666', lineHeight: '1.6', marginBottom: '20px' }}>

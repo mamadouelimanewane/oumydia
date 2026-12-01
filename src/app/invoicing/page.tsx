@@ -113,7 +113,7 @@ de recouvrement de 40€ (Loi n° 2008-08 du 25 janvier 2008)
             📱 Téléphone : +221 77 XXX XX XX
 
 ═══════════════════════════════════════════════════════════
-Document généré automatiquement par Diwaan - ${new Date().toLocaleString('fr-FR')}
+Document généré automatiquement par Noor Immo - ${new Date().toLocaleString('fr-FR')}
             `);
         } else {
             // Reçu de paiement
@@ -186,7 +186,7 @@ ${formData.landlordName || '[Signature]'}                           ${formData.t
 
 ═══════════════════════════════════════════════════════════
 📄 Document officiel valant quittance de loyer
-Document généré par Diwaan - www.diwaan.sn
+Document généré par Noor Immo - www.diwaan.sn
 ${isCommercial ? 'Document comptable à conserver 10 ans (Code Commerce)' : 'À conserver avec le bail'}
 ═══════════════════════════════════════════════════════════
             `);
@@ -297,7 +297,7 @@ ${isCommercial ? 'Document comptable à conserver 10 ans (Code Commerce)' : 'À 
         <div className="container" style={{ padding: '40px 24px', maxWidth: '1400px', margin: '0 auto' }}>
             {/* Header */}
             <div style={{ marginBottom: '32px' }}>
-                <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '12px', color: '#1B254B' }}>
+                <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--text-primary)' }}>
                     💰 Facturation & Reçus de Loyer
                 </h1>
                 <p style={{ fontSize: '18px', color: '#666' }}>
@@ -382,7 +382,7 @@ ${isCommercial ? 'Document comptable à conserver 10 ans (Code Commerce)' : 'À 
 
                     {/* Location Type */}
                     <div style={{ marginBottom: '32px' }}>
-                        <label style={{ display: 'block', marginBottom: '12px', fontWeight: 'bold', color: '#1B254B' }}>
+                        <label style={{ display: 'block', marginBottom: '12px', fontWeight: 'bold', color: 'var(--text-primary)' }}>
                             Type de Location
                         </label>
                         <div style={{ display: 'flex', gap: '16px' }}>
@@ -421,7 +421,7 @@ ${isCommercial ? 'Document comptable à conserver 10 ans (Code Commerce)' : 'À 
 
                     {/* Form */}
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', marginBottom: '32px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
-                        <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px', color: '#1B254B' }}>
+                        <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px', color: 'var(--text-primary)' }}>
                             Informations
                         </h3>
 
@@ -568,7 +568,7 @@ ${isCommercial ? 'Document comptable à conserver 10 ans (Code Commerce)' : 'À 
                     {/* Generated Document */}
                     {generatedDoc && (
                         <div style={{ background: 'white', padding: '32px', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
-                            <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: '#1B254B' }}>
+                            <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: 'var(--text-primary)' }}>
                                 {invoiceType === 'facture' ? '📄 Facture Générée' : '✅ Reçu Généré'}
                             </h4>
                             <div style={{
@@ -588,13 +588,13 @@ ${isCommercial ? 'Document comptable à conserver 10 ans (Code Commerce)' : 'À 
                             <div style={{ display: 'flex', gap: '12px', marginTop: '16px', flexWrap: 'wrap' }}>
                                 <button
                                     onClick={downloadAsText}
-                                    style={{ padding: '12px 24px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
+                                    style={{ padding: '12px 24px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
                                 >
                                     📥 Télécharger TXT
                                 </button>
                                 <button
                                     onClick={sendByEmail}
-                                    style={{ padding: '12px 24px', background: 'white', color: '#006AFF', border: '2px solid #006AFF', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
+                                    style={{ padding: '12px 24px', background: 'white', color: 'var(--primary)', border: '2px solid #006AFF', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
                                 >
                                     📧 Envoyer par Email
                                 </button>
@@ -622,7 +622,7 @@ ${isCommercial ? 'Document comptable à conserver 10 ans (Code Commerce)' : 'À 
             {activeTab === 'history' && (
                 <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '24px', alignItems: 'center' }}>
-                        <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1B254B' }}>Historique des Documents</h3>
+                        <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Historique des Documents</h3>
                         <button style={{ padding: '10px 20px', background: 'white', border: '1px solid #ddd', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
                             📥 Exporter CSV
                         </button>
@@ -684,8 +684,8 @@ ${isCommercial ? 'Document comptable à conserver 10 ans (Code Commerce)' : 'À 
             )}
 
             {/* Help */}
-            <div style={{ marginTop: '40px', padding: '24px', background: '#E6F2FF', borderRadius: '12px' }}>
-                <h4 style={{ fontSize: '16px', fontWeight: 'bold', marginBottom: '8px', color: '#1B254B' }}>
+            <div style={{ marginTop: '40px', padding: '24px', background: 'var(--muted)', borderRadius: '12px' }}>
+                <h4 style={{ fontSize: '16px', fontWeight: 'bold', marginBottom: '8px', color: 'var(--text-primary)' }}>
                     💡 Conseil
                 </h4>
                 <p style={{ fontSize: '14px', color: '#666', lineHeight: '1.6' }}>

@@ -307,7 +307,7 @@ export function generateReservationContractHTML(data: ReservationPDFData): strin
   </div>
 
   <div class="footer">
-    <p>Document généré le ${formatDate(new Date())} par la plateforme Diwaan</p>
+    <p>Document généré le ${formatDate(new Date())} par la plateforme Noor Immo</p>
     <p>Pour toute question, contactez ${data.agencyEmail} ou ${data.agencyPhone}</p>
   </div>
 

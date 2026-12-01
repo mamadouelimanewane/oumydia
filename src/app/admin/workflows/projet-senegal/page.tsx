@@ -64,7 +64,7 @@ export default function ProjetSenegalRoadmapPage() {
             duration: "Continue",
             status: "À faire",
             tasks: [
-                { id: '4-1-1', title: 'Mise en ligne DIWAAN & Plaquettes 3D' },
+                { id: '4-1-1', title: 'Mise en ligne Noor Immo & Plaquettes 3D' },
                 { id: '4-1-2', title: 'Contrats Courtiers & Agences' },
                 { id: '4-1-3', title: 'KYC Clients & Contrats de Réservation' },
                 { id: '4-1-4', title: 'Actes Authentiques VEFA' },
@@ -117,7 +117,7 @@ export default function ProjetSenegalRoadmapPage() {
         <div style={{ padding: '24px', maxWidth: '1200px', margin: '0 auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
                 <div>
-                    <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '8px' }}>Roadmap de Déploiement : Promoteur (Sénégal)</h1>
+                    <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>Roadmap de Déploiement : Promoteur (Sénégal)</h1>
                     <p style={{ color: '#A3AED0', fontSize: '15px' }}>Hub Central de Pilotage : Exécution, Cartographie Foncière, Juridique et Financier.</p>
                 </div>
                 {activeTab === 'roadmap' && (
@@ -127,7 +127,7 @@ export default function ProjetSenegalRoadmapPage() {
                             <div style={{ width: '150px', height: '10px', background: '#E2E8F0', borderRadius: '5px', overflow: 'hidden' }}>
                                 <div style={{ width: `${overallProgress}%`, height: '100%', background: '#05CD99', transition: 'width 0.3s' }} />
                             </div>
-                            <span style={{ fontWeight: 'bold', fontSize: '18px', color: '#1B254B' }}>{overallProgress}%</span>
+                            <span style={{ fontWeight: 'bold', fontSize: '18px', color: 'var(--text-primary)' }}>{overallProgress}%</span>
                         </div>
                     </div>
                 )}
@@ -209,7 +209,7 @@ export default function ProjetSenegalRoadmapPage() {
                                     <span style={{ background: '#E6F8F1', color: '#05CD99', padding: '6px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold' }}>
                                         {phase.status}
                                     </span>
-                                    <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '12px' }}>{phase.title}</h2>
+                                    <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '12px' }}>{phase.title}</h2>
                                 </div>
                                 <span style={{ fontSize: '14px', color: '#A3AED0', fontWeight: '500' }}>⏱️ {phase.duration}</span>
                             </div>
@@ -249,7 +249,7 @@ export default function ProjetSenegalRoadmapPage() {
                                             </div>
                                         </div>
                                         <div style={{ marginLeft: 'auto' }}>
-                                            <button style={{ background: '#F4F7FE', color: '#4318FF', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 'bold' }}>
+                                            <button style={{ background: 'var(--muted)', color: 'var(--primary)', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: 'bold' }}>
                                                 Détails / Fichiers
                                             </button>
                                         </div>
@@ -257,8 +257,8 @@ export default function ProjetSenegalRoadmapPage() {
                                 ))}
                             </div>
                             
-                            <div style={{ marginTop: '32px', background: '#F4F7FE', padding: '24px', borderRadius: '16px' }}>
-                                <h4 style={{ fontSize: '14px', fontWeight: 'bold', color: '#1B254B', marginBottom: '12px' }}>Veuillez noter :</h4>
+                            <div style={{ marginTop: '32px', background: 'var(--muted)', padding: '24px', borderRadius: '16px' }}>
+                                <h4 style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '12px' }}>Veuillez noter :</h4>
                                 <p style={{ fontSize: '14px', color: '#707EAE', lineHeight: 1.6 }}>
                                     Pour passer à la phase suivante, assurez-vous de valider les documents obligatoires (D.O.E, Appels de fonds légalisés, Certificat environnemental). Les validations du <strong>Notaire</strong> et de l'<strong>Urbanisme</strong> agiront comme bloqueurs système si non cochées.
                                 </p>
@@ -273,10 +273,10 @@ export default function ProjetSenegalRoadmapPage() {
             {activeTab === 'carto' && (
                 <div style={{ background: 'white', borderRadius: '20px', padding: '32px', boxShadow: '0 10px 30px rgba(0,0,0,0.02)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-                        <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B' }}>Plan de Masse & Morcellement (NICAD)</h2>
+                        <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Plan de Masse & Morcellement (NICAD)</h2>
                         <div style={{ display: 'flex', gap: '12px' }}>
-                            <button style={{ background: '#F4F7FE', color: '#4318FF', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px' }}>+ Importer Topographie (DXF/DWG)</button>
-                            <button style={{ background: '#006AFF', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px' }}>Sauvegarder les limites</button>
+                            <button style={{ background: 'var(--muted)', color: 'var(--primary)', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px' }}>+ Importer Topographie (DXF/DWG)</button>
+                            <button style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px' }}>Sauvegarder les limites</button>
                         </div>
                     </div>
                     
@@ -288,7 +288,7 @@ export default function ProjetSenegalRoadmapPage() {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', marginBottom: '4px' }}><span style={{ display: 'inline-block', width: '12px', height: '12px', background: '#05CD99', borderRadius: '2px' }}></span> Libres (34%)</div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', marginBottom: '4px' }}><span style={{ display: 'inline-block', width: '12px', height: '12px', background: '#FFB547', borderRadius: '2px' }}></span> Réservés (20%)</div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', marginBottom: '4px' }}><span style={{ display: 'inline-block', width: '12px', height: '12px', background: '#EE5D50', borderRadius: '2px' }}></span> Vendus VEFA (36%)</div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px' }}><span style={{ display: 'inline-block', width: '12px', height: '12px', background: '#4318FF', borderRadius: '2px' }}></span> Rétrocession Mairie (10%)</div>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px' }}><span style={{ display: 'inline-block', width: '12px', height: '12px', background: 'var(--primary)', borderRadius: '2px' }}></span> Rétrocession Mairie (10%)</div>
                            </div>
                            
                            {/* Placeholder Graphic for Map */}
@@ -301,18 +301,18 @@ export default function ProjetSenegalRoadmapPage() {
 
                         {/* Propriétés Extract */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                            <div style={{ background: '#F4F7FE', padding: '20px', borderRadius: '16px' }}>
-                                <h4 style={{ fontSize: '14px', fontWeight: 'bold', color: '#1B254B', marginBottom: '12px' }}>Attributs de l'Assiette Foncier</h4>
+                            <div style={{ background: 'var(--muted)', padding: '20px', borderRadius: '16px' }}>
+                                <h4 style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '12px' }}>Attributs de l'Assiette Foncier</h4>
                                 <div style={{ fontSize: '13px', color: '#707EAE', marginBottom: '8px' }}><strong>Superficie Totale :</strong> 10.5 Hectares</div>
                                 <div style={{ fontSize: '13px', color: '#707EAE', marginBottom: '8px' }}><strong>NICAD Mère :</strong> 142-DKR-2026</div>
                                 <div style={{ fontSize: '13px', color: '#707EAE', marginBottom: '8px' }}><strong>Statut Actuel :</strong> Titre Foncier en division</div>
                             </div>
                             
-                            <h4 style={{ fontSize: '16px', fontWeight: 'bold', color: '#1B254B', marginTop: '8px' }}>Lots Récents</h4>
+                            <h4 style={{ fontSize: '16px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '8px' }}>Lots Récents</h4>
                             {[1, 2, 3].map(i => (
                                 <div key={i} style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '12px', background: 'white' }}>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                                        <div style={{ fontWeight: 'bold', fontSize: '14px', color: '#1B254B' }}>Lot N°0{i} (Villa)</div>
+                                        <div style={{ fontWeight: 'bold', fontSize: '14px', color: 'var(--text-primary)' }}>Lot N°0{i} (Villa)</div>
                                         <div style={{ fontSize: '12px', background: '#E6F8F1', color: '#05CD99', padding: '2px 8px', borderRadius: '10px', fontWeight: 'bold' }}>Libre</div>
                                     </div>
                                     <div style={{ fontSize: '12px', color: '#A3AED0' }}>Surface : 150 m² | 25,000,000 FCFA</div>
@@ -328,16 +328,16 @@ export default function ProjetSenegalRoadmapPage() {
                 <div style={{ background: 'white', borderRadius: '20px', padding: '32px', boxShadow: '0 10px 30px rgba(0,0,0,0.02)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
                         <div>
-                            <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B' }}>Vault & Documentation Légale (Sénégal)</h2>
+                            <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Vault & Documentation Légale (Sénégal)</h2>
                             <p style={{ color: '#A3AED0', fontSize: '14px', marginTop: '4px' }}>Centralisation des Codes, Lois et Procédures utiles au marché local.</p>
                         </div>
-                        <button style={{ background: '#006AFF', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px' }}>+ Uploader un Document</button>
+                        <button style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px' }}>+ Uploader un Document</button>
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
                         {/* Section Lois */}
                         <div style={{ border: '1px solid #E2E8F0', borderRadius: '16px', overflow: 'hidden' }}>
-                            <div style={{ background: '#F8FAFC', padding: '16px 20px', borderBottom: '1px solid #E2E8F0', fontWeight: 'bold', color: '#1B254B', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div style={{ background: 'var(--muted)', padding: '16px 20px', borderBottom: '1px solid #E2E8F0', fontWeight: 'bold', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 <span>⚖️</span> Textes Règlementaires Socles
                             </div>
                             <div style={{ padding: '0 20px' }}>
@@ -348,13 +348,13 @@ export default function ProjetSenegalRoadmapPage() {
                                     { title: 'Code de l\'Environnement', desc: 'Exigences pour l\'Étude d\'Impact Environnemental et Social (EIES).' },
                                 ].map((doc, idx) => (
                                     <div key={idx} style={{ padding: '20px 0', borderBottom: idx !== 3 ? '1px solid #F4F7FE' : 'none', display: 'flex', gap: '16px' }}>
-                                        <div style={{ fontSize: '32px', color: '#4318FF' }}>📄</div>
+                                        <div style={{ fontSize: '32px', color: 'var(--primary)' }}>📄</div>
                                         <div>
-                                            <div style={{ fontWeight: 'bold', fontSize: '15px', color: '#1B254B', marginBottom: '4px' }}>{doc.title}</div>
+                                            <div style={{ fontWeight: 'bold', fontSize: '15px', color: 'var(--text-primary)', marginBottom: '4px' }}>{doc.title}</div>
                                             <div style={{ fontSize: '13px', color: '#707EAE', lineHeight: 1.5 }}>{doc.desc}</div>
                                         </div>
                                         <div style={{ marginLeft: 'auto', alignSelf: 'center' }}>
-                                            <button style={{ background: '#F4F7FE', color: '#4318FF', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}>Lire</button>
+                                            <button style={{ background: 'var(--muted)', color: 'var(--primary)', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}>Lire</button>
                                         </div>
                                     </div>
                                 ))}
@@ -363,7 +363,7 @@ export default function ProjetSenegalRoadmapPage() {
 
                         {/* Section Archives Projet */}
                         <div style={{ border: '1px solid #E2E8F0', borderRadius: '16px', overflow: 'hidden' }}>
-                            <div style={{ background: '#F8FAFC', padding: '16px 20px', borderBottom: '1px solid #E2E8F0', fontWeight: 'bold', color: '#1B254B', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div style={{ background: 'var(--muted)', padding: '16px 20px', borderBottom: '1px solid #E2E8F0', fontWeight: 'bold', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 <span>📁</span> Archives Actives du Projet
                             </div>
                             <div style={{ padding: '20px' }}>
@@ -377,10 +377,10 @@ export default function ProjetSenegalRoadmapPage() {
                                         { name: 'Grille_Pricing_Promoteur.xlsx', type: 'Finance' }
                                     ].map((archive, idx) => (
                                         <div key={idx} style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '12px', background: 'white', display: 'flex', flexDirection: 'column' }}>
-                                            <div style={{ fontSize: '11px', background: '#F4F7FE', color: '#A3AED0', padding: '4px 8px', borderRadius: '4px', alignSelf: 'flex-start', marginBottom: '12px', fontWeight: 'bold', textTransform: 'uppercase' }}>
+                                            <div style={{ fontSize: '11px', background: 'var(--muted)', color: '#A3AED0', padding: '4px 8px', borderRadius: '4px', alignSelf: 'flex-start', marginBottom: '12px', fontWeight: 'bold', textTransform: 'uppercase' }}>
                                                 {archive.type}
                                             </div>
-                                            <div style={{ fontWeight: 'bold', fontSize: '13px', color: '#1B254B', lineHeight: 1.4, wordBreak: 'break-word', marginBottom: '8px' }}>{archive.name}</div>
+                                            <div style={{ fontWeight: 'bold', fontSize: '13px', color: 'var(--text-primary)', lineHeight: 1.4, wordBreak: 'break-word', marginBottom: '8px' }}>{archive.name}</div>
                                             <div style={{ fontSize: '11px', color: '#707EAE', marginTop: 'auto' }}>Il y a 3 jours • 2.4 MB</div>
                                         </div>
                                     ))}
@@ -398,28 +398,28 @@ export default function ProjetSenegalRoadmapPage() {
                         {/* KPI Cards */}
                         <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 4px 15px rgba(0,0,0,0.02)' }}>
                             <div style={{ fontSize: '13px', color: '#A3AED0', fontWeight: 'bold', marginBottom: '8px' }}>LOTS VENDUS (VEFA)</div>
-                            <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B' }}>64 <span style={{ fontSize: '14px', color: '#05CD99', fontWeight: 'normal' }}>/ 200</span></div>
+                            <div style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)' }}>64 <span style={{ fontSize: '14px', color: '#05CD99', fontWeight: 'normal' }}>/ 200</span></div>
                             <div style={{ fontSize: '12px', color: '#05CD99', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '8px', background: '#E6F8F1', padding: '4px 8px', borderRadius: '4px', width: 'fit-content' }}>
                                 <span>↑</span> 12 ce mois
                             </div>
                         </div>
                         <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 4px 15px rgba(0,0,0,0.02)' }}>
                             <div style={{ fontSize: '13px', color: '#A3AED0', fontWeight: 'bold', marginBottom: '8px' }}>CALLS DE FONDS (INSTALLMENTS)</div>
-                            <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B' }}>1.2M <span style={{ fontSize: '14px', color: '#A3AED0', fontWeight: 'normal' }}>FCFA</span></div>
+                            <div style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)' }}>1.2M <span style={{ fontSize: '14px', color: '#A3AED0', fontWeight: 'normal' }}>FCFA</span></div>
                             <div style={{ fontSize: '12px', color: '#FFB547', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '8px', background: '#FFF7E6', padding: '4px 8px', borderRadius: '4px', width: 'fit-content' }}>
                                 145M d'impayés
                             </div>
                         </div>
                         <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 4px 15px rgba(0,0,0,0.02)' }}>
                             <div style={{ fontSize: '13px', color: '#A3AED0', fontWeight: 'bold', marginBottom: '8px' }}>BUDGET VRD DÉCAISSÉ</div>
-                            <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B' }}>35%</div>
+                            <div style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)' }}>35%</div>
                             <div style={{ fontSize: '12px', color: '#05CD99', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '8px' }}>
                                 Sur enveloppe SENELEC/SONES
                             </div>
                         </div>
                         <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 4px 15px rgba(0,0,0,0.02)' }}>
                             <div style={{ fontSize: '13px', color: '#A3AED0', fontWeight: 'bold', marginBottom: '8px' }}>TAUX COMMISSION AGENCES</div>
-                            <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B' }}>8.5M <span style={{ fontSize: '14px', color: '#A3AED0', fontWeight: 'normal' }}>FCFA</span></div>
+                            <div style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)' }}>8.5M <span style={{ fontSize: '14px', color: '#A3AED0', fontWeight: 'normal' }}>FCFA</span></div>
                             <div style={{ fontSize: '12px', color: '#A3AED0', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '8px' }}>
                                 Partagée avec 4 agences
                             </div>
@@ -428,8 +428,8 @@ export default function ProjetSenegalRoadmapPage() {
 
                     <div style={{ background: 'white', borderRadius: '20px', padding: '32px', boxShadow: '0 10px 30px rgba(0,0,0,0.02)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
-                            <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1B254B' }}>Génération de Reporting Financier et Opérationnel</h2>
-                            <button style={{ background: '#006AFF', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Génération de Reporting Financier et Opérationnel</h2>
+                            <button style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 <span>↓</span> Exporter PDF (Comité de Dir.)
                             </button>
                         </div>
@@ -437,7 +437,7 @@ export default function ProjetSenegalRoadmapPage() {
                         <div style={{ border: '1px solid #E2E8F0', borderRadius: '12px', overflow: 'hidden' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                                 <thead>
-                                    <tr style={{ background: '#F8FAFC', color: '#A3AED0', fontSize: '12px', textAlign: 'left' }}>
+                                    <tr style={{ background: 'var(--muted)', color: '#A3AED0', fontSize: '12px', textAlign: 'left' }}>
                                         <th style={{ padding: '16px 24px', fontWeight: 'bold' }}>TYPOLOGIE DE RAPPORT</th>
                                         <th style={{ padding: '16px 24px', fontWeight: 'bold' }}>OBJECTIF</th>
                                         <th style={{ padding: '16px 24px', fontWeight: 'bold' }}>FRÉQUENCE</th>
@@ -452,13 +452,13 @@ export default function ProjetSenegalRoadmapPage() {
                                         { type: 'État Récapitulatif T.V.A (DGID)', obj: 'TVA collectée sur acquéreurs vs déductible sur BTP pour fiscalité.', freq: 'Mensuel' },
                                     ].map((row, i) => (
                                         <tr key={i} style={{ borderTop: '1px solid #F4F7FE' }}>
-                                            <td style={{ padding: '20px 24px', fontWeight: 'bold', color: '#1B254B', fontSize: '14px' }}>{row.type}</td>
+                                            <td style={{ padding: '20px 24px', fontWeight: 'bold', color: 'var(--text-primary)', fontSize: '14px' }}>{row.type}</td>
                                             <td style={{ padding: '20px 24px', color: '#707EAE', fontSize: '13px' }}>{row.obj}</td>
                                             <td style={{ padding: '20px 24px' }}>
-                                                <span style={{ background: '#F4F7FE', color: '#4318FF', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold' }}>{row.freq}</span>
+                                                <span style={{ background: 'var(--muted)', color: 'var(--primary)', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold' }}>{row.freq}</span>
                                             </td>
                                             <td style={{ padding: '20px 24px' }}>
-                                                <button style={{ background: 'white', color: '#1B254B', border: '1px solid #E2E8F0', padding: '8px 16px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', transition: 'all 0.2s' }}>Générer</button>
+                                                <button style={{ background: 'white', color: 'var(--text-primary)', border: '1px solid #E2E8F0', padding: '8px 16px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px', transition: 'all 0.2s' }}>Générer</button>
                                             </td>
                                         </tr>
                                     ))}
@@ -508,7 +508,7 @@ export default function ProjetSenegalRoadmapPage() {
                                 </div>
                             </div>
                         </div>
-                        <button style={{ width: '100%', padding: '14px', background: 'white', color: '#1B254B', border: 'none', borderRadius: '12px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}>
+                        <button style={{ width: '100%', padding: '14px', background: 'white', color: 'var(--text-primary)', border: 'none', borderRadius: '12px', fontWeight: 'bold', cursor: 'pointer', transition: 'all 0.2s' }}>
                             Générer le rapport d'optimisation
                         </button>
                     </div>
@@ -517,10 +517,10 @@ export default function ProjetSenegalRoadmapPage() {
                     <div style={{ background: 'white', borderRadius: '20px', padding: '32px', boxShadow: '0 10px 40px rgba(0,0,0,0.04)', display: 'flex', flexDirection: 'column' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
                             <div>
-                                <h2 style={{ fontSize: '22px', fontWeight: 'bold', color: '#1B254B', margin: 0 }}>Jumeau Numérique & Drone 3D</h2>
+                                <h2 style={{ fontSize: '22px', fontWeight: 'bold', color: 'var(--text-primary)', margin: 0 }}>Jumeau Numérique & Drone 3D</h2>
                                 <p style={{ color: '#A3AED0', fontSize: '13px', margin: 0, marginTop: '4px' }}>Survol prédictif du lotissement pour les clients VEFA.</p>
                             </div>
-                            <button style={{ background: '#F4F7FE', color: '#4318FF', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}>
+                            <button style={{ background: 'var(--muted)', color: 'var(--primary)', border: 'none', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '12px' }}>
                                 🕶️ Lancer VR
                             </button>
                         </div>
@@ -556,7 +556,7 @@ export default function ProjetSenegalRoadmapPage() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '32px' }}>
                         <div>
                             <span style={{ background: '#FFF1E6', color: '#FF7D00', padding: '6px 12px', borderRadius: '20px', fontSize: '11px', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: '8px', display: 'inline-block' }}>Accès Édile / Maire</span>
-                            <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', margin: 0 }}>Extranet "Transparence Collectivité"</h2>
+                            <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', margin: 0 }}>Extranet "Transparence Collectivité"</h2>
                             <p style={{ color: '#A3AED0', fontSize: '14px', marginTop: '4px' }}>Un accès en lecture-seule remis au Maire. Renforce la confiance politique totale.</p>
                         </div>
                         <button style={{ background: '#1B254B', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -565,28 +565,28 @@ export default function ProjetSenegalRoadmapPage() {
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', marginBottom: '32px' }}>
-                        <div style={{ padding: '24px', borderRadius: '16px', background: '#F4F7FE', border: '1px solid #E2E8F0' }}>
+                        <div style={{ padding: '24px', borderRadius: '16px', background: 'var(--muted)', border: '1px solid #E2E8F0' }}>
                             <div style={{ fontSize: '32px', marginBottom: '12px' }}>🏫</div>
                             <div style={{ fontSize: '13px', color: '#A3AED0', fontWeight: 'bold', marginBottom: '4px', textTransform: 'uppercase' }}>Cession Rétrocession</div>
-                            <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B' }}>2 Hectares</div>
+                            <div style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)' }}>2 Hectares</div>
                             <div style={{ fontSize: '13px', color: '#707EAE', marginTop: '8px' }}>Soit 15% du foncier valorisé titré au nom de la Commune pour les écoles.</div>
                         </div>
-                        <div style={{ padding: '24px', borderRadius: '16px', background: '#F4F7FE', border: '1px solid #E2E8F0' }}>
+                        <div style={{ padding: '24px', borderRadius: '16px', background: 'var(--muted)', border: '1px solid #E2E8F0' }}>
                             <div style={{ fontSize: '32px', marginBottom: '12px' }}>💼</div>
                             <div style={{ fontSize: '13px', color: '#A3AED0', fontWeight: 'bold', marginBottom: '4px', textTransform: 'uppercase' }}>Emplois Locaux BTP</div>
-                            <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B' }}>145 <span style={{ fontSize: '14px', color: '#05CD99' }}>Jeunes</span></div>
+                            <div style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)' }}>145 <span style={{ fontSize: '14px', color: '#05CD99' }}>Jeunes</span></div>
                             <div style={{ fontSize: '13px', color: '#707EAE', marginTop: '8px' }}>Quota de recrutement de la main d'œuvre de la commune respecté à 90%.</div>
                         </div>
-                        <div style={{ padding: '24px', borderRadius: '16px', background: '#F4F7FE', border: '1px solid #E2E8F0' }}>
+                        <div style={{ padding: '24px', borderRadius: '16px', background: 'var(--muted)', border: '1px solid #E2E8F0' }}>
                             <div style={{ fontSize: '32px', marginBottom: '12px' }}>⚖️</div>
                             <div style={{ fontSize: '13px', color: '#A3AED0', fontWeight: 'bold', marginBottom: '4px', textTransform: 'uppercase' }}>Recettes Fiscales Perçues</div>
-                            <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B' }}>+124M <span style={{ fontSize: '14px', color: '#A3AED0' }}>FCFA</span></div>
+                            <div style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)' }}>+124M <span style={{ fontSize: '14px', color: '#A3AED0' }}>FCFA</span></div>
                             <div style={{ fontSize: '13px', color: '#707EAE', marginTop: '8px' }}>Taxes d'urbanismes, morcellements et bornages versés dans les caisses.</div>
                         </div>
                     </div>
 
                     <div style={{ border: '1px solid #E2E8F0', borderRadius: '16px', overflow: 'hidden' }}>
-                        <div style={{ background: '#F8FAFC', padding: '16px 20px', borderBottom: '1px solid #E2E8F0', fontWeight: 'bold', color: '#1B254B', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <div style={{ background: 'var(--muted)', padding: '16px 20px', borderBottom: '1px solid #E2E8F0', fontWeight: 'bold', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                             Dans la transparence absolue : Blockchain Trust
                             <span style={{ fontSize: '11px', background: '#05CD99', color: 'white', padding: '4px 8px', borderRadius: '4px' }}>Certifié Hash</span>
                         </div>

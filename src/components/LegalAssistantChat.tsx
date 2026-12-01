@@ -6,7 +6,7 @@ import styles from './LegalAssistantChat.module.css';
 
 // ─── Knowledge Base (fallback only when API is completely down) ──────────────
 const LEGAL_KB: Record<string, string> = {
-    'titre foncier': `📜 Le Titre Foncier (TF) est le document le plus sécurisé au Sénégal.\n\n• Il confère un droit de propriété définitif et inattaquable (Loi n° 2011-07 du 30 mars 2011).\n• Délivré par la Conservation de la Propriété Foncière.\n• Pour vérifier un TF, demandez un État de droits réels récent.\n• Moins de 3% des terres au Sénégal disposent d'un TF.\n\n💡 Conseil Diwaan : Avant tout achat, exigez une copie certifiée du TF et vérifiez qu'il n'y a pas d'hypothèque inscrite.`,
+    'titre foncier': `📜 Le Titre Foncier (TF) est le document le plus sécurisé au Sénégal.\n\n• Il confère un droit de propriété définitif et inattaquable (Loi n° 2011-07 du 30 mars 2011).\n• Délivré par la Conservation de la Propriété Foncière.\n• Pour vérifier un TF, demandez un État de droits réels récent.\n• Moins de 3% des terres au Sénégal disposent d'un TF.\n\n💡 Conseil Noor Immo : Avant tout achat, exigez une copie certifiée du TF et vérifiez qu'il n'y a pas d'hypothèque inscrite.`,
     'domaine national': `📜 Le Domaine National (Loi n° 64-46 du 17 juin 1964)\n\nCette loi regroupe environ 95% des terres du Sénégal, classées en 4 zones :\n\n1. Zones urbaines – Gérées par les communes\n2. Zones classées – Forêts et espaces protégés\n3. Zones de terroir – Terres agricoles et pastorales\n4. Zones pionnières – Projets de développement\n\n⚠️ Les terres du Domaine National ne peuvent pas être vendues. On obtient un droit d'usage par délibération du conseil municipal.\n\n💡 Conseil : Envisagez une procédure de régularisation vers un bail ou un TF.`,
     'bail': `📜 Le Bail Foncier au Sénégal\n\n• Bail ordinaire – Durée limitée (3, 6, 9 ans), renouvelable.\n• Bail emphytéotique – Durée de 18 à 99 ans (Loi n° 76-66).\n• Bail commercial – Protection du locataire commerçant.\n\n🔄 Transformation Bail → TF : Depuis la Loi 2011-07, un bail peut être transformé en Titre Foncier.`,
     'nicad': `📜 Le NICAD (Numéro d'Identification Cadastrale)\n\nIdentifiant unique de chaque parcelle dans le système cadastral.\n• Obligatoire pour toute transaction foncière formelle.\n• Délivré par la Direction du Cadastre.\n\n💡 Un terrain sans NICAD est suspect. Exigez-le systématiquement.`,
@@ -19,7 +19,7 @@ function generateFallbackResponse(userText: string): string {
     const lower = userText.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
     if (/^(bonjour|salut|bonsoir|hello|hi|hey|coucou)/i.test(lower)) {
-        return `Bonjour ! 👋 Je suis Diwaan AI Expert, votre assistant immobilier et juridique.\n\nJe peux vous aider à :\n🏠 Rechercher un bien (villa, appartement, terrain)\n⚖️ Comprendre le droit foncier sénégalais\n💰 Estimer les prix et frais\n📋 Expliquer les procédures\n\nQue puis-je faire pour vous ?`;
+        return `Bonjour ! 👋 Je suis Noor Immo AI Expert, votre assistant immobilier et juridique.\n\nJe peux vous aider à :\n🏠 Rechercher un bien (villa, appartement, terrain)\n⚖️ Comprendre le droit foncier sénégalais\n💰 Estimer les prix et frais\n📋 Expliquer les procédures\n\nQue puis-je faire pour vous ?`;
     }
 
     for (const [key, value] of Object.entries(LEGAL_KB)) {
@@ -37,7 +37,7 @@ function generateFallbackResponse(userText: string): string {
 // ─── Component ──────────────────────────────────────────────────────────────────
 export default function LegalAssistantChat() {
     const [messages, setMessages] = useState<{ role: 'user' | 'assistant', content: string }[]>([
-        { content: 'Bonjour ! 👋 Je suis Diwaan AI Expert, votre assistant immobilier et juridique intelligent. Posez-moi vos questions sur les biens, le droit foncier, les prix ou les procédures au Sénégal.', role: 'assistant' }
+        { content: 'Bonjour ! 👋 Je suis Noor Immo AI Expert, votre assistant immobilier et juridique intelligent. Posez-moi vos questions sur les biens, le droit foncier, les prix ou les procédures au Sénégal.', role: 'assistant' }
     ]);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -87,7 +87,7 @@ export default function LegalAssistantChat() {
 
     const resetChat = () => {
         setMessages([
-            { content: 'Bonjour ! 👋 Je suis Diwaan AI Expert, votre assistant immobilier et juridique intelligent. Posez-moi vos questions sur les biens, le droit foncier, les prix ou les procédures au Sénégal.', role: 'assistant' }
+            { content: 'Bonjour ! 👋 Je suis Noor Immo AI Expert, votre assistant immobilier et juridique intelligent. Posez-moi vos questions sur les biens, le droit foncier, les prix ou les procédures au Sénégal.', role: 'assistant' }
         ]);
         setInput('');
         setIsLoading(false);

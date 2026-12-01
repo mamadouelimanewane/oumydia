@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
@@ -36,6 +36,9 @@ const staticPropsConverted = staticProperties.map(p => ({
 function SearchContent() {
     const searchParams = useSearchParams();
     const filterParam = searchParams.get('filter');
+    const query = searchParams.get('q')?.trim() || '';
+    const initialType = searchParams.get('type') === 'LAND' ? 'LAND' : '';
+    const requestVersion = useRef(0);
 
     const [loading, setLoading] = useState(true);
     const [pageTitle, setPageTitle] = useState("Immobilier à vendre au Sénégal");
@@ -78,38 +81,39 @@ function SearchContent() {
         type: p.type
     }));
 
-    const fetchProperties = async () => {
+    const fetchProperties = async (currentFilters = filters) => {
+        const version = ++requestVersion.current;
         setLoading(true);
-        try {
-            // Mapping filters to API params
-            const params: any = {
-                transactionType: filters.transactionType,
-            };
-            if (filters.priceMin) params.minPrice = Number(filters.priceMin);
-            if (filters.priceMax) params.maxPrice = Number(filters.priceMax);
-            if (filters.homeType.length > 0) params.type = filters.homeType.join(',');
+        const sourceData = currentFilters.transactionType === 'RENT' ? staticRentals : staticProperties;
+        const searchText = query.toLocaleLowerCase('fr');
+        const matchingExamples = sourceData.filter(property =>
+            (!initialType || property.type === 'Terrain') &&
+            (!searchText || [property.city, property.address, property.type, property.description]
+                .some(value => value.toLocaleLowerCase('fr').includes(searchText)))
+        );
 
-            const response = await api.properties.getAll(params);
-            if (response.success && response.properties && response.properties.length > 0) {
-                setFilteredProperties(response.properties);
-            } else {
-                // Fallback to static demo data
-                const sourceData = filters.transactionType === 'RENT' ? staticRentals : staticProperties;
-                setFilteredProperties(convertStaticData(sourceData));
-            }
+        try {
+            const response = await api.properties.getAll({
+                transactionType: currentFilters.transactionType,
+                search: query || undefined,
+                minPrice: currentFilters.priceMin ? Number(currentFilters.priceMin) : undefined,
+                maxPrice: currentFilters.priceMax ? Number(currentFilters.priceMax) : undefined,
+                type: currentFilters.homeType.join(',') || undefined,
+            });
+            if (version !== requestVersion.current) return;
+            setFilteredProperties(response.success && (response.properties.length || query || initialType)
+                ? response.properties : convertStaticData(matchingExamples));
         } catch (error) {
+            if (version !== requestVersion.current) return;
             console.error("Failed to fetch properties, using static data", error);
-            // Fallback to static demo data on error
-            const sourceData = filters.transactionType === 'RENT' ? staticRentals : staticProperties;
-            setFilteredProperties(convertStaticData(sourceData));
+            setFilteredProperties(convertStaticData(matchingExamples));
         } finally {
-            setLoading(false);
+            if (version === requestVersion.current) setLoading(false);
         }
     };
-
     useEffect(() => {
         let title = "Immobilier à vendre au Sénégal";
-        let newFilters = { ...filters };
+        const newFilters = { ...filters, homeType: initialType ? [initialType] : [] };
 
         switch (filterParam) {
             case 'rent':
@@ -148,8 +152,8 @@ function SearchContent() {
 
         setPageTitle(title);
         setFilters(newFilters);
-        fetchProperties();
-    }, [filterParam]);
+        fetchProperties(newFilters);
+    }, [filterParam, query, initialType]);
 
     const toggleFilter = (filterName: string) => {
         setActiveFilter(activeFilter === filterName ? null : filterName);
@@ -181,7 +185,12 @@ function SearchContent() {
 
             <div className={styles.listContainer}>
                 <div className={styles.filterBar}>
-                    <input type="text" placeholder="Adresse, Ville, CP" className={styles.searchInput} />
+                    <form action="/search" method="get" role="search" key={query}>
+                        {filterParam && <input type="hidden" name="filter" value={filterParam} />}
+                        {initialType && <input type="hidden" name="type" value={initialType} />}
+                        <input type="search" name="q" defaultValue={query} aria-label="Rechercher un bien"
+                            placeholder="Adresse, ville, quartier" className={styles.searchInput} />
+                    </form>
 
                     <div className={styles.filterTags}>
                         <div className={styles.filterDropdown}>

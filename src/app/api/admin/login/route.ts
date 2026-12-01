@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
                 user: {
                     id: 'admin-demo',
                     email: 'admin@diwaan.sn',
-                    name: 'Admin Diwaan',
+                    name: 'Admin Noor Immo',
                     role: 'ADMIN'
                 }
             });

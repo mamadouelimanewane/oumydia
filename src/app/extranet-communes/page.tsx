@@ -31,7 +31,7 @@ export default function ExtranetCommunes() {
   const statusLabel = (s: string) => s === 'done' ? 'Valide' : s === 'active' ? 'En cours' : 'En attente';
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F8FAFC', paddingTop: '80px', fontFamily: 'system-ui, sans-serif' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--muted)', paddingTop: '80px', fontFamily: 'system-ui, sans-serif' }}>
 
       {/* HERO */}
       <div style={{ background: 'linear-gradient(135deg, #0A1628 0%, #1a3a5c 100%)', color: 'white', padding: '60px 24px', textAlign: 'center' }}>

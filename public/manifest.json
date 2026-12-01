@@ -1,11 +1,11 @@
 {
-    "name": "Diwaan Immo",
-    "short_name": "Diwaan",
+    "name": "Noor Immo",
+    "short_name": "Noor Immo",
     "description": "La référence de l'immobilier au Sénégal. Achetez, louez et vendez en toute confiance.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#ffffff",
-    "theme_color": "#006AFF",
+    "theme_color": "#103458",
     "orientation": "portrait-primary",
     "scope": "/",
     "lang": "fr",
@@ -65,7 +65,7 @@
             "sizes": "1080x1920",
             "type": "image/png",
             "form_factor": "narrow",
-            "label": "Page d'accueil Diwaan"
+            "label": "Page d'accueil Noor Immo"
         }
     ],
     "categories": [

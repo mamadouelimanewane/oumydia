@@ -6,7 +6,7 @@ export default function SellPage() {
         <div className="container" style={{ padding: '40px 24px' }}>
             <h1 style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '20px' }}>Vendez votre bien en toute confiance</h1>
             <p style={{ fontSize: '18px', color: '#666', marginBottom: '40px' }}>
-                Diwaan facilite la vente de votre maison. Que vous souhaitiez vendre par vous-même ou travailler avec un agent, nous avons les outils qu'il vous faut.
+                Noor Immo facilite la vente de votre maison. Que vous souhaitiez vendre par vous-même ou travailler avec un agent, nous avons les outils qu'il vous faut.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px', marginBottom: '60px' }}>
@@ -17,7 +17,7 @@ export default function SellPage() {
                         <button className="btn btn-primary">Trouver un Agent</button>
                     </Link>
                     <div style={{ marginTop: 16 }}>
-                        <Link href="#" style={{ color: '#006AFF', fontSize: 14 }}>Guide du Vendeur &rarr;</Link>
+                        <Link href="#" style={{ color: 'var(--primary)', fontSize: 14 }}>Guide du Vendeur &rarr;</Link>
                     </div>
                 </div>
 
@@ -28,7 +28,7 @@ export default function SellPage() {
                         <button className="btn btn-outline">Créer une annonce</button>
                     </Link>
                     <div style={{ marginTop: 16 }}>
-                        <Link href="#" style={{ color: '#006AFF', fontSize: 14 }}>Publier une annonce (Propriétaire) &rarr;</Link>
+                        <Link href="#" style={{ color: 'var(--primary)', fontSize: 14 }}>Publier une annonce (Propriétaire) &rarr;</Link>
                     </div>
                 </div>
             </div>
@@ -38,7 +38,7 @@ export default function SellPage() {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
                     <Link href="/sell/valuation" style={{ padding: 16, background: 'var(--card)', borderRadius: 8, textAlign: 'center', textDecoration: 'none', color: 'inherit' }}>
                         <div style={{ fontSize: 24, marginBottom: 8 }}>📊</div>
-                        <div style={{ fontWeight: 'bold' }}>Estimer mon bien (Diwaan)</div>
+                        <div style={{ fontWeight: 'bold' }}>Estimer mon bien (Noor Immo)</div>
                     </Link>
                     <Link href="/market" style={{ padding: 16, background: 'var(--card)', borderRadius: 8, textAlign: 'center', textDecoration: 'none', color: 'inherit' }}>
                         <div style={{ fontSize: 24, marginBottom: 8 }}>📈</div>

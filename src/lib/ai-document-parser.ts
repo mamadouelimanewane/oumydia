@@ -26,7 +26,7 @@ export async function analyzeLegalDocument(file: File): Promise<AIAuditResult> {
 
         // Simulation de la directive ("System Prompt") envoyée à ChatGPT :
         /*
-        "Tu es l'Inspecteur Juridique Virtuel de Diwaan. 
+        "Tu es l'Inspecteur Juridique Virtuel de Noor Immo.
          Lis le contenu de ce document de projet immobilier sénégalais. 
          1. Cherche le cachet de la DEEC, de l'Urbanisme ou des Impôts & Domaines.
          2. Cherche si la date de péremption est dépassée.

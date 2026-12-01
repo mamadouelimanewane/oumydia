@@ -12,7 +12,7 @@ export default function MarketPage() {
             {
                 label: 'Prix moyen au m² (Dakar)',
                 data: [650000, 655000, 660000, 675000, 680000, 695000],
-                borderColor: '#006AFF',
+                borderColor: 'var(--primary)',
                 backgroundColor: 'rgba(0, 106, 255, 0.5)',
                 tension: 0.3
             },
@@ -54,7 +54,7 @@ export default function MarketPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                     <div style={{ background: '#f8f9fa', padding: '24px', borderRadius: '12px' }}>
                         <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '12px' }}>Dakar (Plateau)</h3>
-                        <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#006AFF' }}>+5.2%</div>
+                        <div style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--primary)' }}>+5.2%</div>
                         <p style={{ color: '#666' }}>Hausse annuelle</p>
                     </div>
 

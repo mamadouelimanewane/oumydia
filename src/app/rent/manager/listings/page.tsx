@@ -147,7 +147,7 @@ export default function ListingsPage() {
           style={{
             textAlign: 'center',
             padding: '60px',
-            background: '#f8fafc',
+            background: 'var(--muted)',
             borderRadius: '12px',
             border: '1px dashed #cbd5e1',
           }}
@@ -175,7 +175,7 @@ export default function ListingsPage() {
         <div style={{ overflowX: 'auto', borderRadius: '12px', boxShadow: '0 1px 4px rgba(0,0,0,0.08)' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', background: '#fff' }}>
             <thead>
-              <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+              <tr style={{ background: 'var(--muted)', borderBottom: '2px solid #e2e8f0' }}>
                 {['Titre', 'Ville', 'Prix', 'Statut', 'Vues', 'Actions'].map((col) => (
                   <th
                     key={col}

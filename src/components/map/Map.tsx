@@ -63,7 +63,7 @@ export default function Map({ properties }: { properties: any[] }) {
                                     style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '4px' }}
                                 />
                                 <div style={{ marginTop: '8px' }}>
-                                    <div style={{ fontWeight: 'bold', fontSize: '16px', color: '#006AFF' }}>
+                                    <div style={{ fontWeight: 'bold', fontSize: '16px', color: 'var(--primary)' }}>
                                         {property.price.toLocaleString()} FCFA
                                     </div>
                                     <div style={{ fontSize: '14px', color: '#666', margin: '4px 0' }}>
@@ -75,7 +75,7 @@ export default function Map({ properties }: { properties: any[] }) {
                                     <Link href={`/homes/${property.id}`} style={{
                                         display: 'block',
                                         marginTop: '8px',
-                                        backgroundColor: '#006AFF',
+                                        backgroundColor: 'var(--primary)',
                                         color: 'white',
                                         textAlign: 'center',
                                         padding: '8px',

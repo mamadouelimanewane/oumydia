@@ -24,7 +24,7 @@
 }
 
 .modeBtn.active {
-    background: #006AFF;
+    background: var(--primary);
     color: white;
 }
 

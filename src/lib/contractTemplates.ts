@@ -261,7 +261,7 @@ _____________________________                 _____________________________
 ⚠️  IMPORTANT : Ce contrat doit impérativement être authentifié par un notaire pour être opposable aux tiers et pour permettre l'inscription à la Conservation Foncière.
 
 ───────────────────────────────────────────────────────────────────────────────
-Document généré par Diwaan - Assistance Juridique IA
+Document généré par Noor Immo - Assistance Juridique IA
 Date de génération : ${new Date().toLocaleString('fr-FR')}
 Référence : ${data.invoiceNumber || 'CONT-' + Date.now()}
 ───────────────────────────────────────────────────────────────────────────────
@@ -606,7 +606,7 @@ _____________________________                  _____________________________
 ⚠️  Le bailleur doit obligatoirement délivrer une QUITTANCE DE LOYER au locataire qui en fait la demande (Article 1715 Code Civil)
 
 ───────────────────────────────────────────────────────────────────────────────
-Document généré par Diwaan - Assistance Juridique IA
+Document généré par Noor Immo - Assistance Juridique IA
 Date : ${new Date().toLocaleString('fr-FR')}
 Référence : ${data.invoiceNumber || 'BAIL-' + Date.now()}
 ───────────────────────────────────────────────────────────────────────────────

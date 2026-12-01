@@ -79,7 +79,7 @@ export default function MarketTrendsPage() {
                         <span style={{ color: '#718096', fontWeight: 600 }}>Prix Moyen (Dakar)</span>
                         <TrendingUp color="#38A169" />
                     </div>
-                    <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#1A202C' }}>950,000 F</div>
+                    <div style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)' }}>950,000 F</div>
                     <div style={{ color: '#718096', fontSize: '14px' }}>par m² • <span style={{ color: '#38A169', fontWeight: 'bold' }}>+5.2%</span> ce mois</div>
                 </div>
 
@@ -88,7 +88,7 @@ export default function MarketTrendsPage() {
                         <span style={{ color: '#718096', fontWeight: 600 }}>Quartier le plus cher</span>
                         <MapPin color="#D69E2E" />
                     </div>
-                    <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#1A202C', marginTop: '8px' }}>Almadies</div>
+                    <div style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '8px' }}>Almadies</div>
                     <div style={{ color: '#718096', fontSize: '14px' }}>1,400,000 F / m²</div>
                 </div>
 
@@ -97,7 +97,7 @@ export default function MarketTrendsPage() {
                         <span style={{ color: '#718096', fontWeight: 600 }}>Zone en baisse</span>
                         <TrendingDown color="#E53E3E" />
                     </div>
-                    <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#1A202C', marginTop: '8px' }}>Yoff Tonghor</div>
+                    <div style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '8px' }}>Yoff Tonghor</div>
                     <div style={{ color: '#718096', fontSize: '14px' }}><span style={{ color: '#E53E3E', fontWeight: 'bold' }}>-2.1%</span> ce trimestre</div>
                 </div>
             </div>
@@ -148,10 +148,10 @@ export default function MarketTrendsPage() {
                         <div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', fontSize: '14px', fontWeight: '600' }}>
                                 <span>Commodités (Écoles, Commerces)</span>
-                                <span style={{ color: '#006AFF' }}>8.5/10</span>
+                                <span style={{ color: 'var(--primary)' }}>8.5/10</span>
                             </div>
                             <div style={{ width: '100%', height: '8px', background: '#E2E8F0', borderRadius: '4px' }}>
-                                <div style={{ width: '85%', height: '100%', background: '#006AFF', borderRadius: '4px' }} />
+                                <div style={{ width: '85%', height: '100%', background: 'var(--primary)', borderRadius: '4px' }} />
                             </div>
                         </div>
                     </div>

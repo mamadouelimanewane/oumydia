@@ -13,10 +13,10 @@ export default function AdsPage() {
     return (
         <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B' }}>Publicités & Sponsors</h1>
+                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Publicités & Sponsors</h1>
                 <button
                     onClick={() => setShowModal(true)}
-                    style={{ background: '#006AFF', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
+                    style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
                 >
                     + Nouvelle Campagne
                 </button>
@@ -32,7 +32,7 @@ export default function AdsPage() {
 
             {/* Campaign List */}
             <div style={{ background: 'white', borderRadius: '16px', padding: '24px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1B254B', marginBottom: '24px' }}>Campagnes en cours</h3>
+                <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '24px' }}>Campagnes en cours</h3>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <thead>
                         <tr style={{ textAlign: 'left', color: '#A3AED0', borderBottom: '1px solid #eee' }}>
@@ -56,7 +56,7 @@ export default function AdsPage() {
             {showModal && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '500px', maxWidth: '90%' }}>
-                        <h2 style={{ marginBottom: '24px', color: '#1B254B' }}>Nouvelle campagne publicitaire</h2>
+                        <h2 style={{ marginBottom: '24px', color: 'var(--text-primary)' }}>Nouvelle campagne publicitaire</h2>
                         <form onSubmit={(e) => { e.preventDefault(); alert('Campagne créée!'); setShowModal(false); }}>
                             <div style={{ marginBottom: '16px' }}>
                                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold', color: '#666' }}>Nom de la campagne</label>
@@ -77,7 +77,7 @@ export default function AdsPage() {
                             </div>
                             <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
                                 <button type="button" onClick={() => setShowModal(false)} style={{ flex: 1, padding: '12px', background: '#eee', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Annuler</button>
-                                <button type="submit" style={{ flex: 1, padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Créer</button>
+                                <button type="submit" style={{ flex: 1, padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Créer</button>
                             </div>
                         </form>
                     </div>
@@ -91,7 +91,7 @@ function StatCard({ title, value, change }: any) {
     return (
         <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
             <p style={{ color: '#A3AED0', fontSize: '14px', marginBottom: '8px' }}>{title}</p>
-            <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B' }}>{value}</h3>
+            <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)' }}>{value}</h3>
             <span style={{ fontSize: '12px', color: change.includes('+') ? '#05CD99' : '#E31A1A' }}>{change}</span>
         </div>
     );
@@ -100,7 +100,7 @@ function StatCard({ title, value, change }: any) {
 function CampaignRow({ name, client, placement, period, clicks, status }: any) {
     return (
         <tr style={{ borderBottom: '1px solid #f9f9f9', fontSize: '14px' }}>
-            <td style={{ padding: '16px', fontWeight: 'bold', color: '#1B254B' }}>{name}</td>
+            <td style={{ padding: '16px', fontWeight: 'bold', color: 'var(--text-primary)' }}>{name}</td>
             <td style={{ padding: '16px', color: '#666' }}>{client}</td>
             <td style={{ padding: '16px' }}>{placement}</td>
             <td style={{ padding: '16px', color: '#666' }}>{period}</td>

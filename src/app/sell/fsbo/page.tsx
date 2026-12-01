@@ -3,7 +3,7 @@ export default function FSBOPage() {
         <div className="container" style={{ padding: '60px 24px', maxWidth: '800px' }}>
             <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '24px' }}>Vendre par Soi-même (FSBO)</h1>
             <p style={{ fontSize: '18px', color: '#666', marginBottom: '40px' }}>
-                Vous souhaitez vendre votre bien sans intermédiaire ? C'est possible sur Diwaan. Suivez ces étapes pour une transaction réussie.
+                Vous souhaitez vendre votre bien sans intermédiaire ? C'est possible sur Noor Immo. Suivez ces étapes pour une transaction réussie.
             </p>
 
             <div style={{ background: '#f8f9fa', padding: '30px', borderRadius: '12px', border: '1px solid #ddd', marginBottom: '40px' }}>

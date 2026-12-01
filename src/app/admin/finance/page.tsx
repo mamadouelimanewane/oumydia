@@ -30,23 +30,23 @@ export default function FinancePage() {
 
     return (
         <div>
-            <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B', marginBottom: '24px' }}>Finance & Revenus</h1>
+            <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '24px' }}>Finance & Revenus</h1>
 
             {/* Financial Stats */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', marginBottom: '32px' }}>
                 <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
                     <p style={{ color: '#A3AED0', fontSize: '14px', marginBottom: '8px' }}>Revenus Totaux</p>
-                    <h3 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B' }}>{totalRevenue.toLocaleString()} CFA</h3>
+                    <h3 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)' }}>{totalRevenue.toLocaleString()} CFA</h3>
                     <p style={{ color: '#05CD99', fontSize: '12px', marginTop: '4px' }}>+12% par rapport au mois dernier</p>
                 </div>
                 <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
                     <p style={{ color: '#A3AED0', fontSize: '14px', marginBottom: '8px' }}>Montant en attente</p>
-                    <h3 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B' }}>{Math.abs(pending).toLocaleString()} CFA</h3>
+                    <h3 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)' }}>{Math.abs(pending).toLocaleString()} CFA</h3>
                     <p style={{ color: '#FFB547', fontSize: '12px', marginTop: '4px' }}>{transactions.filter(t => t.status === 'En attente').length} transactions</p>
                 </div>
                 <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
                     <p style={{ color: '#A3AED0', fontSize: '14px', marginBottom: '8px' }}>Dépenses Totales</p>
-                    <h3 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B' }}>{totalExpenses.toLocaleString()} CFA</h3>
+                    <h3 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)' }}>{totalExpenses.toLocaleString()} CFA</h3>
                     <p style={{ color: '#E31A1A', fontSize: '12px', marginTop: '4px' }}>Serveurs, Marketing, API</p>
                 </div>
             </div>
@@ -54,7 +54,7 @@ export default function FinancePage() {
             {/* Transactions List */}
             <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '24px' }}>
-                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1B254B' }}>Historique des Transactions</h3>
+                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Historique des Transactions</h3>
                     <button
                         onClick={handleExportCSV}
                         style={{ background: 'transparent', border: '1px solid #ddd', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
@@ -77,7 +77,7 @@ export default function FinancePage() {
                         {transactions.map((trx) => (
                             <tr key={trx.id} style={{ borderBottom: '1px solid #f9f9f9', fontSize: '14px' }}>
                                 <td style={{ padding: '16px', fontFamily: 'monospace', color: '#666' }}>{trx.id}</td>
-                                <td style={{ padding: '16px', fontWeight: 'bold', color: '#1B254B' }}>{trx.description}</td>
+                                <td style={{ padding: '16px', fontWeight: 'bold', color: 'var(--text-primary)' }}>{trx.description}</td>
                                 <td style={{ padding: '16px' }}>{trx.type}</td>
                                 <td style={{ padding: '16px', color: '#666' }}>{trx.date}</td>
                                 <td style={{ padding: '16px', fontWeight: 'bold', color: trx.amount > 0 ? '#05CD99' : '#E31A1A' }}>

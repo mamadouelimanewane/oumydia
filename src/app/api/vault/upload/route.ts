@@ -117,7 +117,7 @@ async function sendVaultAlert(params: { projectId: string; fileName: string; isV
         try {
             const { Resend } = await import('resend');
             await new Resend(resendKey).emails.send({
-                from: 'Diwaan Vault <onboarding@resend.dev>',
+                from: 'Noor Immo Vault <onboarding@resend.dev>',
                 to: adminEmail,
                 subject,
                 html: `<p>${body}</p>`,
@@ -132,7 +132,7 @@ async function sendVaultAlert(params: { projectId: string; fileName: string; isV
     if (sid && token && adminWA) {
         try {
             const twilio = require('twilio')(sid, token);
-            await twilio.messages.create({ from: `whatsapp:${from}`, to: `whatsapp:${adminWA}`, body: `[Diwaan Vault] ${body}` });
+            await twilio.messages.create({ from: `whatsapp:${from}`, to: `whatsapp:${adminWA}`, body: `[Noor Immo Vault] ${body}` });
         } catch (e) { console.warn('Twilio vault alert failed:', e); }
     }
 }

@@ -5,7 +5,7 @@ import { useState } from 'react';
 export default function WorkflowsPage() {
     const [showModal, setShowModal] = useState(false);
     const [workflows, setWorkflows] = useState([
-        { id: 1, name: 'Bienvenue Nouvel Agent', active: true, executions: 142, color: '#006AFF' },
+        { id: 1, name: 'Bienvenue Nouvel Agent', active: true, executions: 142, color: 'var(--primary)' },
         { id: 2, name: 'Relance Paiement', active: true, executions: 28, color: '#FFB547' },
     ]);
 
@@ -18,10 +18,10 @@ export default function WorkflowsPage() {
     return (
         <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B' }}>Automatisation (Workflows)</h1>
+                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Automatisation (Workflows)</h1>
                 <button
                     onClick={() => setShowModal(true)}
-                    style={{ background: '#006AFF', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
+                    style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
                 >
                     + Créer une règle
                 </button>
@@ -50,20 +50,20 @@ export default function WorkflowsPage() {
                                 ⚙️
                             </button>
                         </div>
-                        <h3 style={{ fontSize: '16px', fontWeight: 'bold', color: '#1B254B', marginBottom: '12px' }}>{workflow.name}</h3>
+                        <h3 style={{ fontSize: '16px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '12px' }}>{workflow.name}</h3>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', position: 'relative' }}>
-                            <div style={{ padding: '8px', background: '#F4F7FE', borderRadius: '6px', fontSize: '12px', border: '1px solid #ddd' }}>
+                            <div style={{ padding: '8px', background: 'var(--muted)', borderRadius: '6px', fontSize: '12px', border: '1px solid #ddd' }}>
                                 ⚡ <strong>SI</strong> {workflow.name.includes('Agent') ? 'Nouvel utilisateur s\'inscrit (Rôle: Agent)' : 'Facture impayée > 7 jours'}
                             </div>
                             <div style={{ textAlign: 'center', fontSize: '12px', color: '#ccc' }}>⬇️</div>
-                            <div style={{ padding: '8px', background: '#F4F7FE', borderRadius: '6px', fontSize: '12px', border: '1px solid #ddd' }}>
+                            <div style={{ padding: '8px', background: 'var(--muted)', borderRadius: '6px', fontSize: '12px', border: '1px solid #ddd' }}>
                                 🚀 <strong>ALORS</strong> {workflow.name.includes('Agent') ? 'Envoyer Email "Kit de démarrage"' : 'Envoyer Rappel SMS'}
                             </div>
                             {workflow.name.includes('Agent') && (
                                 <>
                                     <div style={{ textAlign: 'center', fontSize: '12px', color: '#ccc' }}>⬇️</div>
-                                    <div style={{ padding: '8px', background: '#F4F7FE', borderRadius: '6px', fontSize: '12px', border: '1px solid #ddd' }}>
+                                    <div style={{ padding: '8px', background: 'var(--muted)', borderRadius: '6px', fontSize: '12px', border: '1px solid #ddd' }}>
                                         🔔 <strong>ET</strong> Notifier Admin "Support"
                                     </div>
                                 </>
@@ -91,7 +91,7 @@ export default function WorkflowsPage() {
             {showModal && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '500px', maxWidth: '90%' }}>
-                        <h2 style={{ marginBottom: '24px', color: '#1B254B' }}>Créer un nouveau workflow</h2>
+                        <h2 style={{ marginBottom: '24px', color: 'var(--text-primary)' }}>Créer un nouveau workflow</h2>
                         <form onSubmit={(e) => { e.preventDefault(); alert('Workflow créé!'); setShowModal(false); }}>
                             <div style={{ marginBottom: '16px' }}>
                                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold', color: '#666' }}>Nom du workflow</label>
@@ -117,7 +117,7 @@ export default function WorkflowsPage() {
                             </div>
                             <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
                                 <button type="button" onClick={() => setShowModal(false)} style={{ flex: 1, padding: '12px', background: '#eee', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Annuler</button>
-                                <button type="submit" style={{ flex: 1, padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Créer</button>
+                                <button type="submit" style={{ flex: 1, padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Créer</button>
                             </div>
                         </form>
                     </div>

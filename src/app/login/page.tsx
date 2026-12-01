@@ -29,7 +29,7 @@ export default function LoginPage() {
         <div className={styles.container}>
             <div className={styles.card}>
                 <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-                    <h1 style={{ color: '#006AFF', fontWeight: 'bold', fontSize: '32px', marginBottom: '8px' }}>Diwaan</h1>
+                    <h1 style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '32px', marginBottom: '8px' }}>Noor Immo</h1>
                     <p style={{ color: '#666' }}>Connectez-vous pour accéder à votre espace.</p>
                 </div>
 
@@ -90,7 +90,7 @@ export default function LoginPage() {
                         type="submit"
                         style={{
                             width: '100%',
-                            background: '#006AFF',
+                            background: 'var(--primary)',
                             color: 'white',
                             padding: '14px',
                             border: 'none',
@@ -106,8 +106,8 @@ export default function LoginPage() {
                 </form>
 
                 <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '14px', color: '#666' }}>
-                    <p style={{ marginBottom: '8px' }}>Mot de passe oublié ? <a href="#" style={{ color: '#006AFF', textDecoration: 'none' }}>Réinitialiser</a></p>
-                    <p>Pas encore de compte ? <Link href="/register" style={{ color: '#006AFF', textDecoration: 'none', fontWeight: 'bold' }}>S'inscrire</Link></p>
+                    <p style={{ marginBottom: '8px' }}>Mot de passe oublié ? <a href="#" style={{ color: 'var(--primary)', textDecoration: 'none' }}>Réinitialiser</a></p>
+                    <p>Pas encore de compte ? <Link href="/register" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold' }}>S'inscrire</Link></p>
                 </div>
             </div>
         </div>

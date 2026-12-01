@@ -27,7 +27,7 @@ export default function AgentsPage() {
             <div style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 40px' }}>
                 <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '16px' }}>Trouver un Agent Immobilier</h1>
                 <p style={{ fontSize: '18px', color: '#666', marginBottom: '30px' }}>
-                    Que vous achetiez ou vendiez, Diwaan vous connecte avec les meilleurs experts locaux.
+                    Que vous achetiez ou vendiez, Noor Immo vous connecte avec les meilleurs experts locaux.
                 </p>
 
                 <form onSubmit={handleSearch} style={{ display: 'flex', gap: '10px', background: 'white', padding: '10px', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
@@ -57,7 +57,7 @@ export default function AgentsPage() {
                                 />
                                 <div>
                                     <h3 style={{ fontWeight: 'bold', fontSize: '18px' }}>{agent.name}</h3>
-                                    <div style={{ fontSize: '13px', color: '#006AFF', fontWeight: '500' }}>{agent.agency}</div>
+                                    <div style={{ fontSize: '13px', color: 'var(--primary)', fontWeight: '500' }}>{agent.agency}</div>
                                     <div style={{ fontSize: '13px', color: '#666' }}>📍 {agent.location}</div>
                                 </div>
                             </div>
@@ -65,7 +65,7 @@ export default function AgentsPage() {
                             {/* Specialties */}
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px' }}>
                                 {agent.specialties.slice(0, 3).map((spec, i) => (
-                                    <span key={i} style={{ background: '#EBF8FF', color: '#006AFF', padding: '4px 10px', borderRadius: '20px', fontSize: '11px', fontWeight: '500' }}>
+                                    <span key={i} style={{ background: '#EBF8FF', color: 'var(--primary)', padding: '4px 10px', borderRadius: '20px', fontSize: '11px', fontWeight: '500' }}>
                                         {spec}
                                     </span>
                                 ))}
@@ -74,17 +74,17 @@ export default function AgentsPage() {
                             {/* Stats */}
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '16px', fontSize: '13px' }}>
                                 <div style={{ textAlign: 'center' }}>
-                                    <div style={{ fontWeight: 'bold', color: '#1B254B' }}>{agent.propertiesSold}</div>
+                                    <div style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>{agent.propertiesSold}</div>
                                     <div style={{ color: '#888' }}>Ventes</div>
                                 </div>
                                 <div style={{ textAlign: 'center' }}>
-                                    <div style={{ fontWeight: 'bold', color: '#1B254B' }}>{agent.yearsExperience} ans</div>
+                                    <div style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>{agent.yearsExperience} ans</div>
                                     <div style={{ color: '#888' }}>Expérience</div>
                                 </div>
                                 <div style={{ textAlign: 'center' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
                                         <span style={{ color: '#F59E0B' }}>★</span>
-                                        <span style={{ fontWeight: 'bold', color: '#1B254B' }}>{agent.rating}</span>
+                                        <span style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>{agent.rating}</span>
                                     </div>
                                     <div style={{ color: '#888' }}>{agent.reviewCount} avis</div>
                                 </div>
@@ -119,7 +119,7 @@ export default function AgentsPage() {
             <div style={{ background: '#f0f4f8', padding: '40px', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px' }}>
                 <div>
                     <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '12px' }}>Vous êtes un agent immobilier ?</h2>
-                    <p style={{ color: '#666', marginBottom: '20px' }}>Rejoignez Diwaan Pro pour développer votre clientèle.</p>
+                    <p style={{ color: '#666', marginBottom: '20px' }}>Rejoignez Noor Immo Pro pour développer votre clientèle.</p>
                     <Link href="/pros" className="btn btn-outline">Découvrir les solutions Pro</Link>
                 </div>
                 <div style={{ fontSize: '60px' }}>🤝</div>

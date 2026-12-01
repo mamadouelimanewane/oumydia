@@ -28,9 +28,9 @@ export default function PriceMyRentalPage() {
             </form>
 
             {price && (
-                <div style={{ background: '#e6f0ff', padding: '32px', borderRadius: '12px', border: '1px solid #b3d1ff', textAlign: 'center', animation: 'fadeIn 0.5s' }}>
+                <div style={{ background: 'var(--muted)', padding: '32px', borderRadius: '12px', border: '1px solid #b3d1ff', textAlign: 'center', animation: 'fadeIn 0.5s' }}>
                     <div style={{ fontSize: '14px', color: '#666', marginBottom: '8px', textTransform: 'uppercase' }}>Loyer Mensuel Estimé</div>
-                    <div style={{ fontSize: '48px', fontWeight: 'bold', color: '#006AFF', marginBottom: '16px' }}>
+                    <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'var(--primary)', marginBottom: '16px' }}>
                         {price.toLocaleString('fr-FR')} FCFA
                     </div>
                     <p>Ce montant est basé sur les locations similaires dans votre quartier.</p>
@@ -39,7 +39,7 @@ export default function PriceMyRentalPage() {
 
             <div style={{ marginTop: '60px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px' }}>
                 <div>
-                    <h3 style={{ fontWeight: 'bold', marginBottom: '16px' }}>Pourquoi utiliser Diwaan ?</h3>
+                    <h3 style={{ fontWeight: 'bold', marginBottom: '16px' }}>Pourquoi utiliser Noor Immo ?</h3>
                     <ul style={{ lineHeight: 1.8, color: '#444', paddingLeft: '20px' }}>
                         <li>Données basées sur des milliers d'annonces réelles.</li>
                         <li>Ajustement selon les caractéristiques (meublé, piscine...).</li>

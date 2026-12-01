@@ -32,10 +32,10 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className={styles.container || 'container'} style={{ padding: '60px 20px', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f5f5f5' }}>
+        <div className={styles.container || 'container'} style={{ padding: '60px 20px', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--muted)' }}>
             <div style={{ background: 'white', padding: '40px', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', width: '100%', maxWidth: '400px' }}>
                 <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-                    <h1 style={{ color: '#006AFF', fontWeight: 'bold', fontSize: '32px', marginBottom: '8px' }}>Diwaan</h1>
+                    <h1 style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '32px', marginBottom: '8px' }}>Noor Immo</h1>
                     <p style={{ color: '#666' }}>Créez votre compte en quelques secondes.</p>
                 </div>
 
@@ -124,7 +124,7 @@ export default function RegisterPage() {
                 </form>
 
                 <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '14px', color: '#666' }}>
-                    <p>Déjà un compte ? <Link href="/login" style={{ color: '#006AFF', textDecoration: 'none', fontWeight: 'bold' }}>Se connecter</Link></p>
+                    <p>Déjà un compte ? <Link href="/login" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold' }}>Se connecter</Link></p>
                 </div>
             </div>
         </div>

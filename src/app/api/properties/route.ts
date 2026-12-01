@@ -73,10 +73,19 @@ export async function GET(request: NextRequest) {
 
         // Recherche textuelle
         if (search) {
+            const typesByLabel: Record<string, string> = {
+                appartement: 'APARTMENT', maison: 'HOUSE', villa: 'VILLA',
+                studio: 'STUDIO', terrain: 'LAND', commerce: 'COMMERCIAL',
+            };
+            const searchLabel = search.toLocaleLowerCase('fr');
+            const matchedType = Object.hasOwn(typesByLabel, searchLabel) ? typesByLabel[searchLabel] : undefined;
             where.OR = [
                 { title: { contains: search, mode: 'insensitive' } },
                 { description: { contains: search, mode: 'insensitive' } },
                 { address: { contains: search, mode: 'insensitive' } },
+                { city: { contains: search, mode: 'insensitive' } },
+                { neighborhood: { contains: search, mode: 'insensitive' } },
+                ...(matchedType ? [{ type: matchedType }] : []),
             ];
         }
 

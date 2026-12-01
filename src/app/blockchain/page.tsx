@@ -88,7 +88,7 @@ export default function BlockchainPage() {
             </tbody>
           </table>
         </div>
-        <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '12px', textAlign: 'center', marginTop: '32px', fontStyle: 'italic' }}>Securise par Diwaan ChainT - Registre prive conforme OHADA et loi senegalaise sur la protection des donnees</p>
+        <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '12px', textAlign: 'center', marginTop: '32px', fontStyle: 'italic' }}>Securise par Noor Immo ChainT - Registre prive conforme OHADA et loi senegalaise sur la protection des donnees</p>
       </div>
 
     </div>

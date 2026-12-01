@@ -8,13 +8,14 @@ import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-    applicationName: 'Diwaan Immo',
+    title: 'Noor Immo',
+    applicationName: 'Noor Immo',
     description: 'Plateforme immobilière intelligente au Sénégal',
     manifest: '/manifest.json',
     appleWebApp: {
         capable: true,
         statusBarStyle: 'default',
-        title: 'Diwaan Immo',
+        title: 'Noor Immo',
     },
     formatDetection: { telephone: false },
 };
@@ -27,7 +28,7 @@ export default function RootLayout({
     return (
         <html lang="fr">
             <head>
-                <meta name="theme-color" content="#006AFF" />
+                <meta name="theme-color" content="#103458" />
                 <link rel="apple-touch-icon" href="/icon-192x192.png" />
                 <link rel="icon" type="image/png" sizes="32x32" href="/icon-192x192.png" />
                 <link rel="icon" type="image/png" sizes="16x16" href="/icon-192x192.png" />

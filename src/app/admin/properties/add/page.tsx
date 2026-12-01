@@ -85,7 +85,7 @@ export default function AddPropertyForm() {
     return (
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 24px' }}>
             <div style={{ marginBottom: '32px' }}>
-                <h1 style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '8px', color: '#1B254B' }}>
+                <h1 style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '8px', color: 'var(--text-primary)' }}>
                     Ajouter une Propriété
                 </h1>
                 <p style={{ color: '#666', fontSize: '16px' }}>
@@ -104,7 +104,7 @@ export default function AddPropertyForm() {
 
                 {/* Informations de Base */}
                 <div style={{ background: 'white', padding: '32px', borderRadius: '16px', marginBottom: '24px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-                    <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px', color: '#1B254B' }}>
+                    <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px', color: 'var(--text-primary)' }}>
                         Informations de Base
                     </h2>
 
@@ -211,7 +211,7 @@ export default function AddPropertyForm() {
 
                 {/* Localisation */}
                 <div style={{ background: 'white', padding: '32px', borderRadius: '16px', marginBottom: '32px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-                    <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px', color: '#1B254B' }}>
+                    <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px', color: 'var(--text-primary)' }}>
                         Localisation
                     </h2>
 

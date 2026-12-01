@@ -44,19 +44,19 @@ export default function AdminLoginPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+            background: 'var(--background)', padding: '16px'
         }}>
             <div style={{
                 background: 'white',
-                padding: '48px',
+                padding: 'clamp(20px, 6vw, 40px)',
                 borderRadius: '16px',
                 boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
                 width: '100%',
                 maxWidth: '400px'
             }}>
                 <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-                    <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '8px' }}>
-                        🔐 Admin Diwaan
+                    <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>
+                        🔐 Admin Noor Immo
                     </h1>
                     <p style={{ color: '#888' }}>Accès réservé aux administrateurs</p>
                 </div>

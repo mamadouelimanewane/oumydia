@@ -6,19 +6,19 @@ export default function GuideJuridiquePage() {
     return (
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 24px' }}>
             <div style={{ marginBottom: '30px', fontSize: '14px', color: '#666' }}>
-                <Link href="/guides" style={{ color: '#006AFF' }}>← Retour aux guides</Link>
+                <Link href="/guides" style={{ color: 'var(--primary)' }}>← Retour aux guides</Link>
             </div>
 
             <div style={{ marginBottom: '40px', textAlign: 'center' }}>
                 <div style={{ fontSize: '64px', marginBottom: '20px' }}>📝</div>
-                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px' }}>
+                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>
                     Guide Juridique & Notaires
                 </h1>
                 <p style={{ fontSize: '18px', color: '#666', lineHeight: '1.6' }}>
                     Sécurisez votre transaction immobilière : documents, notaires, démarches légales
                 </p>
                 <div style={{ marginTop: '20px', display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                    <span style={{ padding: '6px 16px', background: '#E6F2FF', color: '#006AFF', borderRadius: '20px', fontSize: '14px', fontWeight: '500' }}>
+                    <span style={{ padding: '6px 16px', background: 'var(--muted)', color: 'var(--primary)', borderRadius: '20px', fontSize: '14px', fontWeight: '500' }}>
                         ⏱️ Temps de lecture : 10 min
                     </span>
                     <span style={{ padding: '6px 16px', background: '#E6F8F1', color: '#05CD99', borderRadius: '20px', fontSize: '14px', fontWeight: '500' }}>
@@ -30,7 +30,7 @@ export default function GuideJuridiquePage() {
             <div style={{ fontSize: '16px', lineHeight: '1.8', color: '#333' }}>
 
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #E63946', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #E63946', paddingLeft: '20px' }}>
                         👨‍⚖️ Le Rôle du Notaire
                     </h2>
 
@@ -48,8 +48,8 @@ export default function GuideJuridiquePage() {
                         </ul>
                     </div>
 
-                    <div style={{ background: '#E6F2FF', padding: '25px', borderRadius: '12px' }}>
-                        <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '15px', color: '#006AFF' }}>
+                    <div style={{ background: 'var(--muted)', padding: '25px', borderRadius: '12px' }}>
+                        <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '15px', color: 'var(--primary)' }}>
                             💰 Frais de notaire détaillés
                         </h4>
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -62,11 +62,11 @@ export default function GuideJuridiquePage() {
                                 ].map((f, i) => (
                                     <tr key={i} style={{ borderBottom: '1px solid #ddd', background: i % 2 === 0 ? 'white' : '#F9FAFB' }}>
                                         <td style={{ padding: '12px' }}>{f.libelle}</td>
-                                        <td style={{ padding: '12px', fontWeight: 'bold', color: '#006AFF' }}>{f.taux}</td>
+                                        <td style={{ padding: '12px', fontWeight: 'bold', color: 'var(--primary)' }}>{f.taux}</td>
                                         <td style={{ padding: '12px', textAlign: 'right' }}>{f.exemple}</td>
                                     </tr>
                                 ))}
-                                <tr style={{ borderTop: '3px solid #006AFF', background: '#E6F2FF', fontWeight: 'bold', fontSize: '16px' }}>
+                                <tr style={{ borderTop: '3px solid #006AFF', background: 'var(--muted)', fontWeight: 'bold', fontSize: '16px' }}>
                                     <td style={{ padding: '15px' }} colSpan={2}>TOTAL (pour un bien à 50M)</td>
                                     <td style={{ padding: '15px', textAlign: 'right', color: '#E63946' }}>~5.650.000 - 6.450.000 FCFA</td>
                                 </tr>
@@ -79,7 +79,7 @@ export default function GuideJuridiquePage() {
                 </section>
 
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #006AFF', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #006AFF', paddingLeft: '20px' }}>
                         📄 Documents Juridiques Essentiels
                     </h2>
 
@@ -106,8 +106,8 @@ export default function GuideJuridiquePage() {
                                 checks: ['À jour', 'Signé géomètre', 'Correspond au TF']
                             }
                         ].map((item, i) => (
-                            <div key={i} style={{ padding: '20px', background: '#E6F2FF', borderRadius: '12px', border: '2px solid #006AFF' }}>
-                                <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '10px', color: '#006AFF' }}>
+                            <div key={i} style={{ padding: '20px', background: 'var(--muted)', borderRadius: '12px', border: '2px solid #006AFF' }}>
+                                <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '10px', color: 'var(--primary)' }}>
                                     {item.doc}
                                 </h3>
                                 <p style={{ fontSize: '14px', marginBottom: '15px' }}>{item.desc}</p>
@@ -123,7 +123,7 @@ export default function GuideJuridiquePage() {
                 </section>
 
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #05CD99', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #05CD99', paddingLeft: '20px' }}>
                         🔄 Étapes chez le Notaire
                     </h2>
 
@@ -154,7 +154,7 @@ export default function GuideJuridiquePage() {
                 </section>
 
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
                         ⚖️ Législation Applicable
                     </h2>
 

@@ -6,12 +6,12 @@ export default function GuideConstructionPage() {
     return (
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 24px' }}>
             <div style={{ marginBottom: '30px', fontSize: '14px', color: '#666' }}>
-                <Link href="/guides" style={{ color: '#006AFF' }}>← Retour aux guides</Link>
+                <Link href="/guides" style={{ color: 'var(--primary)' }}>← Retour aux guides</Link>
             </div>
 
             <div style={{ marginBottom: '40px', textAlign: 'center' }}>
                 <div style={{ fontSize: '64px', marginBottom: '20px' }}>🏗️</div>
-                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px' }}>
+                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>
                     Guide Construire sa Maison
                 </h1>
                 <p style={{ fontSize: '18px', color: '#666', lineHeight: '1.6' }}>
@@ -22,7 +22,7 @@ export default function GuideConstructionPage() {
             <div style={{ fontSize: '16px', lineHeight: '1.8', color: '#333' }}>
 
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
                         🏞️ Choisir et Acheter un Terrain
                     </h2>
 
@@ -50,8 +50,8 @@ export default function GuideConstructionPage() {
                         </div>
                     </div>
 
-                    <div style={{ background: '#E6F2FF', padding: '25px', borderRadius: '12px' }}>
-                        <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '15px', color: '#006AFF' }}>
+                    <div style={{ background: 'var(--muted)', padding: '25px', borderRadius: '12px' }}>
+                        <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '15px', color: 'var(--primary)' }}>
                             💰 Prix terrain par zone (Dakar)
                         </h4>
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -65,7 +65,7 @@ export default function GuideConstructionPage() {
                                 ].map((z, i) => (
                                     <tr key={i} style={{ borderBottom: '1px solid #ddd', background: i % 2 === 0 ? 'white' : '#F9FAFB' }}>
                                         <td style={{ padding: '12px', fontWeight: '500' }}>{z.zone}</td>
-                                        <td style={{ padding: '12px', textAlign: 'right', color: '#006AFF', fontWeight: 'bold' }}>{z.prix} FCFA/m²</td>
+                                        <td style={{ padding: '12px', textAlign: 'right', color: 'var(--primary)', fontWeight: 'bold' }}>{z.prix} FCFA/m²</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -74,7 +74,7 @@ export default function GuideConstructionPage() {
                 </section>
 
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #FFB547', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #FFB547', paddingLeft: '20px' }}>
                         🏛️ Permis de Construire
                     </h2>
 
@@ -125,7 +125,7 @@ export default function GuideConstructionPage() {
                 </section>
 
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #05CD99', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #05CD99', paddingLeft: '20px' }}>
                         👷 Budget de Construction
                     </h2>
 
@@ -182,7 +182,7 @@ export default function GuideConstructionPage() {
                 </section>
 
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #E63946', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #E63946', paddingLeft: '20px' }}>
                         👨‍🔧 Trouver des Professionnels
                     </h2>
 
@@ -230,7 +230,7 @@ export default function GuideConstructionPage() {
                 </section>
 
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
                         📅 Planning Type
                     </h2>
 
@@ -261,7 +261,7 @@ export default function GuideConstructionPage() {
                             display: 'inline-block',
                             padding: '16px 40px',
                             background: 'white',
-                            color: '#4318FF',
+                            color: 'var(--primary)',
                             borderRadius: '12px',
                             fontWeight: 'bold',
                             fontSize: '18px',

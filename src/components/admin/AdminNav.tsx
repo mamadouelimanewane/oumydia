@@ -139,7 +139,7 @@ export default function AdminSidebar() {
                 <Link href="/" className="flex items-center gap-2">
                     <span className="text-2xl">🏠</span>
                     <div>
-                        <h1 className="text-xl font-bold">Diwaan</h1>
+                        <h1 className="text-xl font-bold">Noor Immo</h1>
                         <p className="text-xs text-gray-400">Backoffice Admin</p>
                     </div>
                 </Link>

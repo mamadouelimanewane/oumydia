@@ -9,8 +9,8 @@ export default function SystemPage() {
 
     // Mock Data for Roles
     const roles = [
-        { id: 1, name: 'Super Admin', users: 2, permissions: ['Tout accès', 'Gestion Totale'], color: '#4318FF' },
-        { id: 2, name: 'Modérateur', users: 5, permissions: ['Valider annonces', 'Gérer contenu', 'Bannir utilisateurs'], color: '#006AFF' },
+        { id: 1, name: 'Super Admin', users: 2, permissions: ['Tout accès', 'Gestion Totale'], color: 'var(--primary)' },
+        { id: 2, name: 'Modérateur', users: 5, permissions: ['Valider annonces', 'Gérer contenu', 'Bannir utilisateurs'], color: 'var(--primary)' },
         { id: 3, name: 'Support', users: 8, permissions: ['Lire messages', 'Répondre', 'Voir profils'], color: '#05CD99' },
         { id: 4, name: 'Agent', users: 142, permissions: ['Créer annonces', 'Gérer son profil', 'Voir statistiques'], color: '#FFB547' },
     ];
@@ -19,7 +19,7 @@ export default function SystemPage() {
 
     return (
         <div>
-            <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B', marginBottom: '24px' }}>Système & Configuration</h1>
+            <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '24px' }}>Système & Configuration</h1>
 
             {/* Navigation Tabs */}
             <div style={{ display: 'flex', gap: '20px', marginBottom: '24px', borderBottom: '1px solid #eee', overflowX: 'auto' }}>
@@ -105,12 +105,12 @@ export default function SystemPage() {
             {/* --- PROFIL ENTREPRISE --- */}
             {activeTab === 'profile' && (
                 <div style={{ background: 'white', padding: '32px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)', maxWidth: '900px' }}>
-                    <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1B254B', marginBottom: '24px' }}>Identité de l'entreprise</h3>
+                    <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '24px' }}>Identité de l'entreprise</h3>
 
                     {/* Logo & Basic Info */}
                     <div style={{ display: 'flex', gap: '32px', marginBottom: '32px', borderBottom: '1px solid #f5f5f5', paddingBottom: '32px' }}>
                         <div style={{ textAlign: 'center' }}>
-                            <div style={{ width: '120px', height: '120px', borderRadius: '50%', background: '#F4F7FE', border: '2px dashed #ccc', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px', overflow: 'hidden' }}>
+                            <div style={{ width: '120px', height: '120px', borderRadius: '50%', background: 'var(--muted)', border: '2px dashed #ccc', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px', overflow: 'hidden' }}>
                                 <span style={{ fontSize: '40px' }}>🏢</span>
                                 {/* <img src="/logo.png" alt="Logo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> */}
                             </div>
@@ -120,7 +120,7 @@ export default function SystemPage() {
                         <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                             <div>
                                 <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: '#444' }}>Nom de l'entreprise</label>
-                                <input type="text" defaultValue="Diwaan Immobilier" style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #ddd' }} />
+                                <input type="text" defaultValue="Noor Immo" style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #ddd' }} />
                             </div>
                             <div>
                                 <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: '#444' }}>Slogan</label>
@@ -128,13 +128,13 @@ export default function SystemPage() {
                             </div>
                             <div style={{ gridColumn: 'span 2' }}>
                                 <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: '#444' }}>Description courte (SEO)</label>
-                                <textarea style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #ddd', height: '80px', resize: 'none' }} defaultValue="Diwaan est la plateforme leader de l'immobilier au Sénégal. Achetez, louez et vendez en toute simplicité." />
+                                <textarea style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #ddd', height: '80px', resize: 'none' }} defaultValue="Noor Immo est la plateforme leader de l'immobilier au Sénégal. Achetez, louez et vendez en toute simplicité." />
                             </div>
                         </div>
                     </div>
 
                     {/* Contact & Legal */}
-                    <h4 style={{ fontSize: '16px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px' }}>Coordonnées & Mentions Légales</h4>
+                    <h4 style={{ fontSize: '16px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>Coordonnées & Mentions Légales</h4>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                         <div>
                             <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: '#444' }}>Email de contact</label>
@@ -155,7 +155,7 @@ export default function SystemPage() {
                     </div>
 
                     <div style={{ marginTop: '32px', textAlign: 'right' }}>
-                        <button style={{ background: '#006AFF', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Sauvegarder le profil</button>
+                        <button style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Sauvegarder le profil</button>
                     </div>
                 </div>
             )}
@@ -163,7 +163,7 @@ export default function SystemPage() {
             {/* --- APPARENCE --- */}
             {activeTab === 'appearance' && (
                 <div style={{ background: 'white', padding: '32px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)', maxWidth: '900px' }}>
-                    <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1B254B', marginBottom: '24px' }}>Personnalisation & Thèmes</h3>
+                    <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '24px' }}>Personnalisation & Thèmes</h3>
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px' }}>
 
@@ -269,10 +269,10 @@ export default function SystemPage() {
                 <div style={{ background: 'white', padding: '32px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
                         <div>
-                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1B254B' }}>Gestion des Rôles</h3>
+                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Gestion des Rôles</h3>
                             <p style={{ color: '#888', fontSize: '14px', marginTop: '4px' }}>Définissez qui peut faire quoi sur la plateforme.</p>
                         </div>
-                        <button style={{ background: '#006AFF', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>+ Nouveau Rôle</button>
+                        <button style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>+ Nouveau Rôle</button>
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
@@ -284,14 +284,14 @@ export default function SystemPage() {
                                     </div>
                                     <button style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#888', fontSize: '18px' }}>⚙️</button>
                                 </div>
-                                <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '8px' }}>
+                                <div style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>
                                     {role.users} <span style={{ fontSize: '14px', fontWeight: 'normal', color: '#888' }}>utilisateurs</span>
                                 </div>
                                 <div style={{ borderTop: '1px solid #f9f9f9', paddingTop: '16px', marginTop: '16px' }}>
                                     <p style={{ fontSize: '12px', color: '#A3AED0', marginBottom: '10px', fontWeight: 'bold', textTransform: 'uppercase' }}>Permissions</p>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                                         {role.permissions.map((perm, idx) => (
-                                            <span key={idx} style={{ fontSize: '12px', background: '#F4F7FE', padding: '4px 10px', borderRadius: '4px', color: '#555', fontWeight: '500' }}>{perm}</span>
+                                            <span key={idx} style={{ fontSize: '12px', background: 'var(--muted)', padding: '4px 10px', borderRadius: '4px', color: '#555', fontWeight: '500' }}>{perm}</span>
                                         ))}
                                     </div>
                                 </div>
@@ -304,14 +304,14 @@ export default function SystemPage() {
             {/* --- FISCALITE --- */}
             {activeTab === 'fiscality' && (
                 <div style={{ background: 'white', padding: '32px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)', maxWidth: '900px' }}>
-                    <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1B254B', marginBottom: '8px' }}>Configuration Fiscale</h3>
+                    <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>Configuration Fiscale</h3>
                     <p style={{ color: '#666', fontSize: '14px', marginBottom: '32px' }}>Définissez les taux de taxes et frais appliqués par défaut sur la plateforme.</p>
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
 
                         {/* TVA et Taxes Générales */}
                         <div>
-                            <h4 style={{ fontSize: '14px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px', textTransform: 'uppercase', borderBottom: '1px solid #eee', paddingBottom: '8px' }}>Taxes Générales</h4>
+                            <h4 style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px', textTransform: 'uppercase', borderBottom: '1px solid #eee', paddingBottom: '8px' }}>Taxes Générales</h4>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: '#444' }}>Taux TVA (Taxe sur la Valeur Ajoutée)</label>
@@ -333,7 +333,7 @@ export default function SystemPage() {
 
                         {/* Frais Immobiliers */}
                         <div>
-                            <h4 style={{ fontSize: '14px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px', textTransform: 'uppercase', borderBottom: '1px solid #eee', paddingBottom: '8px' }}>Transactions Immobilières</h4>
+                            <h4 style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px', textTransform: 'uppercase', borderBottom: '1px solid #eee', paddingBottom: '8px' }}>Transactions Immobilières</h4>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: '#444' }}>Droits d'Enregistrement (Vente)</label>
@@ -371,7 +371,7 @@ export default function SystemPage() {
                     </div>
 
                     <div style={{ marginTop: '32px', textAlign: 'right' }}>
-                        <button style={{ background: '#006AFF', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Mettre à jour les taux</button>
+                        <button style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Mettre à jour les taux</button>
                     </div>
                 </div>
             )}

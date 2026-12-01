@@ -27,7 +27,7 @@ export default function LegalAdminPage() {
         <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
                 <div>
-                    <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B' }}>Gestion Juridique & Base Documentaire</h1>
+                    <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Gestion Juridique & Base Documentaire</h1>
                     <p style={{ color: '#666', fontSize: '14px' }}>Gérez les sources de données pour l'Assistant IA et la conformité.</p>
                 </div>
                 <button
@@ -72,7 +72,7 @@ export default function LegalAdminPage() {
                             <tbody>
                                 {laws.map(law => (
                                     <tr key={law.id} style={{ borderBottom: '1px solid #eee' }}>
-                                        <td style={{ padding: '16px 12px', fontWeight: '500', color: '#1B254B' }}>{law.title}</td>
+                                        <td style={{ padding: '16px 12px', fontWeight: '500', color: 'var(--text-primary)' }}>{law.title}</td>
                                         <td style={{ padding: '16px 12px' }}>
                                             <span style={{
                                                 padding: '4px 10px',
@@ -99,7 +99,7 @@ export default function LegalAdminPage() {
                 {/* Upload Form */}
                 <div style={{ minWidth: '300px' }}>
                     <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 4px 6px rgba(0,0,0,0.02)', position: 'sticky', top: '100px' }}>
-                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px', color: '#1B254B' }}>
+                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-primary)' }}>
                             <Upload size={20} /> Ajout Manuel
                         </h3>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -138,10 +138,10 @@ export default function LegalAdminPage() {
 function StatCard({ title, value, icon }: any) {
     return (
         <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 4px rgba(0,0,0,0.02)', display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ width: '56px', height: '56px', background: '#F4F7FE', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px' }}>{icon}</div>
+            <div style={{ width: '56px', height: '56px', background: 'var(--muted)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px' }}>{icon}</div>
             <div>
                 <div style={{ fontSize: '14px', color: '#A3AED0', marginBottom: '4px' }}>{title}</div>
-                <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B' }}>{value}</div>
+                <div style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)' }}>{value}</div>
             </div>
         </div>
     )

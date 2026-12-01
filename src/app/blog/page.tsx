@@ -2,7 +2,7 @@ export default function BlogPage() {
     return (
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '60px 24px' }}>
             <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: '#1A202C', marginBottom: '16px' }}>Actualités Immobilières</h1>
+                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>Actualités Immobilières</h1>
                 <p style={{ fontSize: '18px', color: '#4A5568' }}>Les dernières nouvelles, tendances et analyses du marché immobilier au Sénégal.</p>
             </div>
 
@@ -51,9 +51,9 @@ export default function BlogPage() {
                         </div>
                         <div style={{ padding: '24px' }}>
                             <div style={{ fontSize: '12px', color: '#718096', marginBottom: '8px', fontWeight: 'bold' }}>{post.date} - ACTUALITÉ</div>
-                            <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '12px', color: '#2D3748', lineHeight: '1.4' }}>{post.title}</h3>
+                            <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--text-primary)', lineHeight: '1.4' }}>{post.title}</h3>
                             <p style={{ color: '#4A5568', lineHeight: '1.6', fontSize: '15px' }}>{post.desc}</p>
-                            <button style={{ marginTop: '16px', color: '#006AFF', background: 'none', border: 'none', fontWeight: 'bold', fontSize: '14px', cursor: 'pointer' }}>Lire la suite →</button>
+                            <button style={{ marginTop: '16px', color: 'var(--primary)', background: 'none', border: 'none', fontWeight: 'bold', fontSize: '14px', cursor: 'pointer' }}>Lire la suite →</button>
                         </div>
                     </div>
                 ))}

@@ -15,17 +15,17 @@ export default function RatesPage() {
                 <tbody>
                     <tr style={{ borderBottom: '1px solid #eee' }}>
                         <td style={{ padding: '16px', fontWeight: 'bold' }}>Fixe 15 ans</td>
-                        <td style={{ padding: '16px', color: '#006AFF', fontWeight: 'bold' }}>5.85%</td>
+                        <td style={{ padding: '16px', color: 'var(--primary)', fontWeight: 'bold' }}>5.85%</td>
                         <td style={{ padding: '16px' }}>6.12%</td>
                     </tr>
                     <tr style={{ borderBottom: '1px solid #eee' }}>
                         <td style={{ padding: '16px', fontWeight: 'bold' }}>Fixe 20 ans</td>
-                        <td style={{ padding: '16px', color: '#006AFF', fontWeight: 'bold' }}>6.50%</td>
+                        <td style={{ padding: '16px', color: 'var(--primary)', fontWeight: 'bold' }}>6.50%</td>
                         <td style={{ padding: '16px' }}>6.78%</td>
                     </tr>
                     <tr style={{ borderBottom: '1px solid #eee' }}>
                         <td style={{ padding: '16px', fontWeight: 'bold' }}>Fixe 25 ans</td>
-                        <td style={{ padding: '16px', color: '#006AFF', fontWeight: 'bold' }}>6.95%</td>
+                        <td style={{ padding: '16px', color: 'var(--primary)', fontWeight: 'bold' }}>6.95%</td>
                         <td style={{ padding: '16px' }}>7.25%</td>
                     </tr>
                 </tbody>

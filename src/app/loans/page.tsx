@@ -69,7 +69,7 @@ export default function FinancingGuidePage() {
 
             {/* Header & Disclaimer */}
             <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-                <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '16px', color: '#1A202C' }}>Guide du Financement Immobilier au Sénégal</h1>
+                <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '16px', color: 'var(--text-primary)' }}>Guide du Financement Immobilier au Sénégal</h1>
                 <p style={{ fontSize: '18px', color: '#4A5568', maxWidth: '800px', margin: '0 auto' }}>
                     Tout ce qu'il faut savoir pour préparer votre crédit immobilier : calculatrices, documents requis et conseils pour la diaspora.
                 </p>
@@ -77,7 +77,7 @@ export default function FinancingGuidePage() {
                 <div style={{ marginTop: '24px', padding: '12px 20px', background: '#FFF5F5', border: '1px solid #FED7D7', borderRadius: '8px', display: 'inline-flex', alignItems: 'center', gap: '12px', textAlign: 'left' }}>
                     <Info size={24} color="#C53030" />
                     <div style={{ fontSize: '14px', color: '#742A2A' }}>
-                        <strong>Note Importante :</strong> Diwaan n'est pas une banque. Nous vous fournissons ces outils à titre informatif pour vous aider à préparer votre dossier auprès de nos banques partenaires.
+                        <strong>Note Importante :</strong> Noor Immo n'est pas une banque. Nous vous fournissons ces outils à titre informatif pour vous aider à préparer votre dossier auprès de nos banques partenaires.
                     </div>
                 </div>
             </div>
@@ -182,7 +182,7 @@ export default function FinancingGuidePage() {
 
                         <div className="calculator-results" style={{ background: '#F7FAFC', padding: '24px', borderRadius: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
                             <div style={{ marginBottom: '8px', fontSize: '14px', color: '#4A5568', fontWeight: 600 }}>Mensualité Estimée</div>
-                            <div style={{ fontSize: '42px', fontWeight: '800', color: '#006AFF', marginBottom: '24px' }}>
+                            <div style={{ fontSize: '42px', fontWeight: '800', color: 'var(--primary)', marginBottom: '24px' }}>
                                 {Math.round(monthlyPayment).toLocaleString('fr-FR')} <span style={{ fontSize: '20px', color: '#718096' }}>FCFA</span>
                             </div>
 
@@ -291,7 +291,7 @@ export default function FinancingGuidePage() {
                     </div>
                 </section>
 
-                {/* 3. DIWAAN DIASPORA GUIDE */}
+                {/* 3. Noor Immo DIASPORA GUIDE */}
                 <section style={{ background: '#2D3748', color: 'white', padding: '40px', borderRadius: '16px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
                         <Globe color="#63B3ED" size={32} />
@@ -305,7 +305,7 @@ export default function FinancingGuidePage() {
                             <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: '#63B3ED' }}>Le Processus :</h4>
                             <ol style={{ paddingLeft: '20px', color: '#E2E8F0', lineHeight: '1.8' }}>
                                 <li style={{ marginBottom: '8px' }}>Ouvrir un compte bancaire "Diaspora" à distance auprès d'une banque locale.</li>
-                                <li style={{ marginBottom: '8px' }}>Identifier le bien via des agences vérifiées (comme Diwaan).</li>
+                                <li style={{ marginBottom: '8px' }}>Identifier le bien via des agences vérifiées (comme Noor Immo).</li>
                                 <li style={{ marginBottom: '8px' }}>Signer une promesse de vente (peut se faire par procuration notariée).</li>
                                 <li style={{ marginBottom: '8px' }}>Soumettre le dossier de crédit (voir liste ci-dessus).</li>
                                 <li style={{ marginBottom: '8px' }}>Déblocage des fonds directement chez le notaire (jamais au vendeur).</li>
@@ -328,7 +328,7 @@ export default function FinancingGuidePage() {
                                 </li>
                             </ul>
                             <Link href="/agents">
-                                <button style={{ marginTop: '20px', width: '100%', padding: '12px', background: 'white', color: '#2D3748', fontWeight: 'bold', borderRadius: '8px', border: 'none', cursor: 'pointer' }}>
+                                <button style={{ marginTop: '20px', width: '100%', padding: '12px', background: 'white', color: 'var(--text-primary)', fontWeight: 'bold', borderRadius: '8px', border: 'none', cursor: 'pointer' }}>
                                     Parler à un agent spécialisé Diaspora
                                 </button>
                             </Link>
@@ -358,7 +358,7 @@ export default function FinancingGuidePage() {
                                     <Building size={24} color="#A0AEC0" />
                                 </div>
                                 <h3 style={{ fontWeight: 'bold', fontSize: '16px', marginBottom: '8px' }}>{bank.name}</h3>
-                                <span style={{ fontSize: '12px', color: '#006AFF', background: '#EBF8FF', padding: '4px 10px', borderRadius: '20px' }}>
+                                <span style={{ fontSize: '12px', color: 'var(--primary)', background: '#EBF8FF', padding: '4px 10px', borderRadius: '20px' }}>
                                     {bank.type}
                                 </span>
                             </div>

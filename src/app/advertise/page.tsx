@@ -28,7 +28,7 @@ export default function AdvertisePage() {
                                     <Image src="/images/advertise/agent_broker_door.png" alt="Agent ou courtier" fill style={{ objectFit: 'cover' }} />
                                 </div>
                                 <div style={{ padding: '24px' }}>
-                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#006AFF' }}>Je suis agent ou courtier</h3>
+                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--primary)' }}>Je suis agent ou courtier</h3>
                                 </div>
                             </div>
                         </Link>
@@ -40,7 +40,7 @@ export default function AdvertisePage() {
                                     <Image src="/images/advertise/property_manager_building.png" alt="Gestionnaire immobilier" fill style={{ objectFit: 'cover' }} />
                                 </div>
                                 <div style={{ padding: '24px' }}>
-                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#006AFF' }}>Je suis gestionnaire immobilier</h3>
+                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--primary)' }}>Je suis gestionnaire immobilier</h3>
                                 </div>
                             </div>
                         </Link>
@@ -52,7 +52,7 @@ export default function AdvertisePage() {
                                     <Image src="/images/advertise/landlord_group.png" alt="Propriétaire" fill style={{ objectFit: 'cover' }} />
                                 </div>
                                 <div style={{ padding: '24px' }}>
-                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#006AFF' }}>Je suis propriétaire.</h3>
+                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--primary)' }}>Je suis propriétaire.</h3>
                                 </div>
                             </div>
                         </Link>
@@ -64,7 +64,7 @@ export default function AdvertisePage() {
                                     <Image src="/images/advertise/lender_walking.png" alt="Prêteur" fill style={{ objectFit: 'cover' }} />
                                 </div>
                                 <div style={{ padding: '24px' }}>
-                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#006AFF' }}>Je suis un prêteur ou un agent de crédit</h3>
+                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--primary)' }}>Je suis un prêteur ou un agent de crédit</h3>
                                 </div>
                             </div>
                         </Link>
@@ -76,7 +76,7 @@ export default function AdvertisePage() {
                                     <Image src="/images/advertise/builder_construction.png" alt="Constructeur" fill style={{ objectFit: 'cover' }} />
                                 </div>
                                 <div style={{ padding: '24px' }}>
-                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#006AFF' }}>Je suis un constructeur</h3>
+                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--primary)' }}>Je suis un constructeur</h3>
                                 </div>
                             </div>
                         </Link>
@@ -88,7 +88,7 @@ export default function AdvertisePage() {
                                     <Image src="/images/advertise/brand_laptop.png" alt="Annonceur" fill style={{ objectFit: 'cover' }} />
                                 </div>
                                 <div style={{ padding: '24px' }}>
-                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#006AFF' }}>Je suis un annonceur de marque ou local</h3>
+                                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--primary)' }}>Je suis un annonceur de marque ou local</h3>
                                 </div>
                             </div>
                         </Link>

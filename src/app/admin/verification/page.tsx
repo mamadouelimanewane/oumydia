@@ -16,7 +16,7 @@ export default function VerificationPage() {
 
             {/* List */}
             <div style={{ background: 'white', borderRadius: '16px', padding: '24px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)', overflowY: 'auto' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px' }}>Documents en attente</h3>
+                <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px' }}>Documents en attente</h3>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     {pendingDocs.map(doc => (

@@ -7,7 +7,7 @@ export default function IntelligencePage() {
 
     return (
         <div>
-            <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B', marginBottom: '24px' }}>Intelligence & Analytics IA</h1>
+            <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '24px' }}>Intelligence & Analytics IA</h1>
 
             {/* Tabs */}
             <div style={{ display: 'flex', gap: '8px', marginBottom: '24px', borderBottom: '2px solid #eee' }}>
@@ -66,7 +66,7 @@ export default function IntelligencePage() {
 
             {activeTab === 'predictions' && (
                 <div style={{ background: 'white', padding: '32px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
-                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px', color: '#1B254B' }}>Prédictions pour Q1 2026</h3>
+                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px', color: 'var(--text-primary)' }}>Prédictions pour Q1 2026</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                         <PredictionItem title="Prix médian à Dakar" prediction="+12%" confidence="85%" />
                         <PredictionItem title="Volume de transactions" prediction="+5%" confidence="72%" />
@@ -107,7 +107,7 @@ function InsightCard({ icon, title, value, description, color }: any) {
         <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)', borderLeft: `4px solid ${color}` }}>
             <div style={{ fontSize: '32px', marginBottom: '12px' }}>{icon}</div>
             <h4 style={{ fontSize: '14px', color: '#A3AED0', marginBottom: '4px' }}>{title}</h4>
-            <h2 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B', marginBottom: '8px' }}>{value}</h2>
+            <h2 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>{value}</h2>
             <p style={{ fontSize: '13px', color: '#666' }}>{description}</p>
         </div>
     );
@@ -115,8 +115,8 @@ function InsightCard({ icon, title, value, description, color }: any) {
 
 function PredictionItem({ title, prediction, confidence }: any) {
     return (
-        <div style={{ display: 'flex', justifyContent: 'space-between', padding: '16px', background: '#F4F7FE', borderRadius: '8px' }}>
-            <span style={{ fontWeight: '500', color: '#1B254B' }}>{title}</span>
+        <div style={{ display: 'flex', justifyContent: 'space-between', padding: '16px', background: 'var(--muted)', borderRadius: '8px' }}>
+            <span style={{ fontWeight: '500', color: 'var(--text-primary)' }}>{title}</span>
             <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
                 <span style={{ fontWeight: 'bold', color: '#05CD99', fontSize: '18px' }}>{prediction}</span>
                 <span style={{ fontSize: '12px', color: '#666' }}>Confiance: {confidence}</span>
@@ -131,13 +131,13 @@ function RecommendationCard({ title, description, action, priority }: any) {
     return (
         <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
-                <h4 style={{ fontWeight: 'bold', color: '#1B254B', fontSize: '16px' }}>{title}</h4>
+                <h4 style={{ fontWeight: 'bold', color: 'var(--text-primary)', fontSize: '16px' }}>{title}</h4>
                 <span style={{ padding: '4px 12px', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', background: `${priorityColor}20`, color: priorityColor }}>
                     {priority}
                 </span>
             </div>
             <p style={{ color: '#666', marginBottom: '16px', fontSize: '14px' }}>{description}</p>
-            <button style={{ background: '#006AFF', color: 'white', border: 'none', padding: '8px 16px', borderRadius: '6px', cursor: 'pointer', fontWeight: '500', fontSize: '13px' }}>
+            <button style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '8px 16px', borderRadius: '6px', cursor: 'pointer', fontWeight: '500', fontSize: '13px' }}>
                 {action} →
             </button>
         </div>

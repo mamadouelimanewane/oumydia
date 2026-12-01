@@ -4,18 +4,18 @@ import { CreditCard, FileText, CheckSquare, Users } from 'lucide-react';
 export default function RentManagerPage() {
     return (
         <div className="container" style={{ padding: '40px 24px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 40 }}>
+            <div className="workspace-banner">
                 <div>
                     <h1 style={{ fontSize: '32px', fontWeight: 'bold' }}>Gestion Locative</h1>
-                    <p style={{ color: '#666', marginTop: 8 }}>Gérez vos locations facilement et gratuitement.</p>
+                    <p>Gérez vos locations facilement et gratuitement.</p>
                 </div>
                 <div style={{ display: 'flex', gap: 12 }}>
-                    <button className="btn btn-outline">Se connecter</button>
-                    <button className="btn btn-primary">Ajouter une propriété</button>
+                    <Link className="btn btn-primary" href="/login">Se connecter</Link>
+                    <Link className="btn btn-primary" href="/rent/manager/list">Ajouter une propriété</Link>
                 </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 24, marginBottom: 40 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 165px), 1fr))', gap: 24, marginBottom: 40 }}>
                 <div style={{ background: 'var(--card)', padding: 24, borderRadius: 12, border: '1px solid var(--border)', textAlign: 'center' }}>
                     <CheckSquare size={32} style={{ marginBottom: 12, color: 'var(--primary)' }} />
                     <div style={{ fontWeight: 'bold' }}>Applications</div>
@@ -40,7 +40,7 @@ export default function RentManagerPage() {
                 </Link>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 40 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: 40 }}>
                 <div>
                     <h2 style={{ fontSize: 24, fontWeight: 'bold', marginBottom: 20 }}>Outils de Gestion</h2>
                     <div style={{ display: 'grid', gap: 16 }}>

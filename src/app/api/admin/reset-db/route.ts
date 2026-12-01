@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
                 data: {
                     email: 'admin@diwaan.sn',
                     password: '$2b$10$dummy', // Hash dummy
-                    name: 'Admin Diwaan',
+                    name: 'Admin Noor Immo',
                     role: 'ADMIN',
                     phone: '+221 77 000 00 00'
                 }

@@ -1,117 +1,91 @@
 .header {
-    border-bottom: 1px solid var(--border);
-    background-color: var(--card);
-    /* Updated for dark mode */
     position: sticky;
     top: 0;
     z-index: 50;
-    transition: background-color 0.3s, border-color 0.3s;
+    border-bottom: 1px solid var(--border);
+    background: var(--nav); color: var(--on-nav);
 }
 
 .container {
+    position: relative;
+    width: min(1220px, calc(100% - 48px));
+    min-height: 74px;
+    margin-inline: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 80px;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 24px;
-}
-
-.nav {
-    display: flex;
     gap: 16px;
-    /* Reduced gap to fit more items */
 }
 
-/* Dropdown Styles */
-.navItem {
-    position: relative;
-    height: 80px;
+.logo, .quick, .actions, .menu > summary {
     display: flex;
     align-items: center;
+    gap: 9px;
 }
 
-.navLink {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--text-primary);
-    position: relative;
-    padding: 0 12px;
-    cursor: pointer;
-    text-decoration: none;
-    height: 80px;
-    display: flex;
-    align-items: center;
-}
-
-.navLink:hover {
-    color: var(--primary);
-    background-color: rgba(0, 106, 255, 0.05);
-}
-
-.navItem:hover .dropdownMenu {
-    display: block;
-    animation: fadeIn 0.15s ease-out;
-}
-
-.dropdownMenu {
-    display: none;
-    position: absolute;
-    top: 80px;
-    left: 0;
-    background-color: var(--card);
-    min-width: 260px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+.logo { font-weight: 800; white-space: nowrap; }
+.logo svg { color: var(--accent); flex: none; }
+.quick { gap: clamp(16px, 3vw, 36px); font-weight: 600; }
+.panel a:hover { color: var(--primary); text-decoration: underline; }
+.actions { gap: 8px; }
+.account, .menu > summary {
+    padding: 10px 13px;
     border: 1px solid var(--border);
-    border-top: none;
-    border-radius: 0 0 8px 8px;
-    padding: 16px 0;
-    z-index: 100;
+    border-radius: 10px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-.dropdownItem {
-    display: block;
-    padding: 12px 24px;
+.menu > summary { min-height: 44px; cursor: pointer; }
+.menu summary { list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu[open] > summary { background: var(--nav-deep); }
+
+.panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(420px, 100%);
+    max-height: min(70dvh, 42rem);
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
     color: var(--text-primary);
-    text-decoration: none;
-    font-size: 14px;
-    transition: background 0.1s;
+    box-shadow: var(--shadow-lg);
 }
 
-.dropdownItem:hover {
-    background-color: var(--muted);
-    color: var(--primary);
-}
-
-.separator {
-    height: 1px;
-    background-color: var(--border);
-    margin: 8px 0;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-5px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.logo {
-    font-size: 28px;
-    font-weight: 800;
-    color: var(--primary);
-    letter-spacing: -1px;
-    text-decoration: none;
-}
-
-.actions {
+.nav { display: grid; gap: 4px; }
+.navItem > summary, .navLink {
     display: flex;
-    align-items: center;
-    gap: 16px;
+    justify-content: space-between;
+    padding: 10px 12px;
+    color: var(--text-primary);
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
 }
+
+.navItem > summary:hover, .navItem[open] > summary, .navLink:hover, .dropdownItem:hover {
+    background: var(--muted);
+}
+
+.dropdownMenu { padding: 6px 0 8px; max-width: 100%; }
+.dropdownItem { display: block; padding: 8px 14px; color: var(--text-secondary); font-size: .9rem; }
+.separator { border-top: 1px solid var(--border); margin: 5px 12px; }
+.utilities { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px; border-top: 1px solid var(--border); }
+
+@media (max-width: 740px) {
+    .container { width: calc(100% - 28px); min-height: 62px; }
+    .quick { display: none; }
+}
+@media (max-width: 370px) {
+    .container { gap: 6px; }
+    .account, .menu > summary { padding-inline: 7px; }
+}
+.quick a:hover { color: var(--accent); }
+.account { background: var(--accent); color: var(--text-primary); border-color: transparent; }
+.account:hover { background: var(--accent-hover); }
+.header :is(a, summary):focus-visible { outline-color: var(--accent); }
+.panel :is(a, summary):focus-visible { outline-color: var(--primary); }

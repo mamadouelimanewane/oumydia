@@ -74,7 +74,7 @@ export default function AdminChart() {
             {/* Legend */}
             <div style={{ display: 'flex', gap: '24px', marginTop: '16px', fontSize: '14px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#006AFF' }}></div>
+                    <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: 'var(--primary)' }}></div>
                     <span style={{ color: '#6B7280' }}>Nouvelles Annonces</span>
                 </div>
             </div>

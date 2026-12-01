@@ -229,7 +229,7 @@ export default function LeasesPage() {
           style={{
             textAlign: 'center',
             padding: '60px',
-            background: '#f8fafc',
+            background: 'var(--muted)',
             borderRadius: '12px',
             border: '1px dashed #cbd5e1',
           }}
@@ -310,7 +310,7 @@ export default function LeasesPage() {
                   gridTemplateColumns: '1fr 1fr',
                   gap: '8px',
                   padding: '14px',
-                  background: '#f8fafc',
+                  background: 'var(--muted)',
                   borderRadius: '8px',
                 }}
               >

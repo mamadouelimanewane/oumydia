@@ -23,7 +23,7 @@ export default function ValuationPage() {
     return (
         <div style={{ background: 'linear-gradient(180deg, #f0f4f8 0%, #ffffff 100%)', minHeight: '90vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
             <div style={{ textAlign: 'center', maxWidth: '600px', width: '100%' }}>
-                <h1 style={{ fontSize: '42px', fontWeight: 'bold', marginBottom: '24px', color: '#006AFF' }}>Diwaan Estimate</h1>
+                <h1 style={{ fontSize: '42px', fontWeight: 'bold', marginBottom: '24px', color: 'var(--primary)' }}>Noor Immo Estimate</h1>
                 <p style={{ fontSize: '20px', color: '#555', marginBottom: '40px' }}>
                     Obtenez une estimation instantanée de la valeur de votre bien immobilier au Sénégal.
                 </p>
@@ -53,7 +53,7 @@ export default function ValuationPage() {
                             top: '8px',
                             bottom: '8px',
                             padding: '0 32px',
-                            background: '#006AFF',
+                            background: 'var(--primary)',
                             color: 'white',
                             border: 'none',
                             borderRadius: '24px',
@@ -70,15 +70,15 @@ export default function ValuationPage() {
                 {valuation && (
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', boxShadow: '0 10px 30px rgba(0,106,255,0.15)', animation: 'fadeIn 0.5s ease-out' }}>
                         <div style={{ fontSize: '16px', color: '#666', marginBottom: '8px' }}>Estimation estimée pour ce bien</div>
-                        <div style={{ fontSize: '48px', fontWeight: 'bold', color: '#006AFF', marginBottom: '16px' }}>
+                        <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'var(--primary)', marginBottom: '16px' }}>
                             {valuation.toLocaleString('fr-FR')} FCFA
                         </div>
                         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
-                            <div style={{ padding: '8px 16px', background: '#e6f0ff', borderRadius: '8px', color: '#006AFF', fontWeight: '600' }}>Prix Min: {(valuation * 0.9).toLocaleString('fr-FR')}</div>
-                            <div style={{ padding: '8px 16px', background: '#e6f0ff', borderRadius: '8px', color: '#006AFF', fontWeight: '600' }}>Prix Max: {(valuation * 1.1).toLocaleString('fr-FR')}</div>
+                            <div style={{ padding: '8px 16px', background: 'var(--muted)', borderRadius: '8px', color: 'var(--primary)', fontWeight: '600' }}>Prix Min: {(valuation * 0.9).toLocaleString('fr-FR')}</div>
+                            <div style={{ padding: '8px 16px', background: 'var(--muted)', borderRadius: '8px', color: 'var(--primary)', fontWeight: '600' }}>Prix Max: {(valuation * 1.1).toLocaleString('fr-FR')}</div>
                         </div>
                         <p style={{ fontSize: '12px', color: '#999', marginTop: '24px' }}>
-                            *Ceci est une estimation automatique basée sur les données du marché. Pour une expertise précise, consultez un agent Diwaan.
+                            *Ceci est une estimation automatique basée sur les données du marché. Pour une expertise précise, consultez un agent Noor Immo.
                         </p>
                     </div>
                 )}

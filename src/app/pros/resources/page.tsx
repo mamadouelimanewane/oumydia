@@ -8,7 +8,7 @@ export default function ProResourcesPage() {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
                 <div style={{ border: '1px solid #ddd', borderRadius: '12px', overflow: 'hidden' }}>
-                    <div style={{ height: '150px', background: '#006AFF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '40px' }}>📊</div>
+                    <div style={{ height: '150px', background: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '40px' }}>📊</div>
                     <div style={{ padding: '24px' }}>
                         <h3 style={{ fontWeight: 'bold', marginBottom: '12px' }}>Business Plan Immobilier</h3>
                         <p style={{ color: '#666', marginBottom: '20px' }}>Un modèle complet pour structurer vos objectifs et stratégies de croissance.</p>

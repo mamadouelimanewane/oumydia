@@ -13,7 +13,7 @@ interface Message {
 export default function DiwaanBot() {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([
-        { role: 'assistant', content: 'Bonjour ! Je suis **Diwaan AI**. Votre assistant intelligent pour l\'immobilier au Sénégal. Comment puis-je vous éclairer aujourd\'hui ?' }
+        { role: 'assistant', content: 'Bonjour ! Je suis **Noor Immo AI**. Votre assistant intelligent pour l\'immobilier au Sénégal. Comment puis-je vous éclairer aujourd\'hui ?' }
     ]);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -85,7 +85,7 @@ export default function DiwaanBot() {
                     <div className={styles.header}>
                         <div className={styles.headerInfo}>
                             <div className={styles.statusIcon}></div>
-                            <div className={styles.title}>Diwaan AI</div>
+                            <div className={styles.title}>Noor Immo AI</div>
                             <Sparkles size={16} color="#FFD700" />
                         </div>
                         <button onClick={toggleOpen} className={styles.closeBtn}>

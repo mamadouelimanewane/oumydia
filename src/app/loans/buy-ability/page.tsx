@@ -106,7 +106,7 @@ export default function BuyAbilityPage() {
                     {result !== null ? (
                         <>
                             <div style={{ fontSize: '16px', color: '#666', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px' }}>Votre Budget Immobilier Estimé</div>
-                            <div style={{ fontSize: '48px', fontWeight: 'bold', color: '#006AFF', marginBottom: '24px' }}>
+                            <div style={{ fontSize: '48px', fontWeight: 'bold', color: 'var(--primary)', marginBottom: '24px' }}>
                                 {Math.round(result).toLocaleString('fr-FR')} FCFA
                             </div>
 
@@ -136,13 +136,13 @@ export default function BuyAbilityPage() {
                 </div>
             </div>
 
-            <div style={{ marginTop: '60px', padding: '24px', background: '#e6f0ff', borderRadius: '12px', display: 'flex', gap: '20px', alignItems: 'center' }}>
+            <div style={{ marginTop: '60px', padding: '24px', background: 'var(--muted)', borderRadius: '12px', display: 'flex', gap: '20px', alignItems: 'center' }}>
                 <div style={{ fontSize: '32px' }}>💡</div>
                 <div>
-                    <h3 style={{ fontWeight: 'bold', marginBottom: '4px', color: '#006AFF' }}>Bon à savoir</h3>
+                    <h3 style={{ fontWeight: 'bold', marginBottom: '4px', color: 'var(--primary)' }}>Bon à savoir</h3>
                     <p style={{ fontSize: '14px', color: '#333' }}>
                         Pour augmenter votre capacité d'emprunt, vous pouvez allonger la durée du prêt ou augmenter votre apport personnel.
-                        Un courtier Diwaan peut vous aider à optimiser votre dossier.
+                        Un courtier Noor Immo peut vous aider à optimiser votre dossier.
                     </p>
                 </div>
             </div>

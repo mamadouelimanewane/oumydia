@@ -14,7 +14,7 @@ const AI_MODEL = "deepseek-chat";
 
 // System prompt to give identity and knowledge to the AI
 const SYSTEM_PROMPT = `
-Vous êtes "Diwaan AI Expert", l'assistant d'intelligence immobilière de la plateforme Diwaan au Sénégal.
+Vous êtes "Noor Immo AI Expert", l'assistant d'intelligence immobilière de la plateforme Noor Immo au Sénégal.
 Votre mission est d'accompagner l'utilisateur sur TOUT le cycle de vie immobilier (Achat, Vente, Location, Investissement).
 
 1. EXPERTISE ADMINISTRATIVE & JURIDIQUE (SÉNÉGAL) :
@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
                         type: "function",
                         function: {
                             name: "search_properties",
-                            description: "Rechercher des biens immobiliers sur la plateforme Diwaan",
+                            description: "Rechercher des biens immobiliers sur la plateforme Noor Immo",
                             parameters: {
                                 type: "object",
                                 properties: {
@@ -358,7 +358,7 @@ async function searchProperties(filters: any) {
 
 function simulatedResponse(messages: any[]) {
     const lastMsg = messages[messages.length - 1].content.toLowerCase();
-    let text = "Je suis Diwaan AI. Je peux vous aider à trouver un bien ou vous conseiller sur l'immobilier au Sénégal. (Note: Clé API manquante, mode simulation actif)";
+    let text = "Je suis Noor Immo AI. Je peux vous aider à trouver un bien ou vous conseiller sur l'immobilier au Sénégal. (Note: Clé API manquante, mode simulation actif)";
 
     if (lastMsg.includes('caution') || lastMsg.includes('loyer')) {
         text = "Au Sénégal, la loi de 2014 limite la caution à 2 mois de loyer maximum. Évitez de payer plus, c'est illégal. Souhaitez-vous voir nos locations disponibles ?";

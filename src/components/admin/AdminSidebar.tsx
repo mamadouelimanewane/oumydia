@@ -1,28 +1,18 @@
+'use client';
+
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 export default function AdminSidebar() {
     return (
-        <div style={{
-            width: '260px',
-            background: '#002B49',
-            color: 'white',
-            height: '100vh',
-            position: 'fixed',
-            left: 0,
-            top: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            boxShadow: '4px 0 10px rgba(0,0,0,0.1)',
-            zIndex: 1000
-        }}>
+        <aside className="admin-sidebar" aria-label="Administration">
             {/* User Profile / Logout - NOW AT TOP */}
             <div style={{ padding: '24px', borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.1)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                    <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#006AFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>AD</div>
+                    <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--accent)', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>AD</div>
                     <div>
-                        <div style={{ fontSize: '14px', fontWeight: 'bold' }}>Administrateur</div>
-                        <div style={{ fontSize: '11px', opacity: 0.6 }}>Super Admin</div>
+                        <div style={{ fontSize: '14px', fontWeight: 'bold' }}>Noor Immo</div>
+                        <div style={{ fontSize: '11px', opacity: 0.6 }}>Administration</div>
                     </div>
                 </div>
                 <Link href="/" style={{ display: 'block', textAlign: 'center', fontSize: '13px', color: '#ccc', textDecoration: 'none', padding: '8px', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '4px' }}>
@@ -75,18 +65,23 @@ export default function AdminSidebar() {
                     <NavItem href="/admin/system" icon="⚙️" label="Configuration" />
                 </ul>
             </nav>
-        </div>
+        </aside>
     );
 }
 
 function NavItem({ href, icon, label, badge }: { href: string; icon: string; label: string; badge?: number }) {
+    const pathname = usePathname();
+    const active = pathname === href || (href !== '/admin' && pathname.startsWith(href + '/'));
     return (
         <li>
-            <Link href={href} style={{
+            <Link href={href} aria-current={active ? 'page' : undefined} style={{
                 display: 'flex',
                 alignItems: 'center',
                 padding: '12px 24px',
-                color: 'rgba(255,255,255,0.7)',
+                color: active ? 'var(--text-primary)' : 'var(--on-nav)',
+                background: active ? 'var(--accent)' : 'transparent',
+                borderRadius: '10px',
+                margin: '2px 10px',
                 textDecoration: 'none',
                 transition: 'all 0.2s',
                 borderLeft: '4px solid transparent',

@@ -192,7 +192,7 @@ export default function AddPropertyPage() {
                         />
                     </div>
 
-                    <button onClick={nextStep} style={{ width: '100%', padding: '16px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
+                    <button onClick={nextStep} style={{ width: '100%', padding: '16px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
                         Continuer
                     </button>
                 </div>
@@ -317,7 +317,7 @@ export default function AddPropertyPage() {
                         <button onClick={prevStep} style={{ flex: 1, padding: '16px', background: '#EDF2F7', color: '#4A5568', border: 'none', borderRadius: '12px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
                             Retour
                         </button>
-                        <button onClick={nextStep} style={{ flex: 2, padding: '16px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
+                        <button onClick={nextStep} style={{ flex: 2, padding: '16px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
                             Continuer
                         </button>
                     </div>
@@ -363,7 +363,7 @@ export default function AddPropertyPage() {
                     <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px' }}>Photos</h2>
                     <div style={{ border: '2px dashed #CBD5E0', borderRadius: '12px', padding: '40px', textAlign: 'center', background: '#F7FAFC', cursor: 'pointer', marginBottom: '32px' }}>
                         <Camera size={48} color="#A0AEC0" style={{ marginBottom: '16px' }} />
-                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: '#2D3748', marginBottom: '8px' }}>Ajouter des photos</h3>
+                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>Ajouter des photos</h3>
                         <p style={{ color: '#718096' }}>Fonctionnalité d'upload simulée. Une image par défaut sera utilisée.</p>
                     </div>
 
@@ -371,7 +371,7 @@ export default function AddPropertyPage() {
                         <button onClick={prevStep} style={{ flex: 1, padding: '16px', background: '#EDF2F7', color: '#4A5568', border: 'none', borderRadius: '12px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
                             Retour
                         </button>
-                        <button onClick={nextStep} style={{ flex: 2, padding: '16px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
+                        <button onClick={nextStep} style={{ flex: 2, padding: '16px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}>
                             Voir le récapitulatif
                         </button>
                     </div>

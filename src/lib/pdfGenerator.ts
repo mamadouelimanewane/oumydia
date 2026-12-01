@@ -26,7 +26,7 @@ export const generateInvoicePDF = (data: InvoiceData) => {
     // Logo/Titre
     doc.setFontSize(28);
     doc.setTextColor(255, 255, 255);
-    doc.text('DIWAAN', 105, 20, { align: 'center' });
+    doc.text('Noor Immo', 105, 20, { align: 'center' });
     doc.setFontSize(16);
     doc.text(data.isCommercial ? 'FACTURE COMMERCIALE' : 'FACTURE DE LOYER', 105, 30, { align: 'center' });
 
@@ -196,7 +196,7 @@ export const generateInvoicePDF = (data: InvoiceData) => {
     // Pied de page
     doc.setFontSize(8);
     doc.setTextColor(128, 128, 128);
-    doc.text('Document généré automatiquement par Diwaan', 105, 275, { align: 'center' });
+    doc.text('Document généré automatiquement par Noor Immo', 105, 275, { align: 'center' });
     doc.text(`www.diwaan.sn | contact@diwaan.sn | +221 77 XXX XX XX`, 105, 280, { align: 'center' });
     doc.text(`${new Date().toLocaleString('fr-FR')}`, 105, 285, { align: 'center' });
 
@@ -213,7 +213,7 @@ export const generateReceiptPDF = (data: InvoiceData & { paymentDate: string; pa
 
     doc.setFontSize(28);
     doc.setTextColor(255, 255, 255);
-    doc.text('DIWAAN', 105, 20, { align: 'center' });
+    doc.text('Noor Immo', 105, 20, { align: 'center' });
     doc.setFontSize(16);
     doc.text('REÇU DE PAIEMENT DE LOYER', 105, 30, { align: 'center' });
 
@@ -333,7 +333,7 @@ export const generateReceiptPDF = (data: InvoiceData & { paymentDate: string; pa
     doc.setFontSize(8);
     doc.setTextColor(128, 128, 128);
     doc.text('📄 Document officiel valant quittance de loyer', 105, 275, { align: 'center' });
-    doc.text('Document généré par Diwaan - www.diwaan.sn', 105, 280, { align: 'center' });
+    doc.text('Document généré par Noor Immo - www.diwaan.sn', 105, 280, { align: 'center' });
     doc.text(data.isCommercial ? 'Document comptable à conserver 10 ans' : 'À conserver avec le bail', 105, 285, { align: 'center' });
 
     doc.save(`Recu_${data.invoiceNumber.replace('FAC', 'REC')}_${data.tenantName?.replace(/\s/g, '_') || 'Document'}.pdf`);

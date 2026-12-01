@@ -63,7 +63,7 @@ export default function DevelopersPage() {
         <div>
             {/* Header */}
             <div style={{ marginBottom: '32px' }}>
-                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B', marginBottom: '8px' }}>
+                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>
                     🏗️ Promoteurs Immobiliers
                 </h1>
                 <p style={{ color: '#888' }}>Gestion des promoteurs et développeurs</p>
@@ -78,13 +78,13 @@ export default function DevelopersPage() {
 
             {/* Actions */}
             <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1B254B' }}>
+                <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary)' }}>
                     Liste des Promoteurs ({developers.length})
                 </h2>
                 <button
                     onClick={() => window.location.href = '/admin/partnership/developers/new'}
                     style={{
-                        background: '#006AFF',
+                        background: 'var(--primary)',
                         color: 'white',
                         border: 'none',
                         padding: '12px 24px',
@@ -107,7 +107,7 @@ export default function DevelopersPage() {
                     <button
                         onClick={() => window.location.href = '/admin/partnership/developers/new'}
                         style={{
-                            background: '#006AFF',
+                            background: 'var(--primary)',
                             color: 'white',
                             border: 'none',
                             padding: '12px 24px',
@@ -122,32 +122,32 @@ export default function DevelopersPage() {
             ) : (
                 <div style={{ background: 'white', borderRadius: '16px', overflow: 'hidden' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                        <thead style={{ background: '#F4F7FE' }}>
+                        <thead style={{ background: 'var(--muted)' }}>
                             <tr>
-                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: '#1B254B' }}>Promoteur</th>
-                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: '#1B254B' }}>Contact</th>
-                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: '#1B254B' }}>Projets</th>
-                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: '#1B254B' }}>Parcelles</th>
-                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: '#1B254B' }}>Statut</th>
-                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: '#1B254B' }}>Actions</th>
+                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: 'var(--text-primary)' }}>Promoteur</th>
+                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: 'var(--text-primary)' }}>Contact</th>
+                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: 'var(--text-primary)' }}>Projets</th>
+                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: 'var(--text-primary)' }}>Parcelles</th>
+                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: 'var(--text-primary)' }}>Statut</th>
+                                <th style={{ padding: '16px', textAlign: 'left', fontWeight: '600', color: 'var(--text-primary)' }}>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             {developers.map((dev) => (
                                 <tr key={dev.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
                                     <td style={{ padding: '16px' }}>
-                                        <div style={{ fontWeight: 'bold', color: '#1B254B', marginBottom: '4px' }}>{dev.legalName}</div>
+                                        <div style={{ fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '4px' }}>{dev.legalName}</div>
                                         <div style={{ fontSize: '12px', color: '#888' }}>RCCM: {dev.rccm}</div>
                                     </td>
                                     <td style={{ padding: '16px' }}>
-                                        <div style={{ fontSize: '14px', color: '#1B254B', marginBottom: '4px' }}>{dev.email}</div>
+                                        <div style={{ fontSize: '14px', color: 'var(--text-primary)', marginBottom: '4px' }}>{dev.email}</div>
                                         <div style={{ fontSize: '12px', color: '#888' }}>{dev.phone}</div>
                                     </td>
                                     <td style={{ padding: '16px' }}>
-                                        <span style={{ fontWeight: 'bold', color: '#1B254B' }}>{dev._count?.projects || 0}</span>
+                                        <span style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>{dev._count?.projects || 0}</span>
                                     </td>
                                     <td style={{ padding: '16px' }}>
-                                        <span style={{ fontWeight: 'bold', color: '#1B254B' }}>{dev._count?.plots || 0}</span>
+                                        <span style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>{dev._count?.plots || 0}</span>
                                     </td>
                                     <td style={{ padding: '16px' }}>
                                         <span style={{
@@ -166,7 +166,7 @@ export default function DevelopersPage() {
                                             <button
                                                 onClick={() => window.location.href = `/admin/partnership/developers/${dev.id}`}
                                                 style={{
-                                                    background: '#006AFF',
+                                                    background: 'var(--primary)',
                                                     color: 'white',
                                                     border: 'none',
                                                     padding: '6px 12px',

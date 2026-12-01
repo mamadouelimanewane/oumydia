@@ -9,8 +9,8 @@ const monthLabels = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août'
 export default function AdminDashboard() {
     const maxValue = Math.max(...chartData);
     const [stats, setStats] = useState([
-        { title: 'Revenu Total', value: '45.2M CFA', change: '+12%', icon: '💰', color: '#4318FF' },
-        { title: 'Annonces Actives', value: '0', change: '+5.2%', icon: '🏠', color: '#006AFF' },
+        { title: 'Revenu Total', value: '45.2M CFA', change: '+12%', icon: '💰', color: 'var(--primary)' },
+        { title: 'Annonces Actives', value: '0', change: '+5.2%', icon: '🏠', color: 'var(--primary)' },
         { title: 'Utilisateurs', value: '0', change: '+18%', icon: '👥', color: '#05CD99' },
         { title: 'En attente', value: '0', change: '-2%', icon: '⏳', color: '#FFB547' },
     ]);
@@ -32,8 +32,8 @@ export default function AdminDashboard() {
 
                 if (statsData.success) {
                     setStats([
-                        { title: 'Revenu Total', value: statsData.stats.revenue, change: '+12%', icon: '💰', color: '#4318FF' },
-                        { title: 'Annonces Actives', value: statsData.stats.activeListings.toString(), change: '+5.2%', icon: '🏠', color: '#006AFF' },
+                        { title: 'Revenu Total', value: statsData.stats.revenue, change: '+12%', icon: '💰', color: 'var(--primary)' },
+                        { title: 'Annonces Actives', value: statsData.stats.activeListings.toString(), change: '+5.2%', icon: '🏠', color: 'var(--primary)' },
                         { title: 'Utilisateurs', value: statsData.stats.totalUsers.toString(), change: '+18%', icon: '👥', color: '#05CD99' },
                         { title: 'En attente', value: statsData.stats.pendingListings.toString(), change: '-2%', icon: '⏳', color: '#FFB547' },
                     ]);
@@ -83,8 +83,8 @@ export default function AdminDashboard() {
     return (
         <div>
             <div style={{ marginBottom: '32px' }}>
-                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B', marginBottom: '8px' }}>Tableau de bord</h1>
-                <p style={{ color: '#888' }}>Bienvenue sur votre interface d'administration Diwaan.</p>
+                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>Tableau de bord</h1>
+                <p style={{ color: '#888' }}>Bienvenue sur votre interface d'administration Noor Immo.</p>
             </div>
 
             {/* Stats Grid */}
@@ -96,7 +96,7 @@ export default function AdminDashboard() {
                         </div>
                         <div>
                             <p style={{ color: '#A3AED0', fontSize: '14px', marginBottom: '4px' }}>{stat.title}</p>
-                            <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginBottom: '2px' }}>{stat.value}</h3>
+                            <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '2px' }}>{stat.value}</h3>
                             <span style={{ fontSize: '12px', color: stat.change.startsWith('+') ? '#05CD99' : '#E31A1A' }}>
                                 {stat.change} <span style={{ color: '#A3AED0' }}>ce mois</span>
                             </span>
@@ -110,8 +110,8 @@ export default function AdminDashboard() {
                 {/* Main Chart */}
                 <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-                        <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1B254B' }}>Statistiques des Annonces</h3>
-                        <select style={{ padding: '8px', borderRadius: '8px', border: '1px solid #ddd', background: '#F4F7FE' }}>
+                        <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Statistiques des Annonces</h3>
+                        <select style={{ padding: '8px', borderRadius: '8px', border: '1px solid #ddd', background: 'var(--muted)' }}>
                             <option>Cette année</option>
                             <option>Ce mois</option>
                         </select>
@@ -150,7 +150,7 @@ export default function AdminDashboard() {
 
                 {/* Recent Activities / Pending */}
                 <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
-                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1B254B', marginBottom: '24px' }}>Validations en attente</h3>
+                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '24px' }}>Validations en attente</h3>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                         {pendingListings.length === 0 && <p style={{ color: '#888', fontStyle: 'italic' }}>Aucune annonce en attente.</p>}
@@ -163,17 +163,17 @@ export default function AdminDashboard() {
                                     }
                                 </div>
                                 <div style={{ flex: 1 }}>
-                                    <h4 style={{ fontSize: '14px', fontWeight: 'bold', color: '#1B254B', marginBottom: '4px' }}>{item.title}</h4>
+                                    <h4 style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '4px' }}>{item.title}</h4>
                                     <p style={{ fontSize: '12px', color: '#A3AED0' }}>{(item.owner?.name || 'Inconnu')} • {new Date(item.createdAt).toLocaleDateString()}</p>
                                 </div>
                                 <div style={{ textAlign: 'right' }}>
-                                    <button style={{ background: '#006AFF', color: 'white', border: 'none', padding: '6px 12px', borderRadius: '6px', fontSize: '12px', cursor: 'pointer' }}>Voir</button>
+                                    <button style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '6px 12px', borderRadius: '6px', fontSize: '12px', cursor: 'pointer' }}>Voir</button>
                                 </div>
                             </div>
                         ))}
                     </div>
 
-                    <button style={{ width: '100%', marginTop: 'auto', padding: '12px', background: '#F4F7FE', color: '#006AFF', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
+                    <button style={{ width: '100%', marginTop: 'auto', padding: '12px', background: 'var(--muted)', color: 'var(--primary)', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
                         Voir tout
                     </button>
                 </div>
@@ -243,7 +243,7 @@ export default function AdminDashboard() {
 
             {/* Recent Transactions Table */}
             <div style={{ marginTop: '32px', background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
-                <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1B254B', marginBottom: '24px' }}>Transactions Récentes</h3>
+                <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '24px' }}>Transactions Récentes</h3>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <thead>
                         <tr style={{ textAlign: 'left', color: '#A3AED0', borderBottom: '1px solid #eee' }}>
@@ -257,7 +257,7 @@ export default function AdminDashboard() {
                     </thead>
                     <tbody>
                         <tr style={{ borderBottom: '1px solid #f9f9f9' }}>
-                            <td style={{ padding: '16px 12px', fontWeight: 'bold', color: '#1B254B' }}>Appartement F4 Plateau</td>
+                            <td style={{ padding: '16px 12px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Appartement F4 Plateau</td>
                             <td style={{ padding: '16px 12px' }}>Location</td>
                             <td style={{ padding: '16px 12px' }}>06 Déc 2025</td>
                             <td style={{ padding: '16px 12px' }}>1.200.000 CFA</td>
@@ -265,7 +265,7 @@ export default function AdminDashboard() {
                             <td style={{ padding: '16px 12px' }}>...</td>
                         </tr>
                         <tr style={{ borderBottom: '1px solid #f9f9f9' }}>
-                            <td style={{ padding: '16px 12px', fontWeight: 'bold', color: '#1B254B' }}>Villa Saly Portudal</td>
+                            <td style={{ padding: '16px 12px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Villa Saly Portudal</td>
                             <td style={{ padding: '16px 12px' }}>Vente</td>
                             <td style={{ padding: '16px 12px' }}>04 Déc 2025</td>
                             <td style={{ padding: '16px 12px' }}>85.000.000 CFA</td>
@@ -273,7 +273,7 @@ export default function AdminDashboard() {
                             <td style={{ padding: '16px 12px' }}>...</td>
                         </tr>
                         <tr style={{ borderBottom: '1px solid #f9f9f9' }}>
-                            <td style={{ padding: '16px 12px', fontWeight: 'bold', color: '#1B254B' }}>Bureau Point E</td>
+                            <td style={{ padding: '16px 12px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Bureau Point E</td>
                             <td style={{ padding: '16px 12px' }}>Location</td>
                             <td style={{ padding: '16px 12px' }}>03 Déc 2025</td>
                             <td style={{ padding: '16px 12px' }}>500.000 CFA</td>

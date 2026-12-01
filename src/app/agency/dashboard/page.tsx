@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { CalendarDays, Clock, MapPin, Users } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
 export default function AgencyDashboard() {
@@ -74,17 +75,17 @@ export default function AgencyDashboard() {
     return (
         <div className="min-h-screen bg-gray-50">
             {/* Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+            <div className="bg-[var(--nav)] text-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                     <div className="md:flex md:items-center md:justify-between">
                         <div>
-                            <h1 className="text-3xl font-bold">{agency?.legalName}</h1>
-                            <p className="mt-1 text-blue-100">Dashboard Agence Immobilière</p>
+                            <h1 className="text-3xl font-bold">{agency?.legalName || 'Tableau de bord agence'}</h1>
+                            <p className="mt-1 text-[var(--nav-muted)]">Réservations, parcelles et activité de votre agence</p>
                         </div>
                         <div className="mt-4 md:mt-0">
                             <Link
                                 href="/agency/reservations/new"
-                                className="inline-flex items-center px-6 py-3 bg-white text-blue-600 rounded-lg hover:bg-gray-100 font-semibold shadow-lg"
+                                className="inline-flex items-center px-6 py-3 bg-[#ffca52] text-[#10243a] rounded-lg hover:bg-[#ffda80] font-semibold shadow-lg"
                             >
                                 + Nouvelle Réservation
                             </Link>
@@ -95,30 +96,29 @@ export default function AgencyDashboard() {
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 {/* Stats Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div className="metric-grid">
                     <StatCard
                         title="Réservations"
                         value={stats.totalReservations}
-                        icon="📋"
+                        icon={<CalendarDays size={21} />}
                         color="blue"
-                        trend="+12%"
                     />
                     <StatCard
                         title="En Attente"
                         value={stats.pendingReservations}
-                        icon="⏳"
+                        icon={<Clock size={21} />}
                         color="yellow"
                     />
                     <StatCard
                         title="Parcelles Disponibles"
                         value={stats.availablePlots}
-                        icon="📦"
+                        icon={<MapPin size={21} />}
                         color="green"
                     />
                     <StatCard
                         title="Agents Actifs"
                         value={stats.agents}
-                        icon="👥"
+                        icon={<Users size={21} />}
                         color="purple"
                     />
                 </div>
@@ -315,28 +315,16 @@ export default function AgencyDashboard() {
     );
 }
 
-function StatCard({ title, value, icon, color, trend }: any) {
-    const colorClasses = {
-        blue: 'from-blue-500 to-blue-600',
-        green: 'from-green-500 to-green-600',
-        yellow: 'from-yellow-500 to-yellow-600',
-        purple: 'from-purple-500 to-purple-600',
-    };
-
+function StatCard({ title, value, icon, color }: {
+    title: string;
+    value: number;
+    icon: React.ReactNode;
+    color: string;
+}) {
     return (
-        <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-            <div className={`bg-gradient-to-r ${colorClasses[color as keyof typeof colorClasses]} p-6 text-white`}>
-                <div className="flex items-center justify-between">
-                    <div>
-                        <p className="text-sm opacity-90 mb-1">{title}</p>
-                        <p className="text-3xl font-bold">{value}</p>
-                        {trend && (
-                            <p className="text-xs mt-2 opacity-90">{trend} ce mois</p>
-                        )}
-                    </div>
-                    <span className="text-5xl opacity-30">{icon}</span>
-                </div>
-            </div>
+        <div className="metric-card" data-tone={color}>
+            <span className="metric-icon" aria-hidden="true">{icon}</span>
+            <dl><dt>{title}</dt><dd>{value.toLocaleString('fr-FR')}</dd></dl>
         </div>
     );
 }

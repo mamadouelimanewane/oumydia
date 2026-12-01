@@ -10,7 +10,7 @@ export default function Footer() {
                     <div className={styles.brand}>
                         <div className={styles.logo}>
                             <Home className={styles.icon} />
-                            <span>Diwaan</span>
+                            <span>Noor Immo</span>
                         </div>
                         <p className={styles.tagline}>
                             La référence de l'immobilier au Sénégal. Achetez, louez et vendez en toute confiance.
@@ -46,12 +46,12 @@ export default function Footer() {
                         <a href="mailto:contact@diwaan.com">Contact: contact@diwaan.com</a>
                         <a href="tel:+221777529288">Tel: +221 77 752 92 88</a>
                         <Link href="/privacy">Confidentialité</Link>
-                        <Link href="/admin" style={{ color: '#006AFF', fontWeight: 'bold' }}>Admin</Link>
+                        <Link href="/admin" style={{ color: 'var(--primary)', fontWeight: 'bold' }}>Admin</Link>
                     </div>
                 </div>
 
                 <div className={styles.bottom}>
-                    <p>&copy; {new Date().getFullYear()} Diwaan Group. Tous droits réservés.</p>
+                    <p>&copy; {new Date().getFullYear()} Noor Immo Group. Tous droits réservés.</p>
                     <div className={styles.flags}>
                         <span>🇸🇳 Sénégal</span>
                         <span>🇫🇷 Français</span>

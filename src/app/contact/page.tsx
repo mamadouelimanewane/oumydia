@@ -7,7 +7,7 @@ export default function ContactPage() {
     return (
         <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '60px 24px' }}>
             <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: '#1A202C', marginBottom: '16px' }}>Contactez-nous</h1>
+                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>Contactez-nous</h1>
                 <p style={{ fontSize: '18px', color: '#4A5568' }}>Notre équipe est à votre écoute pour vous accompagner dans tous vos projets immobiliers.</p>
             </div>
 
@@ -15,7 +15,7 @@ export default function ContactPage() {
 
                 {/* Contact Info */}
                 <div style={{ background: '#F7FAFC', padding: '40px', borderRadius: '16px' }}>
-                    <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '32px', color: '#2D3748' }}>Nos Coordonnées</h2>
+                    <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '32px', color: 'var(--text-primary)' }}>Nos Coordonnées</h2>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
                         <div style={{ padding: '12px', background: 'white', borderRadius: '50%', boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
@@ -23,7 +23,7 @@ export default function ContactPage() {
                         </div>
                         <div>
                             <div style={{ fontSize: '14px', color: '#718096', marginBottom: '4px' }}>Email</div>
-                            <a href="mailto:contact@diwaan.com" style={{ fontSize: '18px', fontWeight: '600', color: '#2D3748', textDecoration: 'none' }}>
+                            <a href="mailto:contact@diwaan.com" style={{ fontSize: '18px', fontWeight: '600', color: 'var(--text-primary)', textDecoration: 'none' }}>
                                 contact@diwaan.com
                             </a>
                         </div>
@@ -35,7 +35,7 @@ export default function ContactPage() {
                         </div>
                         <div>
                             <div style={{ fontSize: '14px', color: '#718096', marginBottom: '4px' }}>Téléphone / WhatsApp</div>
-                            <a href="tel:+221777529288" style={{ fontSize: '18px', fontWeight: '600', color: '#2D3748', textDecoration: 'none' }}>
+                            <a href="tel:+221777529288" style={{ fontSize: '18px', fontWeight: '600', color: 'var(--text-primary)', textDecoration: 'none' }}>
                                 +221 77 752 92 88
                             </a>
                         </div>
@@ -47,7 +47,7 @@ export default function ContactPage() {
                         </div>
                         <div>
                             <div style={{ fontSize: '14px', color: '#718096', marginBottom: '4px' }}>Adresse</div>
-                            <div style={{ fontSize: '18px', fontWeight: '600', color: '#2D3748' }}>
+                            <div style={{ fontSize: '18px', fontWeight: '600', color: 'var(--text-primary)' }}>
                                 VDN, Mermoz<br />Dakar, Sénégal
                             </div>
                         </div>
@@ -85,7 +85,7 @@ export default function ContactPage() {
                             <textarea name="message" rows={5} required style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #CBD5E0', resize: 'vertical' }}></textarea>
                         </div>
 
-                        <button type="submit" style={{ width: '100%', padding: '16px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                        <button type="submit" style={{ width: '100%', padding: '16px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                             <Send size={20} /> Envoyer le message
                         </button>
                     </form>

@@ -137,7 +137,7 @@ export default function PaymentsPage() {
         doc.setFontSize(20);
         doc.setTextColor(255, 255, 255);
         doc.setFont('helvetica', 'bold');
-        doc.text('DIWAAN IMMOBILIER', 14, 18);
+        doc.text('Noor Immo', 14, 18);
 
         doc.setFontSize(9);
         doc.setFont('helvetica', 'normal');
@@ -236,7 +236,7 @@ export default function PaymentsPage() {
         doc.setFontSize(9);
         doc.setTextColor(100, 100, 120);
         doc.setFont('helvetica', 'normal');
-        doc.text('Signature & Cachet Diwaan', 158, sigY + 26, { align: 'center' });
+        doc.text('Signature & Cachet Noor Immo', 158, sigY + 26, { align: 'center' });
 
         doc.setFontSize(8);
         doc.text('Le gestionnaire,', 14, sigY + 8);
@@ -250,7 +250,7 @@ export default function PaymentsPage() {
         doc.setTextColor(120, 120, 140);
         doc.setFont('helvetica', 'italic');
         doc.text(
-            'Ce document est généré électroniquement par Diwaan Gestion Immobilière. Il constitue une preuve légale de paiement.',
+            'Ce document est généré électroniquement par Noor Immo Gestion Immobilière. Il constitue une preuve légale de paiement.',
             105,
             283,
             { align: 'center' }
@@ -270,7 +270,7 @@ export default function PaymentsPage() {
     ];
 
     return (
-        <div style={{ padding: '32px 24px', minHeight: '100vh', background: '#F8FAFC', fontFamily: 'Inter, system-ui, sans-serif' }}>
+        <div style={{ padding: '32px 24px', minHeight: '100vh', background: 'var(--muted)', fontFamily: 'Inter, system-ui, sans-serif' }}>
 
             {/* Page header */}
             <div style={{ marginBottom: '32px' }}>
@@ -386,7 +386,7 @@ export default function PaymentsPage() {
                     <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                             <thead>
-                                <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
+                                <tr style={{ background: 'var(--muted)', borderBottom: '1px solid #E2E8F0' }}>
                                     {['Réservation', 'Client', 'Parcelle', 'Projet', 'Montant', 'Méthode', 'Statut', 'Échéance', 'Actions'].map((h) => (
                                         <th key={h} style={{ padding: '14px 16px', textAlign: 'left', fontSize: '12px', fontWeight: '600', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>
                                             {h}

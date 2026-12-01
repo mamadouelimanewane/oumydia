@@ -14,13 +14,13 @@ export default function MessagesPage() {
 
     return (
         <div style={{ height: 'calc(100vh - 140px)', display: 'flex', flexDirection: 'column' }}>
-            <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B', marginBottom: '24px' }}>Messagerie</h1>
+            <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '24px' }}>Messagerie</h1>
 
             <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '350px 1fr', gap: '24px', height: '100%' }}>
                 {/* Message List */}
                 <div style={{ background: 'white', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.02)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                     <div style={{ padding: '16px', borderBottom: '1px solid #eee' }}>
-                        <input type="text" placeholder="Rechercher..." style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ddd', background: '#F4F7FE' }} />
+                        <input type="text" placeholder="Rechercher..." style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ddd', background: 'var(--muted)' }} />
                     </div>
                     <div style={{ flex: 1, overflowY: 'auto' }}>
                         {messages.map((msg) => (
@@ -35,7 +35,7 @@ export default function MessagesPage() {
                                 }}
                             >
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                                    <span style={{ fontWeight: 'bold', fontSize: '14px', color: '#1B254B' }}>{msg.sender}</span>
+                                    <span style={{ fontWeight: 'bold', fontSize: '14px', color: 'var(--text-primary)' }}>{msg.sender}</span>
                                     <span style={{ fontSize: '11px', color: '#888' }}>{msg.time}</span>
                                 </div>
                                 <div style={{ fontSize: '13px', color: '#444', marginBottom: '4px', fontWeight: '500' }}>{msg.subject}</div>
@@ -51,7 +51,7 @@ export default function MessagesPage() {
                         <div style={{ marginBottom: '24px', paddingBottom: '24px', borderBottom: '1px solid #eee' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '16px' }}>
                                 <div>
-                                    <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1B254B', marginBottom: '8px' }}>{selectedMessage.subject}</h2>
+                                    <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>{selectedMessage.subject}</h2>
                                     <div style={{ fontSize: '14px', color: '#666' }}>
                                         <strong>{selectedMessage.sender}</strong> ({selectedMessage.email})
                                     </div>
@@ -77,7 +77,7 @@ export default function MessagesPage() {
                         <div style={{ display: 'flex', gap: '12px' }}>
                             <button
                                 onClick={() => setShowReply(!showReply)}
-                                style={{ flex: 1, padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
+                                style={{ flex: 1, padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
                             >
                                 ✉️ Répondre
                             </button>
@@ -96,8 +96,8 @@ export default function MessagesPage() {
                         </div>
 
                         {showReply && (
-                            <div style={{ marginTop: '24px', padding: '20px', background: '#F4F7FE', borderRadius: '12px' }}>
-                                <h3 style={{ fontSize: '16px', fontWeight: 'bold', marginBottom: '12px', color: '#1B254B' }}>Répondre à {selectedMessage.sender}</h3>
+                            <div style={{ marginTop: '24px', padding: '20px', background: 'var(--muted)', borderRadius: '12px' }}>
+                                <h3 style={{ fontSize: '16px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--text-primary)' }}>Répondre à {selectedMessage.sender}</h3>
                                 <textarea
                                     placeholder="Votre réponse..."
                                     style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #ddd', minHeight: '120px', fontFamily: 'inherit' }}
@@ -105,7 +105,7 @@ export default function MessagesPage() {
                                 <div style={{ display: 'flex', gap: '12px', marginTop: '12px' }}>
                                     <button
                                         onClick={() => { alert('Réponse envoyée!'); setShowReply(false); }}
-                                        style={{ padding: '10px 20px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
+                                        style={{ padding: '10px 20px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
                                     >
                                         Envoyer
                                     </button>

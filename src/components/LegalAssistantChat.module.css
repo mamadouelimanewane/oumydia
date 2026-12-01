@@ -45,7 +45,7 @@
 }
 
 .message.user {
-    background: linear-gradient(135deg, #006AFF, #0051cc);
+    background: linear-gradient(135deg, var(--primary), #0051cc);
     color: white;
     align-self: flex-end;
     flex-direction: row-reverse;
@@ -248,7 +248,7 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #006AFF, #0051cc);
+    background: linear-gradient(135deg, var(--primary), #0051cc);
     color: white;
     border: none;
     cursor: pointer;

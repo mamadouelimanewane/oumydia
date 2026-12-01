@@ -47,7 +47,7 @@ export async function POST(request: Request) {
                 const { Resend } = await import('resend');
                 const resend = new Resend(resendApiKey);
                 await resend.emails.send({
-                    from: 'Diwaan Immo <onboarding@resend.dev>',
+                    from: 'Noor Immo <onboarding@resend.dev>',
                     to: 'mamadouelimane.dia@gmail.com',
                     subject: `Nouvelle demande pour le bien: ${propertyId || "Inconnu"}`,
                     html: `

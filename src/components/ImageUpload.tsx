@@ -168,7 +168,7 @@ export default function ImageUpload({ onUpload, onRemove, images = [], maxImages
                                     position: 'absolute',
                                     top: '8px',
                                     left: '8px',
-                                    background: '#006AFF',
+                                    background: 'var(--primary)',
                                     color: 'white',
                                     padding: '4px 12px',
                                     borderRadius: '6px',

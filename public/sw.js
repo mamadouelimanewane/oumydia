@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diwaan-immo-v1';
+const CACHE_NAME = 'noor-immo-v2';
 const urlsToCache = [
     '/',
     '/search',
@@ -79,7 +79,7 @@ self.addEventListener('fetch', (event) => {
 // Gestion des notifications push (pour plus tard)
 self.addEventListener('push', (event) => {
     const options = {
-        body: event.data ? event.data.text() : 'Nouvelle notification Diwaan',
+        body: event.data ? event.data.text() : 'Nouvelle notification Noor Immo',
         icon: '/icons/icon-192x192.png',
         badge: '/icons/icon-72x72.png',
         vibrate: [100, 50, 100],
@@ -90,6 +90,6 @@ self.addEventListener('push', (event) => {
     };
 
     event.waitUntil(
-        self.registration.showNotification('Diwaan Immo', options)
+        self.registration.showNotification('Noor Immo', options)
     );
 });

@@ -56,12 +56,12 @@ export default function PropertiesPage() {
     return (
         <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B' }}>Gestion des Propriétés</h1>
+                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Gestion des Propriétés</h1>
                 <div style={{ display: 'flex', gap: '12px' }}>
                     <button onClick={loadProperties} style={{ background: 'white', border: '1px solid #ddd', padding: '12px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', color: '#666' }}>Actualiser</button>
                     <button
                         onClick={() => setShowAddModal(true)}
-                        style={{ background: '#006AFF', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
+                        style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
                     >
                         + Ajouter
                     </button>
@@ -98,7 +98,7 @@ export default function PropertiesPage() {
                                                 {prop.images?.[0] && <img src={prop.images[0]} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
                                             </div>
                                             <div>
-                                                <div style={{ fontWeight: 'bold', color: '#1B254B' }}>{prop.title}</div>
+                                                <div style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>{prop.title}</div>
                                                 <div style={{ fontSize: '11px', color: '#888' }}>{prop.id.substring(0, 8)}...</div>
                                             </div>
                                         </div>
@@ -150,7 +150,7 @@ export default function PropertiesPage() {
             {showAddModal && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '500px', maxWidth: '90%' }}>
-                        <h2 style={{ marginBottom: '24px', color: '#1B254B' }}>Ajouter une propriété</h2>
+                        <h2 style={{ marginBottom: '24px', color: 'var(--text-primary)' }}>Ajouter une propriété</h2>
                         <form onSubmit={(e) => { e.preventDefault(); alert('Propriété ajoutée!'); setShowAddModal(false); }}>
                             <div style={{ marginBottom: '16px' }}>
                                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold', color: '#666' }}>Titre</label>
@@ -169,7 +169,7 @@ export default function PropertiesPage() {
                             </div>
                             <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
                                 <button type="button" onClick={() => setShowAddModal(false)} style={{ flex: 1, padding: '12px', background: '#eee', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Annuler</button>
-                                <button type="submit" style={{ flex: 1, padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Ajouter</button>
+                                <button type="submit" style={{ flex: 1, padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Ajouter</button>
                             </div>
                         </form>
                     </div>
@@ -180,7 +180,7 @@ export default function PropertiesPage() {
             {showViewModal && selectedProperty && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '500px', maxWidth: '90%' }}>
-                        <h2 style={{ marginBottom: '24px', color: '#1B254B' }}>Détails de la propriété</h2>
+                        <h2 style={{ marginBottom: '24px', color: 'var(--text-primary)' }}>Détails de la propriété</h2>
                         <div style={{ marginBottom: '16px' }}>
                             <strong>ID:</strong> {selectedProperty.id}
                         </div>
@@ -199,7 +199,7 @@ export default function PropertiesPage() {
                         <div style={{ marginBottom: '16px' }}>
                             <strong>Statut:</strong> {selectedProperty.status}
                         </div>
-                        <button onClick={() => setShowViewModal(false)} style={{ width: '100%', padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', marginTop: '16px' }}>Fermer</button>
+                        <button onClick={() => setShowViewModal(false)} style={{ width: '100%', padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', marginTop: '16px' }}>Fermer</button>
                     </div>
                 </div>
             )}
@@ -208,7 +208,7 @@ export default function PropertiesPage() {
             {showEditModal && selectedProperty && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '500px', maxWidth: '90%' }}>
-                        <h2 style={{ marginBottom: '24px', color: '#1B254B' }}>Modifier la propriété</h2>
+                        <h2 style={{ marginBottom: '24px', color: 'var(--text-primary)' }}>Modifier la propriété</h2>
                         <form onSubmit={(e) => { e.preventDefault(); alert('Propriété modifiée!'); setShowEditModal(false); }}>
                             <div style={{ marginBottom: '16px' }}>
                                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold', color: '#666' }}>Titre</label>
@@ -228,7 +228,7 @@ export default function PropertiesPage() {
                             </div>
                             <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
                                 <button type="button" onClick={() => setShowEditModal(false)} style={{ flex: 1, padding: '12px', background: '#eee', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Annuler</button>
-                                <button type="submit" style={{ flex: 1, padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Enregistrer</button>
+                                <button type="submit" style={{ flex: 1, padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Enregistrer</button>
                             </div>
                         </form>
                     </div>

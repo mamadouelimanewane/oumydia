@@ -41,49 +41,39 @@ export default function AgentDashboard() {
 
     return (
         <div className="container" style={{ padding: '40px 24px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px' }}>
+            <div className="workspace-banner">
                 <div>
-                    <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1A202C' }}>Tableau de Bord Agent</h1>
-                    <p style={{ color: '#718096' }}>Bienvenue, {user?.name || 'Agent'}. Gérez vos biens et votre performance.</p>
+                    <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: 'inherit' }}>Tableau de bord agent</h1>
+                    <p>Bienvenue, {user?.name || 'Agent'}. Gérez vos biens et votre performance.</p>
                 </div>
-                <Link href="/dashboard/agent/add-property">
-                    <button style={{
+                <Link href="/dashboard/agent/add-property" style={{
                         display: 'flex', alignItems: 'center', gap: '8px',
-                        padding: '12px 24px', background: '#006AFF', color: 'white',
+                        padding: '12px 24px', background: '#ffca52', color: '#10243a',
                         border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer'
-                    }}>
-                        <Plus size={20} /> Ajouter un bien
-                    </button>
-                </Link>
+                    }}><Plus size={20} /> Publier une annonce</Link>
             </div>
 
-            {/* Stats Cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px', marginBottom: '40px' }}>
+            <div className="metric-grid">
                 {[
-                    { label: 'Biens en ligne', value: activeCount.toString(), icon: <Home color="#006AFF" />, change: 'Mise à jour instantanée' },
-                    { label: 'Vues totales', value: totalViews.toLocaleString(), icon: <TrendingUp color="#38A169" />, change: 'Global' },
-                    { label: 'Biens en attente', value: properties.filter(p => p.status === 'PENDING').length.toString(), icon: <Users color="#D69E2E" />, change: 'En cours de validation' },
-                    { label: 'Total Annonces', value: properties.length.toString(), icon: <TrendingUp color="#805AD5" />, change: 'Cumulé' },
-                ].map((stat, i) => (
-                    <div key={i} style={{ background: 'white', padding: '24px', borderRadius: '16px', border: '1px solid #E2E8F0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '16px' }}>
-                            <div style={{ color: '#718096', fontWeight: 600 }}>{stat.label}</div>
-                            <div style={{ padding: '8px', background: '#F7FAFC', borderRadius: '8px' }}>{stat.icon}</div>
-                        </div>
-                        <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#1A202C', marginBottom: '8px' }}>{stat.value}</div>
-                        <div style={{ fontSize: '13px', color: '#718096' }}>{stat.change}</div>
+                    { label: 'Biens en ligne', value: activeCount, icon: Home, tone: 'blue' },
+                    { label: 'Vues totales', value: totalViews, icon: TrendingUp, tone: 'green' },
+                    { label: 'Biens en attente', value: properties.filter(p => p.status === 'PENDING').length, icon: Users, tone: 'yellow' },
+                    { label: 'Total des annonces', value: properties.length, icon: Settings, tone: 'purple' },
+                ].map(({ label, value, icon: Icon, tone }) => (
+                    <div key={label} className="metric-card" data-tone={tone}>
+                        <span className="metric-icon" aria-hidden="true"><Icon size={21} /></span>
+                        <dl><dt>{label}</dt><dd>{value.toLocaleString('fr-FR')}</dd></dl>
                     </div>
                 ))}
             </div>
-
             {/* Main Content Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '40px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '20px' }}>
 
                 {/* Listings Section */}
-                <div style={{ background: 'white', padding: '32px', borderRadius: '16px', border: '1px solid #E2E8F0' }}>
+                <div style={{ background: 'white', padding: 'clamp(14px, 3vw, 28px)', borderRadius: '16px', border: '1px solid #E2E8F0' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
                         <h2 style={{ fontSize: '20px', fontWeight: 'bold' }}>Mes Annonces ({properties.length})</h2>
-                        <Link href="/rent/manager/listings" style={{ color: '#006AFF', fontWeight: 600, textDecoration: 'none' }}>Tout voir</Link>
+                        <Link href="/rent/manager/listings" style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'none' }}>Tout voir</Link>
                     </div>
 
                     {loading ? (
@@ -93,11 +83,7 @@ export default function AgentDashboard() {
                             <Home size={40} color="#CBD5E0" style={{ marginBottom: '16px' }} />
                             <h3 style={{ fontSize: '18px', fontWeight: 'bold', color: '#4A5568' }}>Aucune annonce</h3>
                             <p style={{ color: '#718096', marginBottom: '16px' }}>Vous n'avez pas encore publié de bien.</p>
-                            <Link href="/dashboard/agent/add-property">
-                                <button style={{ padding: '10px 20px', background: '#006AFF', color: 'white', borderRadius: '8px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
-                                    Créer ma première annonce
-                                </button>
-                            </Link>
+                            <Link href="/dashboard/agent/add-property" style={{ padding: '10px 20px', background: '#ffca52', color: '#10243a', borderRadius: '8px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>Créer ma première annonce</Link>
                         </div>
                     ) : (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -107,7 +93,7 @@ export default function AgentDashboard() {
                                         {item.type === 'APARTMENT' ? '🏢' : item.type === 'HOUSE' ? '🏠' : '📍'}
                                     </div>
                                     <div style={{ flex: 1 }}>
-                                        <div style={{ fontWeight: 'bold', color: '#2D3748' }}>{item.title}</div>
+                                        <div style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>{item.title}</div>
                                         <div style={{ color: '#718096', fontSize: '14px' }}>{item.price?.toLocaleString()} FCFA • {item.views} vues</div>
                                     </div>
                                     <div>
@@ -143,9 +129,9 @@ export default function AgentDashboard() {
                             <span style={{ fontWeight: 'bold' }}>Certification Agent</span>
                         </div>
                         <p style={{ fontSize: '14px', marginBottom: '16px', opacity: 0.9 }}>
-                            Profil Agent Standard. Ajoutez votre carte professionnelle pour obtenir le badge officiel Diwaan Pro.
+                            Profil Agent Standard. Ajoutez votre carte professionnelle pour obtenir le badge officiel Noor Immo Pro.
                         </p>
-                        <button style={{ width: '100%', padding: '10px', background: 'white', color: '#006AFF', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
+                        <button style={{ width: '100%', padding: '10px', background: 'white', color: 'var(--primary)', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
                             Compléter mon profil
                         </button>
                     </div>

@@ -16,7 +16,7 @@ export default function LoanDashboardPage() {
                         </div>
 
                         <div style={{ display: 'flex', gap: '16px', marginBottom: '32px' }}>
-                            <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#006AFF', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>1</div>
+                            <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>1</div>
                             <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#eee', color: '#999', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>2</div>
                             <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#eee', color: '#999', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>3</div>
                             <div style={{ flex: 1, height: '4px', background: '#f0f0f0', alignSelf: 'center', borderRadius: '2px' }}></div>
@@ -48,7 +48,7 @@ export default function LoanDashboardPage() {
 
                 <div>
                     <div style={{ background: '#002B49', color: 'white', padding: '32px', borderRadius: '12px', marginBottom: '24px' }}>
-                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px' }}>Pourquoi Diwaan Home Loans ?</h3>
+                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px' }}>Pourquoi Noor Immo Home Loans ?</h3>
                         <ul style={{ fontSize: '14px', lineHeight: 1.6, paddingLeft: '20px' }}>
                             <li style={{ marginBottom: '8px' }}>Taux compétitifs négociés pour vous</li>
                             <li style={{ marginBottom: '8px' }}>Processus 100% en ligne</li>

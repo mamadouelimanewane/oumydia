@@ -3,7 +3,7 @@ import { Book, FileText, Scale, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = {
-    title: "Assistant Juridique IA | Diwaan",
+    title: "Assistant Juridique IA | Noor Immo",
     description: "Obtenez des réponses instantanées à vos questions sur l'immobilier et le droit au Sénégal.",
 };
 
@@ -145,7 +145,7 @@ export default function LegalAssistantPage() {
                             <ul style={{ listStyle: 'none', padding: 0 }}>
                                 <li style={{ marginBottom: '12px' }}>
                                     <Link href="/documents/decret-2009-1450.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
-                                        <FileText size={18} style={{ color: '#006AFF', flexShrink: 0, marginTop: '2px' }} />
+                                        <FileText size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Décret n° 2009-1450</div>
                                             <div style={{ fontSize: '13px', color: '#666' }}>Partie réglementaire du Code de l'Urbanisme.</div>
@@ -154,7 +154,7 @@ export default function LegalAssistantPage() {
                                 </li>
                                 <li style={{ marginBottom: '12px' }}>
                                     <Link href="/documents/decret-72-1288.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
-                                        <FileText size={18} style={{ color: '#006AFF', flexShrink: 0, marginTop: '2px' }} />
+                                        <FileText size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Décret n° 72-1288</div>
                                             <div style={{ fontSize: '13px', color: '#666' }}>Conditions d'affectation et de désaffectation des terres.</div>
@@ -163,7 +163,7 @@ export default function LegalAssistantPage() {
                                 </li>
                                 <li style={{ marginBottom: '12px' }}>
                                     <Link href="/documents/bareme-transactions.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
-                                        <FileText size={18} style={{ color: '#006AFF', flexShrink: 0, marginTop: '2px' }} />
+                                        <FileText size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Barème des Transactions</div>
                                             <div style={{ fontSize: '13px', color: '#666' }}>Frais de notaire et droits d'enregistrement (CGI).</div>
@@ -172,7 +172,7 @@ export default function LegalAssistantPage() {
                                 </li>
                                 <li style={{ marginBottom: '12px' }}>
                                     <Link href="/documents/arrete-valeurs-venales.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
-                                        <FileText size={18} style={{ color: '#006AFF', flexShrink: 0, marginTop: '2px' }} />
+                                        <FileText size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Arrêté Valeurs Vénales</div>
                                             <div style={{ fontSize: '13px', color: '#666' }}>Fixation des prix du sol par zones géographiques.</div>

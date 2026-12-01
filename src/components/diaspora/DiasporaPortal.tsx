@@ -173,11 +173,11 @@ const DiasporaPortal = () => {
                   <div className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl border border-blue-200 dark:border-blue-800">
                     <h3 className="font-bold text-blue-800 dark:text-blue-400 mb-4 flex items-center gap-2 text-lg">
                       <Award className="w-5 h-5" />
-                      Garantie Diwaan Immo
+                      Garantie Noor Immo
                     </h3>
                     <p className="text-sm text-blue-700 dark:text-blue-300 mb-6 leading-relaxed">
                       Si un bien certifié <strong className="text-green-600">"Vert"</strong> sur notre plateforme s'avère être une arnaque ou présente un vice juridique caché, 
-                      Diwaan Immo couvre jusqu'à <strong className="text-yellow-600">100% des frais de notaire</strong> engagés et vous assiste gratuitement dans les procédures de recouvrement.
+                      Noor Immo couvre jusqu'à <strong className="text-yellow-600">100% des frais de notaire</strong> engagés et vous assiste gratuitement dans les procédures de recouvrement.
                     </p>
                     <button className="w-full py-3 px-4 bg-white dark:bg-slate-800 border-2 border-blue-300 dark:border-blue-700 text-blue-800 dark:text-blue-300 font-semibold rounded-xl hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors">
                       📄 Télécharger les conditions de garantie (PDF)
@@ -558,7 +558,7 @@ const DiasporaPortal = () => {
             Prêt à investir en toute confiance ?
           </h2>
           <p className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
-            Rejoignez les 5000+ membres de la diaspora qui ont sécurisé leur patrimoine immobilier avec Diwaan Immo.
+            Rejoignez les 5000+ membres de la diaspora qui ont sécurisé leur patrimoine immobilier avec Noor Immo.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <button className="px-8 py-4 bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
@@ -575,7 +575,7 @@ const DiasporaPortal = () => {
 };
 
 // Composant Badge simple pour fallback
-const Badge = ({ children, className = '' }) => (
+const Badge = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
   <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${className}`}>
     {children}
   </span>

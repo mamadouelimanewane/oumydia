@@ -6,19 +6,19 @@ export default function GuideVendeurPage() {
     return (
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 24px' }}>
             <div style={{ marginBottom: '30px', fontSize: '14px', color: '#666' }}>
-                <Link href="/guides" style={{ color: '#006AFF' }}>← Retour aux guides</Link>
+                <Link href="/guides" style={{ color: 'var(--primary)' }}>← Retour aux guides</Link>
             </div>
 
             <div style={{ marginBottom: '40px', textAlign: 'center' }}>
                 <div style={{ fontSize: '64px', marginBottom: '20px' }}>🏷️</div>
-                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px' }}>
+                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>
                     Guide Complet du Vendeur Immobilier
                 </h1>
                 <p style={{ fontSize: '18px', color: '#666', lineHeight: '1.6' }}>
                     Vendez votre bien au meilleur prix et dans les meilleures conditions au Sénégal
                 </p>
                 <div style={{ marginTop: '20px', display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                    <span style={{ padding: '6px 16px', background: '#E6F2FF', color: '#006AFF', borderRadius: '20px', fontSize: '14px', fontWeight: '500' }}>
+                    <span style={{ padding: '6px 16px', background: 'var(--muted)', color: 'var(--primary)', borderRadius: '20px', fontSize: '14px', fontWeight: '500' }}>
                         ⏱️ Temps de lecture : 12 min
                     </span>
                     <span style={{ padding: '6px 16px', background: '#E6F8F1', color: '#05CD99', borderRadius: '20px', fontSize: '14px', fontWeight: '500' }}>
@@ -31,29 +31,29 @@ export default function GuideVendeurPage() {
             </div>
 
             <div style={{ background: '#F9FAFB', padding: '30px', borderRadius: '12px', marginBottom: '40px' }}>
-                <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '20px', color: '#1B254B' }}>
+                <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '20px', color: 'var(--text-primary)' }}>
                     📋 Table des Matières
                 </h2>
                 <ol style={{ marginLeft: '20px', lineHeight: '2' }}>
-                    <li><a href="#estimation" style={{ color: '#006AFF' }}>Estimer le juste prix de votre bien</a></li>
-                    <li><a href="#preparation" style={{ color: '#006AFF' }}>Préparer votre propriété pour la vente</a></li>
-                    <li><a href="#agence" style={{ color: '#006AFF' }}>Vendre seul ou via une agence ?</a></li>
-                    <li><a href="#annonce" style={{ color: '#006AFF' }}>Créer une annonce irrésistible</a></li>
-                    <li><a href="#visites" style={{ color: '#006AFF' }}>Organiser et réussir les visites</a></li>
-                    <li><a href="#negociation" style={{ color: '#006AFF' }}>Négocier et accepter une offre</a></li>
-                    <li><a href="#signature" style={{ color: '#006AFF' }}>Du compromis à l'acte définitif</a></li>
-                    <li><a href="#fiscalite" style={{ color: '#006AFF' }}>Fiscalité de la plus-value</a></li>
+                    <li><a href="#estimation" style={{ color: 'var(--primary)' }}>Estimer le juste prix de votre bien</a></li>
+                    <li><a href="#preparation" style={{ color: 'var(--primary)' }}>Préparer votre propriété pour la vente</a></li>
+                    <li><a href="#agence" style={{ color: 'var(--primary)' }}>Vendre seul ou via une agence ?</a></li>
+                    <li><a href="#annonce" style={{ color: 'var(--primary)' }}>Créer une annonce irrésistible</a></li>
+                    <li><a href="#visites" style={{ color: 'var(--primary)' }}>Organiser et réussir les visites</a></li>
+                    <li><a href="#negociation" style={{ color: 'var(--primary)' }}>Négocier et accepter une offre</a></li>
+                    <li><a href="#signature" style={{ color: 'var(--primary)' }}>Du compromis à l'acte définitif</a></li>
+                    <li><a href="#fiscalite" style={{ color: 'var(--primary)' }}>Fiscalité de la plus-value</a></li>
                 </ol>
             </div>
 
             <div style={{ fontSize: '16px', lineHeight: '1.8', color: '#333' }}>
 
                 <section id="estimation" style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #05CD99', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #05CD99', paddingLeft: '20px' }}>
                         1️⃣ Estimer le Juste Prix de Votre Bien
                     </h2>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         💰 Pourquoi l'estimation est cruciale ?
                     </h3>
                     <ul style={{ marginLeft: '30px', marginBottom: '25px', lineHeight: '2' }}>
@@ -62,7 +62,7 @@ export default function GuideVendeurPage() {
                         <li><strong>Juste prix</strong> : Vente en 2-3 mois au meilleur prix</li>
                     </ul>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         📊 Méthodes d'estimation
                     </h3>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', marginBottom: '30px' }}>
@@ -78,9 +78,9 @@ export default function GuideVendeurPage() {
                             </p>
                         </div>
 
-                        <div style={{ padding: '25px', background: '#E6F2FF', borderRadius: '12px', borderLeft: '4px solid #006AFF' }}>
-                            <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: '#006AFF' }}>
-                                2. Outil en ligne Diwaan
+                        <div style={{ padding: '25px', background: 'var(--muted)', borderRadius: '12px', borderLeft: '4px solid #006AFF' }}>
+                            <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>
+                                2. Outil en ligne Noor Immo
                             </h4>
                             <p style={{ fontSize: '15px', marginBottom: '10px' }}>
                                 Estimation automatique basée sur 10.000+ transactions
@@ -103,8 +103,8 @@ export default function GuideVendeurPage() {
                         </div>
                     </div>
 
-                    <div style={{ background: '#E6F2FF', padding: '25px', borderRadius: '12px', marginBottom: '20px' }}>
-                        <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '15px', color: '#006AFF' }}>
+                    <div style={{ background: 'var(--muted)', padding: '25px', borderRadius: '12px', marginBottom: '20px' }}>
+                        <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '15px', color: 'var(--primary)' }}>
                             🎯 Critères qui influencent le prix
                         </h4>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
@@ -126,7 +126,7 @@ export default function GuideVendeurPage() {
                 </section>
 
                 <section id="preparation" style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #FFB547', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #FFB547', paddingLeft: '20px' }}>
                         2️⃣ Préparer Votre Propriété pour la Vente
                     </h2>
 
@@ -139,7 +139,7 @@ export default function GuideVendeurPage() {
                         </p>
                     </div>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         🏠 Checklist de préparation
                     </h3>
 
@@ -199,13 +199,13 @@ export default function GuideVendeurPage() {
                 </section>
 
                 <section id="agence" style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
                         3️⃣ Vendre Seul ou via une Agence ?
                     </h2>
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '25px', marginBottom: '30px' }}>
                         <div style={{ padding: '30px', background: '#F0F9FF', borderRadius: '16px', border: '2px solid #006AFF' }}>
-                            <h3 style={{ fontSize: '22px', fontWeight: 'bold', marginBottom: '20px', color: '#006AFF' }}>
+                            <h3 style={{ fontSize: '22px', fontWeight: 'bold', marginBottom: '20px', color: 'var(--primary)' }}>
                                 🏠 Vente directe (FSBO)
                             </h3>
                             <div style={{ marginBottom: '20px' }}>
@@ -232,7 +232,7 @@ export default function GuideVendeurPage() {
                         </div>
 
                         <div style={{ padding: '30px', background: '#F0F9FF', borderRadius: '16px', border: '2px solid #006AFF' }}>
-                            <h3 style={{ fontSize: '22px', fontWeight: 'bold', marginBottom: '20px', color: '#006AFF' }}>
+                            <h3 style={{ fontSize: '22px', fontWeight: 'bold', marginBottom: '20px', color: 'var(--primary)' }}>
                                 🏢 Via une agence
                             </h3>
                             <div style={{ marginBottom: '20px' }}>
@@ -259,8 +259,8 @@ export default function GuideVendeurPage() {
                         </div>
                     </div>
 
-                    <div style={{ background: '#E6F2FF', padding: '25px', borderRadius: '12px' }}>
-                        <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '15px', color: '#006AFF' }}>
+                    <div style={{ background: 'var(--muted)', padding: '25px', borderRadius: '12px' }}>
+                        <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '15px', color: 'var(--primary)' }}>
                             💰 Exemple chiffré (Bien à 50M FCFA)
                         </h4>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
@@ -284,11 +284,11 @@ export default function GuideVendeurPage() {
                 </section>
 
                 <section id="annonce" style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #E63946', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #E63946', paddingLeft: '20px' }}>
                         4️⃣ Créer une Annonce Irrésistible
                     </h2>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         📸 Photos professionnelles (Crucial!)
                     </h3>
                     <div style={{ background: '#FFF7E6', padding: '25px', borderRadius: '12px', marginBottom: '25px' }}>
@@ -306,7 +306,7 @@ export default function GuideVendeurPage() {
                         </ul>
                     </div>
 
-                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B', marginTop: '30px', marginBottom: '15px' }}>
+                    <h3 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)', marginTop: '30px', marginBottom: '15px' }}>
                         ✍️ Description qui vend
                     </h3>
                     <div style={{ background: '#E6F8F1', padding: '25px', borderRadius: '12px' }}>
@@ -325,7 +325,7 @@ export default function GuideVendeurPage() {
                 </section>
 
                 <section id="fiscalite" style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
                         8️⃣ Fiscalité de la Plus-Value
                     </h2>
 
@@ -347,7 +347,7 @@ export default function GuideVendeurPage() {
                                 <li>Travaux justifiés : <strong>5M FCFA</strong></li>
                                 <li>Frais achat (15%) : <strong>6M FCFA</strong></li>
                                 <li style={{ borderTop: '2px solid #ddd', marginTop: '10px', paddingTop: '10px' }}>
-                                    Plus-value imposable : <span style={{ color: '#4318FF', fontWeight: 'bold' }}>9M FCFA</span>
+                                    Plus-value imposable : <span style={{ color: 'var(--primary)', fontWeight: 'bold' }}>9M FCFA</span>
                                 </li>
                                 <li>Impôt (20%) : <span style={{ color: '#E63946', fontWeight: 'bold' }}>1.8M FCFA</span></li>
                             </ul>

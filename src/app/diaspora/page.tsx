@@ -42,7 +42,7 @@ export default function DiasporaSecure() {
 
   const steps = [
     { num: '01', title: 'Inscrivez-vous', desc: 'Creez votre compte diaspora securise en 2 minutes.' },
-    { num: '02', title: 'Choisissez un bien', desc: 'Parcourez les biens certifies Diwaan avec titre verifie.' },
+    { num: '02', title: 'Choisissez un bien', desc: 'Parcourez les biens certifies Noor Immo avec titre verifie.' },
     { num: '03', title: 'Visio-visite', desc: 'Visitez en direct avec un agent assermente depuis chez vous.' },
     { num: '04', title: 'Paiement securise', desc: 'Deposez vos fonds en sequestre chez le notaire partenaire.' },
     { num: '05', title: 'Signature & Titre', desc: 'Recevez votre titre foncier numerique verifie blockchain.' }

@@ -46,7 +46,7 @@ export default function CareersPage() {
                 <CheckCircle size={64} color="#38A169" style={{ margin: '0 auto 24px' }} />
                 <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#2F855A', marginBottom: '16px' }}>Candidature Envoyée !</h2>
                 <p style={{ fontSize: '18px', color: '#4A5568', lineHeight: '1.6' }}>
-                    Merci de votre intérêt pour Diwaan. Notre équipe RH va examiner votre profil et vous contactera très prochainement si votre candidature correspond à nos besoins.
+                    Merci de votre intérêt pour Noor Immo. Notre équipe RH va examiner votre profil et vous contactera très prochainement si votre candidature correspond à nos besoins.
                 </p>
                 <button
                     onClick={() => setIsSuccess(false)}
@@ -61,11 +61,11 @@ export default function CareersPage() {
     return (
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '60px 24px' }}>
             <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-                <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '64px', height: '64px', background: '#E6F2FF', borderRadius: '50%', marginBottom: '24px' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '64px', height: '64px', background: 'var(--muted)', borderRadius: '50%', marginBottom: '24px' }}>
                     <Briefcase size={32} color="#006AFF" />
                 </div>
-                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: '#1A202C', marginBottom: '16px' }}>
-                    Rejoignez l'équipe Diwaan
+                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>
+                    Rejoignez l'équipe Noor Immo
                 </h1>
                 <p style={{ fontSize: '20px', color: '#4A5568', maxWidth: '700px', margin: '0 auto' }}>
                     Devenez un acteur clé de la transformation de l'immobilier au Sénégal. Nous recherchons des agents passionnés et ambitieux.
@@ -77,16 +77,16 @@ export default function CareersPage() {
                 {/* Sidebar Info */}
                 <div>
                     <div style={{ background: '#F7FAFC', padding: '32px', borderRadius: '16px' }}>
-                        <h3 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '24px', color: '#2D3748' }}>Pourquoi nous rejoindre ?</h3>
+                        <h3 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '24px', color: 'var(--text-primary)' }}>Pourquoi nous rejoindre ?</h3>
                         <ul style={{ listStyle: 'none', padding: 0 }}>
                             {[
                                 { title: "Commission attractive", desc: "Jusqu'à 70% de commission sur vos ventes" },
-                                { title: "Formation continue", desc: "Académie Diwaan pour perfectionner vos compétences" },
+                                { title: "Formation continue", desc: "Académie Noor Immo pour perfectionner vos compétences" },
                                 { title: "Outils digitaux", desc: "CRM puissant et application mobile dédiée" },
                                 { title: "Réseau national", desc: "Accès à notre inventaire partagé partout au Sénégal" }
                             ].map((item, i) => (
                                 <li key={i} style={{ marginBottom: '24px' }}>
-                                    <h4 style={{ fontWeight: 'bold', fontSize: '18px', color: '#006AFF', marginBottom: '4px' }}>{item.title}</h4>
+                                    <h4 style={{ fontWeight: 'bold', fontSize: '18px', color: 'var(--primary)', marginBottom: '4px' }}>{item.title}</h4>
                                     <p style={{ color: '#718096', fontSize: '15px' }}>{item.desc}</p>
                                 </li>
                             ))}
@@ -211,7 +211,7 @@ export default function CareersPage() {
                                 name="coverLetter" rows={5}
                                 value={formData.coverLetter} onChange={handleInputChange}
                                 style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #CBD5E0', fontSize: '16px', resize: 'vertical' }}
-                                placeholder="Dites-nous pourquoi vous souhaitez rejoindre Diwaan..."
+                                placeholder="Dites-nous pourquoi vous souhaitez rejoindre Noor Immo..."
                             />
                         </div>
 

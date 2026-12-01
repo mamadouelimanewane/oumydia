@@ -112,7 +112,7 @@ export default function ApplicationsPage() {
           style={{
             textAlign: 'center',
             padding: '60px',
-            background: '#f8fafc',
+            background: 'var(--muted)',
             borderRadius: '12px',
             border: '1px dashed #cbd5e1',
           }}
@@ -183,7 +183,7 @@ export default function ApplicationsPage() {
                   style={{
                     marginTop: '16px',
                     padding: '12px 16px',
-                    background: '#f8fafc',
+                    background: 'var(--muted)',
                     borderRadius: '8px',
                     borderLeft: '3px solid #cbd5e1',
                   }}

@@ -192,7 +192,7 @@ export default function AccountingPage() {
         <div className="container" style={{ padding: '40px 24px', maxWidth: '1600px', margin: '0 auto' }}>
             {/* Header */}
             <div style={{ marginBottom: '32px' }}>
-                <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '12px', color: '#1B254B' }}>
+                <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--text-primary)' }}>
                     📊 Comptabilité OHADA - Agence Immobilière
                 </h1>
                 <p style={{ fontSize: '18px', color: '#666' }}>
@@ -219,7 +219,7 @@ export default function AccountingPage() {
                 </div>
                 <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
                     <div style={{ fontSize: '14px', color: '#666', marginBottom: '8px' }}>Trésorerie</div>
-                    <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#006AFF' }}>18.7M FCFA</div>
+                    <div style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--primary)' }}>18.7M FCFA</div>
                     <div style={{ fontSize: '12px', color: '#666', marginTop: '4px' }}>Banque + Caisse</div>
                 </div>
             </div>
@@ -253,7 +253,7 @@ export default function AccountingPage() {
             {activeTab === 'journal' && (
                 <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '24px', alignItems: 'center' }}>
-                        <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1B254B' }}>Journal Général</h2>
+                        <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Journal Général</h2>
                         <button
                             onClick={() => setShowNewEntry(!showNewEntry)}
                             style={{ padding: '12px 24px', background: '#FF6B35', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
@@ -264,7 +264,7 @@ export default function AccountingPage() {
 
                     {showNewEntry && (
                         <div style={{ background: 'white', padding: '24px', borderRadius: '16px', marginBottom: '24px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
-                            <h3 style={{ marginBottom: '16px', color: '#1B254B' }}>Nouvelle Écriture Comptable</h3>
+                            <h3 style={{ marginBottom: '16px', color: 'var(--text-primary)' }}>Nouvelle Écriture Comptable</h3>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>Date</label>
@@ -340,7 +340,7 @@ export default function AccountingPage() {
                                             <div style={{ fontSize: '12px', color: '#666' }}>{entry.credit}</div>
                                             <div style={{ fontSize: '14px', fontWeight: '500' }}>{entry.creditLib}</div>
                                         </td>
-                                        <td style={{ padding: '16px', textAlign: 'right', fontFamily: 'monospace', fontWeight: 'bold', color: '#1B254B' }}>
+                                        <td style={{ padding: '16px', textAlign: 'right', fontFamily: 'monospace', fontWeight: 'bold', color: 'var(--text-primary)' }}>
                                             {parseInt(entry.montant).toLocaleString()} FCFA
                                         </td>
                                         <td style={{ padding: '16px', textAlign: 'center', fontFamily: 'monospace', fontSize: '12px', color: '#666' }}>{entry.piece}</td>
@@ -355,7 +355,7 @@ export default function AccountingPage() {
             {/* Balance */}
             {activeTab === 'balance' && (
                 <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-                    <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '24px', color: '#1B254B' }}>
+                    <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '24px', color: 'var(--text-primary)' }}>
                         Balance Générale - Décembre 2025
                     </h2>
                     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -396,7 +396,7 @@ export default function AccountingPage() {
             {activeTab === 'reports' && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
                     <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: '#1B254B' }}>📄 Bilan OHADA</h3>
+                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: 'var(--text-primary)' }}>📄 Bilan OHADA</h3>
                         <p style={{ color: '#666', marginBottom: '16px' }}>Balance Sheet conforme SYSCOHADA</p>
                         <button style={{ width: '100%', padding: '12px', background: '#FF6B35', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
                             Générer le Bilan
@@ -404,15 +404,15 @@ export default function AccountingPage() {
                     </div>
 
                     <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: '#1B254B' }}>💰 Compte de Résultat</h3>
+                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: 'var(--text-primary)' }}>💰 Compte de Résultat</h3>
                         <p style={{ color: '#666', marginBottom: '16px' }}>Produits et Charges de l'exercice</p>
-                        <button style={{ width: '100%', padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
+                        <button style={{ width: '100%', padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
                             Générer le Compte de Résultat
                         </button>
                     </div>
 
                     <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: '#1B254B' }}>📊 TAFIRE</h3>
+                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: 'var(--text-primary)' }}>📊 TAFIRE</h3>
                         <p style={{ color: '#666', marginBottom: '16px' }}>Tableau Financier des Ressources et Emplois</p>
                         <button style={{ width: '100%', padding: '12px', background: '#05CD99', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
                             Générer le TAFIRE
@@ -420,7 +420,7 @@ export default function AccountingPage() {
                     </div>
 
                     <div style={{ background: 'white', padding: '24px', borderRadius: '16px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }}>
-                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: '#1B254B' }}>📋 DSF (Liasse Fiscale)</h3>
+                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: 'var(--text-primary)' }}>📋 DSF (Liasse Fiscale)</h3>
                         <p style={{ color: '#666', marginBottom: '16px' }}>Déclaration Statistique et Fiscale</p>
                         <button style={{ width: '100%', padding: '12px', background: '#FFB547', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
                             Générer la DSF
@@ -430,8 +430,8 @@ export default function AccountingPage() {
             )}
 
             {/* Help */}
-            <div style={{ marginTop: '40px', padding: '24px', background: '#E6F2FF', borderRadius: '12px' }}>
-                <h4 style={{ fontSize: '16px', fontWeight: 'bold', marginBottom: '8px', color: '#1B254B' }}>
+            <div style={{ marginTop: '40px', padding: '24px', background: 'var(--muted)', borderRadius: '12px' }}>
+                <h4 style={{ fontSize: '16px', fontWeight: 'bold', marginBottom: '8px', color: 'var(--text-primary)' }}>
                     ℹ️ Conformité OHADA
                 </h4>
                 <p style={{ fontSize: '14px', color: '#666', lineHeight: '1.6' }}>

@@ -135,7 +135,7 @@ Date : ${data.date}
 
 ⚠️  Document simplifié - Version complète en cours d'implémentation
 Référence : ${data.invoiceNumber}
-Généré par Diwaan IA - ${new Date().toLocaleString('fr-FR')}
+Généré par Noor Immo IA - ${new Date().toLocaleString('fr-FR')}
 
 📞 Contactez notre support juridique pour assistance personnalisée
 `;
@@ -233,7 +233,7 @@ LE VENDEUR                           L'ACHETEUR
 (Signature)                          (Signature)
 
 ---
-Document généré par Diwaan IA - Assistant Juridique
+Document généré par Noor Immo IA - Assistant Juridique
 ⚠️ Ce document doit être vérifié par un notaire avant signature définitive.`;
         } else if (data.type === 'location') {
             return `CONTRAT DE BAIL DE LOCATION
@@ -286,7 +286,7 @@ LE BAILLEUR                          LE LOCATAIRE
 (Signature)                          (Signature)
 
 ---
-Document généré par Diwaan IA - Assistant Juridique`;
+Document généré par Noor Immo IA - Assistant Juridique`;
         }
         return 'Contrat en cours de génération...';
     };
@@ -300,7 +300,7 @@ Document généré par Diwaan IA - Assistant Juridique`;
         <div className="container" style={{ padding: '40px 24px', maxWidth: '1200px', margin: '0 auto' }}>
             {/* Header */}
             <div style={{ marginBottom: '40px' }}>
-                <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '12px', color: '#1B254B' }}>
+                <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--text-primary)' }}>
                     📄 Documents Juridiques & Contrats
                 </h1>
                 <p style={{ fontSize: '18px', color: '#666' }}>
@@ -341,7 +341,7 @@ Document généré par Diwaan IA - Assistant Juridique`;
             {/* AI Generator Form */}
             {showGenerator && (
                 <div style={{ background: 'white', padding: '32px', borderRadius: '16px', marginBottom: '40px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
-                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px', color: '#1B254B' }}>
+                    <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px', color: 'var(--text-primary)' }}>
                         Informations du Contrat
                     </h3>
 
@@ -440,7 +440,7 @@ Document généré par Diwaan IA - Assistant Juridique`;
 
                     {generatedContract && (
                         <div style={{ marginTop: '32px' }}>
-                            <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: '#1B254B' }}>
+                            <h4 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: 'var(--text-primary)' }}>
                                 📄 Contrat Généré
                             </h4>
                             <div style={{ background: '#F9FAFB', padding: '24px', borderRadius: '12px', border: '1px solid #E5E7EB', whiteSpace: 'pre-wrap', fontFamily: 'monospace', fontSize: '13px', maxHeight: '500px', overflow: 'auto' }}>
@@ -449,7 +449,7 @@ Document généré par Diwaan IA - Assistant Juridique`;
                             <div style={{ display: 'flex', gap: '12px', marginTop: '16px', flexWrap: 'wrap' }}>
                                 <button
                                     onClick={downloadAsPDF}
-                                    style={{ padding: '12px 24px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
+                                    style={{ padding: '12px 24px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
                                 >
                                     📥 Télécharger TXT
                                 </button>
@@ -493,7 +493,7 @@ Document généré par Diwaan IA - Assistant Juridique`;
             )}
 
             {/* Templates Grid */}
-            <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '24px', color: '#1B254B' }}>
+            <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '24px', color: 'var(--text-primary)' }}>
                 Modèles Disponibles
             </h2>
 
@@ -520,7 +520,7 @@ Document généré par Diwaan IA - Assistant Juridique`;
                         }}
                     >
                         <div style={{ fontSize: '48px', marginBottom: '12px' }}>{template.icon}</div>
-                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '8px', color: '#1B254B' }}>
+                        <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '8px', color: 'var(--text-primary)' }}>
                             {template.name}
                         </h3>
                         <p style={{ fontSize: '14px', color: '#666', marginBottom: '16px', lineHeight: '1.5' }}>
@@ -528,7 +528,7 @@ Document généré par Diwaan IA - Assistant Juridique`;
                         </p>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
                             {template.tags.map(tag => (
-                                <span key={tag} style={{ padding: '4px 10px', background: '#F4F7FE', color: '#006AFF', borderRadius: '6px', fontSize: '12px', fontWeight: '500' }}>
+                                <span key={tag} style={{ padding: '4px 10px', background: 'var(--muted)', color: 'var(--primary)', borderRadius: '6px', fontSize: '12px', fontWeight: '500' }}>
                                     {tag}
                                 </span>
                             ))}
@@ -553,21 +553,21 @@ Document généré par Diwaan IA - Assistant Juridique`;
 
             {/* Legal Notice */}
             <div style={{ marginTop: '48px', padding: '24px', background: '#FFF7E6', borderRadius: '12px', borderLeft: '4px solid #FFB547' }}>
-                <h4 style={{ fontSize: '16px', fontWeight: 'bold', marginBottom: '8px', color: '#1B254B' }}>
+                <h4 style={{ fontSize: '16px', fontWeight: 'bold', marginBottom: '8px', color: 'var(--text-primary)' }}>
                     ⚠️ Avertissement Juridique
                 </h4>
                 <p style={{ fontSize: '14px', color: '#666', lineHeight: '1.6' }}>
-                    Les modèles de contrats fournis par Diwaan sont des documents types à usage informatif.
+                    Les modèles de contrats fournis par Noor Immo sont des documents types à usage informatif.
                     Ils doivent être adaptés à votre situation spécifique et <strong>vérifiés par un notaire ou avocat</strong> avant signature.
-                    Diwaan ne peut être tenu responsable des conséquences juridiques liées à l'utilisation de ces modèles.
+                    Noor Immo ne peut être tenu responsable des conséquences juridiques liées à l'utilisation de ces modèles.
                 </p>
             </div>
 
             {/* Help Section */}
             <div style={{ marginTop: '32px', textAlign: 'center' }}>
-                <h3 style={{ fontSize: '18px', marginBottom: '12px', color: '#1B254B' }}>Besoin d'aide ?</h3>
+                <h3 style={{ fontSize: '18px', marginBottom: '12px', color: 'var(--text-primary)' }}>Besoin d'aide ?</h3>
                 <p style={{ color: '#666', marginBottom: '16px' }}>Notre équipe juridique peut vous assister</p>
-                <Link href="/help" style={{ display: 'inline-block', padding: '12px 24px', background: 'white', color: '#006AFF', border: '2px solid #006AFF', borderRadius: '8px', fontWeight: 'bold', textDecoration: 'none' }}>
+                <Link href="/help" style={{ display: 'inline-block', padding: '12px 24px', background: 'white', color: 'var(--primary)', border: '2px solid #006AFF', borderRadius: '8px', fontWeight: 'bold', textDecoration: 'none' }}>
                     💬 Contacter le Support Juridique
                 </Link>
             </div>

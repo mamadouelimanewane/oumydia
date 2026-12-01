@@ -54,12 +54,12 @@ export default function GuideFinancementPage() {
     return (
         <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '40px 24px' }}>
             <div style={{ marginBottom: '30px', fontSize: '14px', color: '#666' }}>
-                <Link href="/guides" style={{ color: '#006AFF' }}>← Retour aux guides</Link>
+                <Link href="/guides" style={{ color: 'var(--primary)' }}>← Retour aux guides</Link>
             </div>
 
             <div style={{ marginBottom: '40px', textAlign: 'center' }}>
                 <div style={{ fontSize: '64px', marginBottom: '20px' }}>💰</div>
-                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: '#1B254B', marginBottom: '16px' }}>
+                <h1 style={{ fontSize: '42px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '16px' }}>
                     Guide Financement & Prêts Immobiliers
                 </h1>
                 <p style={{ fontSize: '18px', color: '#666', lineHeight: '1.6' }}>
@@ -69,7 +69,7 @@ export default function GuideFinancementPage() {
 
             {/* INTEGRATED CALCULATOR - TOP POSITION */}
             <section style={{ marginBottom: '60px', scrollMarginTop: '100px' }} id="calculator">
-                <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #05CD99', paddingLeft: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #05CD99', paddingLeft: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <Calculator size={32} /> Simulateur de Crédit Rapide
                 </h2>
 
@@ -187,7 +187,7 @@ export default function GuideFinancementPage() {
             <div style={{ fontSize: '16px', lineHeight: '1.8', color: '#333' }}>
                 {/* Types de prêts */}
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #FFB547', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #FFB547', paddingLeft: '20px' }}>
                         📋 Types de Prêts Disponibles
                     </h2>
 
@@ -232,11 +232,11 @@ export default function GuideFinancementPage() {
 
                 {/* Banques */}
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #006AFF', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #006AFF', paddingLeft: '20px' }}>
                         🏦 Banques Partenaires au Sénégal
                     </h2>
 
-                    <div style={{ background: '#E6F2FF', padding: '30px', borderRadius: '12px', marginBottom: '25px' }}>
+                    <div style={{ background: 'var(--muted)', padding: '30px', borderRadius: '12px', marginBottom: '25px' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                             <thead>
                                 <tr style={{ borderBottom: '2px solid #006AFF' }}>
@@ -269,7 +269,7 @@ export default function GuideFinancementPage() {
 
                 {/* Documents */}
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #E63946', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #E63946', paddingLeft: '20px' }}>
                         📄 Documents Requis
                     </h2>
 
@@ -301,7 +301,7 @@ export default function GuideFinancementPage() {
 
                 {/* Conseils */}
                 <section style={{ marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1B254B', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
+                    <h2 style={{ fontSize: '32px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '20px', borderLeft: '5px solid #4318FF', paddingLeft: '20px' }}>
                         🎓 Conseils d'Experts
                     </h2>
 

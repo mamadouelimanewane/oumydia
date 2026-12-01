@@ -137,10 +137,10 @@ export default function AgentsPage() {
     return (
         <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1B254B' }}>Agents & Professionnels</h1>
+                <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--text-primary)' }}>Agents & Professionnels</h1>
                 <button
                     onClick={loadAgents}
-                    style={{ background: '#006AFF', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
+                    style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '12px 24px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
                 >
                     🔄 Actualiser
                 </button>
@@ -174,7 +174,7 @@ export default function AgentsPage() {
                                             <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', color: '#666' }}>
                                                 {agent.name.charAt(0).toUpperCase()}
                                             </div>
-                                            <div style={{ fontWeight: 'bold', color: '#1B254B' }}>{agent.name}</div>
+                                            <div style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>{agent.name}</div>
                                         </div>
                                     </td>
                                     <td style={{ padding: '16px', color: '#666' }}>{agent.email}</td>
@@ -197,7 +197,7 @@ export default function AgentsPage() {
                                     <td style={{ padding: '16px', textAlign: 'right' }}>
                                         <button
                                             onClick={() => handleEdit(agent)}
-                                            style={{ background: '#006AFF', color: 'white', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer', marginRight: '8px', fontSize: '12px', fontWeight: 'bold' }}
+                                            style={{ background: 'var(--primary)', color: 'white', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer', marginRight: '8px', fontSize: '12px', fontWeight: 'bold' }}
                                         >
                                             ✏️ Modifier
                                         </button>
@@ -227,7 +227,7 @@ export default function AgentsPage() {
             {showValidateModal && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '500px', maxWidth: '90%' }}>
-                        <h2 style={{ marginBottom: '24px', color: '#1B254B' }}>Valider un nouvel agent</h2>
+                        <h2 style={{ marginBottom: '24px', color: 'var(--text-primary)' }}>Valider un nouvel agent</h2>
                         <form onSubmit={(e) => { e.preventDefault(); alert('Agent validé!'); setShowValidateModal(false); }}>
                             <div style={{ marginBottom: '16px' }}>
                                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold', color: '#666' }}>Nom de l'agent</label>
@@ -247,7 +247,7 @@ export default function AgentsPage() {
                             </div>
                             <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
                                 <button type="button" onClick={() => setShowValidateModal(false)} style={{ flex: 1, padding: '12px', background: '#eee', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Annuler</button>
-                                <button type="submit" style={{ flex: 1, padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Valider</button>
+                                <button type="submit" style={{ flex: 1, padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Valider</button>
                             </div>
                         </form>
                     </div>
@@ -258,7 +258,7 @@ export default function AgentsPage() {
             {showEditModal && selectedAgent && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '500px', maxWidth: '90%' }}>
-                        <h2 style={{ marginBottom: '24px', color: '#1B254B' }}>Modifier l'agent</h2>
+                        <h2 style={{ marginBottom: '24px', color: 'var(--text-primary)' }}>Modifier l'agent</h2>
                         <form onSubmit={handleUpdateAgent}>
                             <div style={{ marginBottom: '16px' }}>
                                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold', color: '#666' }}>Nom complet</label>
@@ -304,7 +304,7 @@ export default function AgentsPage() {
                             </div>
                             <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
                                 <button type="button" onClick={() => setShowEditModal(false)} style={{ flex: 1, padding: '12px', background: '#eee', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Annuler</button>
-                                <button type="submit" style={{ flex: 1, padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Enregistrer</button>
+                                <button type="submit" style={{ flex: 1, padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Enregistrer</button>
                             </div>
                         </form>
                     </div>
@@ -315,7 +315,7 @@ export default function AgentsPage() {
             {showViewModal && selectedAgent && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
                     <div style={{ background: 'white', padding: '32px', borderRadius: '16px', width: '500px', maxWidth: '90%' }}>
-                        <h2 style={{ marginBottom: '24px', color: '#1B254B' }}>Profil de l'agent</h2>
+                        <h2 style={{ marginBottom: '24px', color: 'var(--text-primary)' }}>Profil de l'agent</h2>
                         <div style={{ marginBottom: '16px' }}>
                             <strong>Nom:</strong> {selectedAgent.name}
                         </div>
@@ -334,7 +334,7 @@ export default function AgentsPage() {
                         <div style={{ marginBottom: '16px' }}>
                             <strong>Statut:</strong> {selectedAgent.status}
                         </div>
-                        <button onClick={() => setShowViewModal(false)} style={{ width: '100%', padding: '12px', background: '#006AFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', marginTop: '16px' }}>Fermer</button>
+                        <button onClick={() => setShowViewModal(false)} style={{ width: '100%', padding: '12px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', marginTop: '16px' }}>Fermer</button>
                     </div>
                 </div>
             )}

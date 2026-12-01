@@ -32,7 +32,7 @@ export default function HelpPage() {
                             right: '10px',
                             top: '50%',
                             transform: 'translateY(-50%)',
-                            background: '#006AFF',
+                            background: 'var(--primary)',
                             color: 'white',
                             border: 'none',
                             padding: '10px 20px',
@@ -56,7 +56,7 @@ export default function HelpPage() {
                             <Image src="/images/help/real_estate_professional.png" alt="Professionnel de l'immobilier" fill style={{ objectFit: 'contain' }} />
                         </div>
                         <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '10px' }}>Professionnel de l'immobilier</h3>
-                        <p style={{ color: '#006AFF', fontWeight: 'bold' }}>Agent, courtier</p>
+                        <p style={{ color: 'var(--primary)', fontWeight: 'bold' }}>Agent, courtier</p>
                     </div>
 
                     {/* Buyer/Seller */}
@@ -84,41 +84,41 @@ export default function HelpPage() {
                     <div style={{ overflowX: 'auto', display: 'flex', gap: '20px', paddingBottom: '20px' }}>
                         {/* Article 1 */}
                         <div style={{ minWidth: '300px', border: '1px solid #eee', padding: '24px', borderRadius: '8px' }}>
-                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: '#006AFF' }}>Comment créer un compte professionnel immobilier sur Zillow Group ?</h3>
+                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Comment créer un compte professionnel immobilier sur Zillow Group ?</h3>
                             <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Pour créer un compte immobilier professionnel sur Zillow, rendez-vous sur leur site web, inscrivez-vous avec votre adresse e-mail et votre mot de passe, sélectionnez le type de compte professionnel...</p>
-                            <Link href="#" style={{ color: '#006AFF', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
+                            <Link href="#" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
                         </div>
 
                         {/* Article 2 */}
                         <div style={{ minWidth: '300px', border: '1px solid #eee', padding: '24px', borderRadius: '8px' }}>
-                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: '#006AFF' }}>Comment réinitialiser mon mot de passe ?</h3>
+                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Comment réinitialiser mon mot de passe ?</h3>
                             <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Si vous avez oublié votre mot de passe, demandez une réinitialisation pour recevoir un courriel contenant un lien vous permettant d'en créer un nouveau.</p>
-                            <Link href="#" style={{ color: '#006AFF', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
+                            <Link href="#" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
                         </div>
 
                         {/* Article 3 */}
                         <div style={{ minWidth: '300px', border: '1px solid #eee', padding: '24px', borderRadius: '8px' }}>
-                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: '#006AFF' }}>Mon annonce n'apparaît pas / J'ai un problème avec une annonce</h3>
+                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Mon annonce n'apparaît pas / J'ai un problème avec une annonce</h3>
                             <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Zillow affiche les annonces provenant de sources telles que le MLS et les courtiers. Les utilisateurs doivent activer les annonces à la source.</p>
-                            <Link href="#" style={{ color: '#006AFF', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
+                            <Link href="#" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
                         </div>
 
                         {/* Article 4 */}
                         <div style={{ minWidth: '300px', border: '1px solid #eee', padding: '24px', borderRadius: '8px' }}>
-                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: '#006AFF' }}>Que signifie travailler avec un agent sur Zillow ?</h3>
+                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Que signifie travailler avec un agent sur Zillow ?</h3>
                             <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Collaborer avec un agent Zillow vous apporte un soutien tout au long de votre recherche immobilière. Vous pouvez poser des questions...</p>
-                            <Link href="#" style={{ color: '#006AFF', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
+                            <Link href="#" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
                         </div>
 
                         {/* Article 5 */}
                         <div style={{ minWidth: '300px', border: '1px solid #eee', padding: '24px', borderRadius: '8px' }}>
-                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: '#006AFF' }}>Où se trouve mon annonce de vente entre particuliers ?</h3>
+                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Où se trouve mon annonce de vente entre particuliers ?</h3>
                             <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Toutes les annonces de vente entre particuliers sur Zillow font l'objet d'un processus de vérification...</p>
-                            <Link href="#" style={{ color: '#006AFF', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
+                            <Link href="#" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
                         </div>
                     </div>
                     <div style={{ marginTop: '20px', textAlign: 'center' }}>
-                        <Link href="#" style={{ display: 'inline-block', padding: '10px 24px', border: '1px solid #006AFF', borderRadius: '4px', color: '#006AFF', textDecoration: 'none', fontWeight: 'bold' }}>Parcourir tous les sujets</Link>
+                        <Link href="#" style={{ display: 'inline-block', padding: '10px 24px', border: '1px solid #006AFF', borderRadius: '4px', color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold' }}>Parcourir tous les sujets</Link>
                     </div>
                 </div>
 
@@ -133,7 +133,7 @@ export default function HelpPage() {
                             Commençons par quelques questions pour vous orienter vers le bon endroit.
                         </p>
                         <button style={{
-                            background: '#006AFF',
+                            background: 'var(--primary)',
                             color: 'white',
                             border: 'none',
                             padding: '12px 24px',
@@ -155,7 +155,7 @@ export default function HelpPage() {
                         Le groupe Zillow s'engage à garantir l'accessibilité numérique aux personnes en situation de handicap. Nous travaillons sans cesse à améliorer l'accessibilité de notre site web pour tous et nous accueillons favorablement vos commentaires et demandes d'aménagement. Si vous souhaitez signaler un problème ou demander un aménagement, n'hésitez pas à nous contacter.
                     </p>
                     <p style={{ color: '#666', lineHeight: 1.6, marginBottom: '24px' }}>
-                        Chez Zillow, nous accordons une grande importance à la protection de votre vie privée. Pour en savoir plus sur la manière dont nous traitons vos informations, veuillez consulter notre <Link href="/privacy" style={{ color: '#006AFF' }}>Avis de confidentialité</Link>.
+                        Chez Zillow, nous accordons une grande importance à la protection de votre vie privée. Pour en savoir plus sur la manière dont nous traitons vos informations, veuillez consulter notre <Link href="/privacy" style={{ color: 'var(--primary)' }}>Avis de confidentialité</Link>.
                     </p>
                     <p style={{ color: '#666', lineHeight: 1.6 }}>Zillow, Inc. détient des licences de courtage immobilier dans plusieurs États américains.</p>
                 </div>
