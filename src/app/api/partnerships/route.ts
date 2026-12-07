@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { verifyToken } from '@/lib/jwt';
+import { requireAuth } from '@/lib/auth-guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,19 +40,12 @@ export async function GET(request: NextRequest) {
     }
 }
 
-// POST /api/partnerships - Créer un partenariat
+// POST /api/partnerships - Créer un partenariat (ADMIN/AGENT)
 export async function POST(request: NextRequest) {
-    try {
-        const authHeader = request.headers.get('authorization');
-        const token = authHeader?.split(' ')[1];
-        if (!token) {
-            return NextResponse.json({ error: 'Non authentifié' }, { status: 401 });
-        }
-        const payload = verifyToken(token);
-        if (!payload) {
-            return NextResponse.json({ error: 'Token invalide ou expiré' }, { status: 401 });
-        }
+    const auth = requireAuth(request, ['ADMIN', 'AGENT']);
+    if (auth.response) return auth.response;
 
+    try {
         const body = await request.json();
 
         const partnership = await prisma.partnership.create({

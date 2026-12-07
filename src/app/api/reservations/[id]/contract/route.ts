@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { generateReservationContractHTML } from '@/lib/pdf-generator';
+import { requireAuth } from '@/lib/auth-guard';
 
 // GET /api/reservations/[id]/contract - Générer le contrat de réservation en HTML/PDF
 export async function GET(
     request: NextRequest,
     { params }: { params: { id: string } }
 ) {
+    const auth = requireAuth(request, ['ADMIN', 'AGENT']);
+    if (auth.response) return auth.response;
+
     try {
         const reservation = await prisma.plotReservation.findUnique({
             where: { id: params.id },

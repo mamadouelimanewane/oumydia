@@ -20,7 +20,6 @@ export default function ResetDBPage() {
             const response = await fetch('/api/admin/reset-db', {
                 method: 'POST',
                 headers: {
-                    'Authorization': 'Bearer diwaan-admin-2024-secure-token-789xyz',
                     'Content-Type': 'application/json'
                 }
             });

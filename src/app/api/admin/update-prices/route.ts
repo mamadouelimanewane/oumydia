@@ -1,29 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { verifyToken } from '@/lib/jwt';
+import { requireAdminOrSecret } from '@/lib/auth-guard';
 
 export const dynamic = 'force-dynamic';
 
 // POST /api/admin/update-prices - Mise à jour dynamique des prix
 export async function POST(request: NextRequest) {
     try {
-        // Vérification : token JWT admin OU ADMIN_SECRET_TOKEN
-        const authHeader = request.headers.get('authorization');
-        const adminSecret = process.env.ADMIN_SECRET_TOKEN;
-
-        let isAuthorized = false;
-
-        if (adminSecret && authHeader === `Bearer ${adminSecret}`) {
-            isAuthorized = true;
-        } else if (authHeader?.startsWith('Bearer ')) {
-            const token = authHeader.split(' ')[1];
-            const payload = verifyToken(token);
-            if (payload && payload.role === 'ADMIN') isAuthorized = true;
-        }
-
-        if (!isAuthorized) {
-            return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
-        }
+        const auth = requireAdminOrSecret(request);
+        if (auth.response) return auth.response;
 
         const body = await request.json();
         const {
@@ -124,6 +109,9 @@ export async function POST(request: NextRequest) {
 
 // GET /api/admin/update-prices - Prévisualisation sans appliquer
 export async function GET(request: NextRequest) {
+    const auth = requireAdminOrSecret(request);
+    if (auth.response) return auth.response;
+
     try {
         const { searchParams } = new URL(request.url);
         const type = searchParams.get('type');

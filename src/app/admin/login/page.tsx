@@ -24,9 +24,7 @@ export default function AdminLoginPage() {
             const data = await response.json();
 
             if (data.success) {
-                // Set cookie and redirect
-                document.cookie = `admin_token=${data.token}; path=/; max-age=86400; SameSite=Lax`; // 24h
-                // Force full page reload to ensure cookie is set
+                // Cookie admin_token HttpOnly posé par le serveur (/api/admin/login)
                 window.location.href = '/admin';
             } else {
                 setError(data.error || 'Identifiants invalides');
@@ -136,7 +134,7 @@ export default function AdminLoginPage() {
                 </form>
 
                 <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '12px', color: '#888' }}>
-                    <p>Démo: <strong>admin@diwaan.sn</strong> / <strong>admin123</strong></p>
+                    <p>Connexion sécurisée réservée aux administrateurs Noor Immo.</p>
                 </div>
             </div>
         </div>

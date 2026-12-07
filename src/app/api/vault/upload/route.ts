@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { v2 as cloudinary } from 'cloudinary';
 import { prisma } from '@/lib/prisma';
 import { analyzeLegalDocument } from '@/lib/ai-document-parser';
+import { requireAuth } from '@/lib/auth-guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,12 +13,15 @@ cloudinary.config({
 });
 
 export async function POST(req: NextRequest) {
+    const auth = requireAuth(req, ['ADMIN', 'AGENT', 'OWNER']);
+    if (auth.response) return auth.response;
+
     try {
         const formData = await req.formData();
         const file = formData.get('file') as File;
         const category = formData.get('category') as string;
         const projectId = formData.get('projectId') as string;
-        const uploadedBy = (formData.get('uploadedBy') as string) || 'system';
+        const uploadedBy = auth.payload.userId;
 
         if (!file) return NextResponse.json({ success: false, error: 'Aucun fichier détecté' }, { status: 400 });
         if (!category) return NextResponse.json({ success: false, error: 'Catégorie obligatoire' }, { status: 400 });
@@ -87,6 +91,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
+    const auth = requireAuth(req, ['ADMIN', 'AGENT', 'OWNER']);
+    if (auth.response) return auth.response;
+
     try {
         const { searchParams } = new URL(req.url);
         const where: any = {};

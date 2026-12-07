@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { requireAuth } from '@/lib/auth-guard';
 
 // GET /api/plots - Liste toutes les parcelles
 export async function GET(request: NextRequest) {
@@ -65,8 +66,11 @@ export async function GET(request: NextRequest) {
     }
 }
 
-// POST /api/plots - Créer des parcelles
+// POST /api/plots - Créer des parcelles (ADMIN/AGENT)
 export async function POST(request: NextRequest) {
+    const auth = requireAuth(request, ['ADMIN', 'AGENT']);
+    if (auth.response) return auth.response;
+
     try {
         const body = await request.json();
         const { plots } = body;

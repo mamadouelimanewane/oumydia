@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { verifyToken } from '@/lib/jwt';
+import { requireAuth } from '@/lib/auth-guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,11 +34,14 @@ export async function GET(
     }
 }
 
-// PATCH /api/agencies/[id] - Mettre à jour une agence
+// PATCH /api/agencies/[id] - Mettre à jour une agence (ADMIN)
 export async function PATCH(
     request: NextRequest,
     { params }: { params: { id: string } }
 ) {
+    const auth = requireAuth(request, ['ADMIN']);
+    if (auth.response) return auth.response;
+
     try {
         const body = await request.json();
         const agency = await prisma.realEstateAgency.update({
@@ -52,11 +55,14 @@ export async function PATCH(
     }
 }
 
-// DELETE /api/agencies/[id] - Supprimer une agence
+// DELETE /api/agencies/[id] - Supprimer une agence (ADMIN)
 export async function DELETE(
     request: NextRequest,
     { params }: { params: { id: string } }
 ) {
+    const auth = requireAuth(request, ['ADMIN']);
+    if (auth.response) return auth.response;
+
     try {
         await prisma.realEstateAgency.delete({
             where: { id: params.id },

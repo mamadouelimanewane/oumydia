@@ -7,49 +7,74 @@ export const dynamic = 'force-dynamic';
 let prisma: any;
 try {
     prisma = require('@/lib/prisma').prisma;
-} catch (e) {
+} catch {
     console.warn('Prisma not available for admin login');
 }
 
 let bcrypt: any;
 try {
     bcrypt = require('bcryptjs');
-} catch (e) {
+} catch {
     console.warn('bcryptjs not available');
+}
+
+function attachAdminCookie(response: NextResponse, token: string): NextResponse {
+    response.cookies.set('admin_token', token, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        path: '/',
+        maxAge: 60 * 60 * 24, // 24h
+    });
+    return response;
 }
 
 export async function POST(request: NextRequest) {
     try {
         const { email, password } = await request.json();
 
-        // Demo credentials (for testing)
-        if (email === 'admin@diwaan.sn' && password === 'admin123') {
+        if (!email || !password) {
+            return NextResponse.json(
+                { error: 'Email et mot de passe requis' },
+                { status: 400 }
+            );
+        }
+
+        // Demo credentials only allowed explicitly in non-production environments
+        if (
+            process.env.NODE_ENV !== 'production' &&
+            process.env.ENABLE_DEMO_ADMIN === 'true' &&
+            email === 'admin@diwaan.sn' &&
+            password === 'admin123'
+        ) {
             const token = signToken({
                 userId: 'admin-demo',
                 email: 'admin@diwaan.sn',
-                role: 'ADMIN'
+                role: 'ADMIN',
             });
 
-            return NextResponse.json({
-                success: true,
-                token,
-                user: {
-                    id: 'admin-demo',
-                    email: 'admin@diwaan.sn',
-                    name: 'Admin Noor Immo',
-                    role: 'ADMIN'
-                }
-            });
+            return attachAdminCookie(
+                NextResponse.json({
+                    success: true,
+                    user: {
+                        id: 'admin-demo',
+                        email: 'admin@diwaan.sn',
+                        name: 'Admin Noor Immo',
+                        role: 'ADMIN',
+                    },
+                }),
+                token
+            );
         }
 
         // Real authentication with database
         if (!prisma || !bcrypt) {
-            return NextResponse.json({
-                error: 'Service temporairement indisponible'
-            }, { status: 503 });
+            return NextResponse.json(
+                { error: 'Service temporairement indisponible' },
+                { status: 503 }
+            );
         }
 
-        // Find user by email
         const user = await prisma.user.findUnique({
             where: { email },
             select: {
@@ -57,54 +82,52 @@ export async function POST(request: NextRequest) {
                 email: true,
                 name: true,
                 password: true,
-                role: true
-            }
+                role: true,
+            },
         });
 
         if (!user) {
-            return NextResponse.json({
-                error: 'Identifiants invalides'
-            }, { status: 401 });
+            return NextResponse.json(
+                { error: 'Identifiants invalides' },
+                { status: 401 }
+            );
         }
 
-        // Check if user is admin
         if (user.role !== 'ADMIN') {
-            return NextResponse.json({
-                error: 'Accès réservé aux administrateurs'
-            }, { status: 403 });
+            return NextResponse.json(
+                { error: 'Accès réservé aux administrateurs' },
+                { status: 403 }
+            );
         }
 
-        // Verify password
         const isValid = await bcrypt.compare(password, user.password);
-
         if (!isValid) {
-            return NextResponse.json({
-                error: 'Identifiants invalides'
-            }, { status: 401 });
+            return NextResponse.json(
+                { error: 'Identifiants invalides' },
+                { status: 401 }
+            );
         }
 
-        // Generate token
         const token = signToken({
             userId: user.id,
             email: user.email,
-            role: user.role
+            role: user.role,
         });
 
-        return NextResponse.json({
-            success: true,
-            token,
-            user: {
-                id: user.id,
-                email: user.email,
-                name: user.name,
-                role: user.role
-            }
-        });
-
+        return attachAdminCookie(
+            NextResponse.json({
+                success: true,
+                user: {
+                    id: user.id,
+                    email: user.email,
+                    name: user.name,
+                    role: user.role,
+                },
+            }),
+            token
+        );
     } catch (error) {
         console.error('Admin login error:', error);
-        return NextResponse.json({
-            error: 'Erreur serveur'
-        }, { status: 500 });
+        return NextResponse.json({ error: 'Erreur serveur' }, { status: 500 });
     }
 }

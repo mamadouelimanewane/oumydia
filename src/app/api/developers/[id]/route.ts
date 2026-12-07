@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { requireAuth } from '@/lib/auth-guard';
 
 // GET /api/developers/[id] - Récupérer un promoteur
 export async function GET(
@@ -77,11 +78,14 @@ export async function GET(
     }
 }
 
-// PUT /api/developers/[id] - Modifier un promoteur
+// PUT /api/developers/[id] - Modifier un promoteur (ADMIN)
 export async function PUT(
     request: NextRequest,
     { params }: { params: { id: string } }
 ) {
+    const auth = requireAuth(request, ['ADMIN']);
+    if (auth.response) return auth.response;
+
     try {
         const body = await request.json();
 
@@ -104,11 +108,14 @@ export async function PUT(
     }
 }
 
-// DELETE /api/developers/[id] - Supprimer un promoteur
+// DELETE /api/developers/[id] - Supprimer un promoteur (ADMIN)
 export async function DELETE(
     request: NextRequest,
     { params }: { params: { id: string } }
 ) {
+    const auth = requireAuth(request, ['ADMIN']);
+    if (auth.response) return auth.response;
+
     try {
         await prisma.developer.delete({
             where: { id: params.id },

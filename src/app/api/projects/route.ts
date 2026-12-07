@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { requireAuth } from '@/lib/auth-guard';
 
 // GET /api/projects - Liste tous les projets
 export async function GET(request: NextRequest) {
@@ -65,8 +66,11 @@ export async function GET(request: NextRequest) {
     }
 }
 
-// POST /api/projects - Créer un nouveau projet
+// POST /api/projects - Créer un nouveau projet (ADMIN/AGENT)
 export async function POST(request: NextRequest) {
+    const auth = requireAuth(request, ['ADMIN', 'AGENT']);
+    if (auth.response) return auth.response;
+
     try {
         const body = await request.json();
 

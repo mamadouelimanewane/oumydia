@@ -1,20 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { requireAdminOrSecret } from '@/lib/auth-guard';
 
 export const dynamic = 'force-dynamic';
 
 // Route admin pour réinitialiser la BD avec les prix corrects
 export async function POST(request: NextRequest) {
     try {
-        // Vérification de sécurité - token admin requis
-        const authHeader = request.headers.get('authorization');
-        const adminToken = process.env.JETON_SECRET_ADMIN || process.env.ADMIN_SECRET_TOKEN;
-
-        if (!authHeader || authHeader !== `Bearer ${adminToken}`) {
-            return NextResponse.json({
-                error: 'Non autorisé'
-            }, { status: 401 });
-        }
+        const auth = requireAdminOrSecret(request);
+        if (auth.response) return auth.response;
 
         console.log('🔄 Début de la réinitialisation de la BD...');
 

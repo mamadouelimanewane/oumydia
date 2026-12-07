@@ -22,10 +22,12 @@ model User {
   phone         String?
   role          UserRole  @default(USER)
   avatar        String?
+  developerId   String?   @db.ObjectId
   emailVerified DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   
+  developer     Developer? @relation(fields: [developerId], references: [id])
   properties    Property[]
   favorites     Favorite[]
   messages      Message[]  @relation("UserMessages")
@@ -40,6 +42,7 @@ enum UserRole {
   AGENT
   ADMIN
   OWNER
+  DEVELOPER
 }
 
 model Property {
@@ -185,19 +188,27 @@ model Developer {
   representativeTitle  String
   representativePhone  String?
   representativeEmail  String?
+  representativeIdDoc  String?
+  logoUrl              String?
   bankName             String?
   iban                 String?
   accountNumber        String?
   status               DeveloperStatus @default(ACTIVE)
+  verified             Boolean  @default(false)
   verifiedAt           DateTime?
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
   
+  users                User[]
   partnerships         Partnership[]
   projects             DeveloperProject[]
   plots                DeveloperPlot[]
   sales                DeveloperSale[]
   pricingRules         PricingRule[]
+  constructionStages   ConstructionStage[]
+  constructionUpdates  ConstructionUpdate[]
+  prospects            Prospect[]
+  promoteurReservations PromoteurReservation[]
   
   @@map("developers")
 }
@@ -368,6 +379,8 @@ model DeveloperProject {
   developerId        String   @db.ObjectId
   name               String
   description        String   @db.String
+  category           ProjectCategory @default(PROGRAM)
+  subType            String?
   location           String
   commune            String
   city               String
@@ -377,13 +390,25 @@ model DeveloperProject {
   availablePlots     Int
   reservedPlots      Int      @default(0)
   soldPlots          Int      @default(0)
+  progressPercent    Int      @default(0)
+  priceFrom          Float?
+  surfaceRange       String?
+  unitTypesSummary   String?
+  amenities          String[]
+  coverImage         String?
+  gallery            String[]
+  videoUrl           String?
   masterPlan         String?
   technicalFile      String?
   administrativeDocs String[]
   status             ProjectStatus @default(PLANNING)
+  verified           Boolean  @default(false)
+  published          Boolean  @default(false)
   plannedStartDate   DateTime?
   actualStartDate    DateTime?
+  deliveryDate       DateTime?
   completionDate     DateTime?
+  archivedAt         DateTime?
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
   
@@ -392,8 +417,17 @@ model DeveloperProject {
   plotTypeConfigs    PlotTypeConfig[]
   pricingRules       PricingRule[]
   complianceDocs     ProjectComplianceDocument[]
+  constructionStages ConstructionStage[]
+  constructionUpdates ConstructionUpdate[]
+  prospects          Prospect[]
+  promoteurReservations PromoteurReservation[]
   
   @@map("developer_projects")
+}
+
+enum ProjectCategory {
+  PROGRAM
+  INDIVIDUAL
 }
 
 enum ProjectStatus {
@@ -440,8 +474,23 @@ model DeveloperPlot {
   plotTypeConfigId       String?  @db.ObjectId
   plotNumber             String
   block                  String?
+  building               String?
+  floor                  String?
   lotNumber              String?
+  unitType               String?
   surfaceArea            Float
+  price                  Float?
+  bedrooms               Int?
+  bathrooms              Int?
+  livingRooms            Int?
+  kitchens               Int?
+  balconies              Int?
+  parking                Boolean  @default(false)
+  hasElevator            Boolean  @default(false)
+  hasAC                  Boolean  @default(false)
+  images                 String[]
+  features               String[]
+  documents              String[]
   effectivePricePerSqm   Float?
   effectivePricingRuleId String?
   coordinates            Json?
@@ -454,6 +503,7 @@ model DeveloperPlot {
   reservedAt             DateTime?
   soldAt                 DateTime?
   withdrawnAt            DateTime?
+  archivedAt             DateTime?
   withdrawalReason       String?
   createdAt              DateTime @default(now())
   updatedAt              DateTime @updatedAt
@@ -467,6 +517,8 @@ model DeveloperPlot {
   reservation            PlotReservation?
   sale                   DeveloperSale?
   priceCalculations      PriceCalculationHistory[]
+  promoteurReservations  PromoteurReservation[]
+  prospects              Prospect[]
   
   @@unique([projectId, plotNumber])
   @@map("developer_plots")
@@ -875,4 +927,128 @@ enum NotaryStatus {
   ACTIVE
   SUSPENDED
 }
+
+// ==========================================
+// ESPACE PROMOTEUR NOUR IMMO (Chantier, Réservations, CRM)
+// ==========================================
+
+model ConstructionStage {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  projectId       String   @db.ObjectId
+  developerId     String   @db.ObjectId
+  name            String
+  order           Int      @default(0)
+  status          ConstructionStageStatus @default(PENDING)
+  progressPercent Int      @default(0)
+  targetDate      DateTime?
+  completedAt     DateTime?
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  project         DeveloperProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  developer       Developer @relation(fields: [developerId], references: [id])
+  updates         ConstructionUpdate[]
+
+  @@map("construction_stages")
+}
+
+enum ConstructionStageStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+model ConstructionUpdate {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  projectId       String   @db.ObjectId
+  developerId     String   @db.ObjectId
+  stageId         String?  @db.ObjectId
+  title           String
+  description     String?  @db.String
+  progressPercent Int      @default(0)
+  photos          String[]
+  videoUrl        String?
+  authorName      String?
+  createdAt       DateTime @default(now())
+
+  project         DeveloperProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  developer       Developer @relation(fields: [developerId], references: [id])
+  stage           ConstructionStage? @relation(fields: [stageId], references: [id])
+
+  @@map("construction_updates")
+}
+
+model PromoteurReservation {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  reference       String   @unique
+  developerId     String   @db.ObjectId
+  projectId       String?  @db.ObjectId
+  plotId          String?  @db.ObjectId
+  operationType   TransactionType @default(SALE)
+  status          PromoteurReservationStatus @default(PENDING)
+  clientName      String
+  clientEmail     String
+  clientPhone     String
+  clientAddress   String?
+  clientCIN       String?
+  amount          Float
+  documents       String[]
+  notes           String?
+  decisionNote    String?
+  decidedAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  developer       Developer @relation(fields: [developerId], references: [id])
+  project         DeveloperProject? @relation(fields: [projectId], references: [id])
+  plot            DeveloperPlot? @relation(fields: [plotId], references: [id])
+
+  @@map("promoteur_reservations")
+}
+
+enum PromoteurReservationStatus {
+  PENDING
+  ACCEPTED
+  REFUSED
+  CANCELLED
+  COMPLETED
+}
+
+model Prospect {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  developerId     String   @db.ObjectId
+  projectId       String?  @db.ObjectId
+  plotId          String?  @db.ObjectId
+  firstName       String
+  lastName        String
+  email           String
+  phone           String
+  searchType      TransactionType @default(SALE)
+  targetLabel     String?
+  estimatedBudget Float?
+  status          ProspectStatus @default(NEW)
+  assignedAgent   String?
+  contactDate     DateTime @default(now())
+  notes           String?  @db.String
+  activities      Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  developer       Developer @relation(fields: [developerId], references: [id])
+  project         DeveloperProject? @relation(fields: [projectId], references: [id])
+  plot            DeveloperPlot? @relation(fields: [plotId], references: [id])
+
+  @@map("prospects")
+}
+
+enum ProspectStatus {
+  NEW
+  INTERESTED
+  FOLLOW_UP
+  NEGOTIATION
+  CONVERTED
+  LOST
+}
+
 

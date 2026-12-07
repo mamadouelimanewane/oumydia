@@ -5,12 +5,16 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileNav from './MobileNav';
 import WorkspaceLayout from './WorkspaceLayout';
+import PromoteurLayout from '../promoteur/PromoteurLayout';
 import DiwaanBot from "@/components/DiwaanBot";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     if (pathname === '/') {
         return <><Header key={pathname} />{children}<Footer /><MobileNav pathname={pathname} /></>;
+    }
+    if (pathname && (pathname === '/promoteur' || pathname.startsWith('/promoteur/'))) {
+        return <PromoteurLayout pathname={pathname}>{children}</PromoteurLayout>;
     }
     if (pathname && (pathname === '/dashboard' || pathname.startsWith('/dashboard/') || pathname.startsWith('/agency/') || pathname === '/rent/manager' || pathname.startsWith('/rent/manager/'))) {
         return <WorkspaceLayout pathname={pathname}>{children}</WorkspaceLayout>;

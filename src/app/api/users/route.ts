@@ -1,17 +1,30 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { requireAuth } from '@/lib/auth-guard';
 import * as bcrypt from 'bcryptjs';
+import { z } from 'zod';
 
 export const dynamic = 'force-dynamic';
 
-// GET /api/users - Liste des utilisateurs
+const createUserAdminSchema = z.object({
+    email: z.string().email('Email invalide'),
+    name: z.string().min(2, 'Nom requis'),
+    password: z.string().min(8, 'Mot de passe de 8 caractères minimum requis'),
+    role: z.enum(['USER', 'AGENT', 'ADMIN', 'OWNER']).optional(),
+    phone: z.string().optional().nullable(),
+});
+
+// GET /api/users - Liste des utilisateurs (ADMIN uniquement)
 export async function GET(request: NextRequest) {
+    const auth = requireAuth(request, ['ADMIN']);
+    if (auth.response) return auth.response;
+
     try {
         const { searchParams } = new URL(request.url);
         const role = searchParams.get('role');
         const search = searchParams.get('search');
-        const page = parseInt(searchParams.get('page') || '1');
-        const limit = parseInt(searchParams.get('limit') || '50');
+        const page = Math.max(1, parseInt(searchParams.get('page') || '1') || 1);
+        const limit = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') || '50') || 50));
 
         const where: any = {};
         if (role) where.role = role;
@@ -63,18 +76,22 @@ export async function GET(request: NextRequest) {
     }
 }
 
-// POST /api/users - Créer un utilisateur
+// POST /api/users - Créer un utilisateur (ADMIN uniquement)
 export async function POST(request: NextRequest) {
+    const auth = requireAuth(request, ['ADMIN']);
+    if (auth.response) return auth.response;
+
     try {
         const body = await request.json();
-        const { email, name, password, role, phone } = body;
-
-        if (!email || !name) {
+        const validation = createUserAdminSchema.safeParse(body);
+        if (!validation.success) {
             return NextResponse.json(
-                { success: false, error: 'Email et nom sont obligatoires' },
+                { success: false, error: 'Données invalides', details: validation.error.errors },
                 { status: 400 }
             );
         }
+
+        const { email, name, password, role, phone } = validation.data;
 
         const existingUser = await prisma.user.findUnique({ where: { email } });
         if (existingUser) {
@@ -84,7 +101,7 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        const hashedPassword = await bcrypt.hash(password || 'changeme123', 10);
+        const hashedPassword = await bcrypt.hash(password, 10);
 
         const user = await prisma.user.create({
             data: {

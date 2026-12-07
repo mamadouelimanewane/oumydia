@@ -11,6 +11,7 @@ import { useAuth } from '@/context/AuthContext';
 import styles from './WorkspaceLayout.module.css';
 
 const services = [
+    { href: '/promoteur', label: 'Espace Promoteur', icon: Building2 },
     { href: '/legal-assistant', label: 'Assistant juridique', icon: Scale },
     { href: '/loans', label: 'Financement', icon: Landmark },
     { href: '/pros/builders', label: 'Construction', icon: Hammer },

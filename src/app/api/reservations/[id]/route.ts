@@ -1,14 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { verifyToken } from '@/lib/jwt';
+import { requireAuth } from '@/lib/auth-guard';
+import { z } from 'zod';
 
 export const dynamic = 'force-dynamic';
 
-// GET /api/reservations/[id] - Obtenir les détails d'une réservation
+const patchReservationSchema = z.object({
+    status: z.enum(['PENDING', 'VALIDATED', 'COMPLETED', 'CANCELLED']).optional(),
+    cancellationReason: z.string().optional().nullable(),
+    cancellationType: z.enum(['CLIENT', 'DEVELOPER', 'AGENCY', 'FORCE_MAJEURE']).or(z.string()).optional().nullable(),
+    signedContractUrl: z.string().optional().nullable(),
+    totalPaid: z.number().nonnegative().optional(),
+    balance: z.number().nonnegative().optional(),
+    notifiedToDeveloper: z.boolean().optional(),
+    addedToJournal: z.boolean().optional(),
+});
+
+// GET /api/reservations/[id] - Obtenir les détails d'une réservation (ADMIN/AGENT)
 export async function GET(
     request: NextRequest,
     { params }: { params: { id: string } }
 ) {
+    const auth = requireAuth(request, ['ADMIN', 'AGENT']);
+    if (auth.response) return auth.response;
+
     try {
         const reservation = await prisma.plotReservation.findUnique({
             where: { id: params.id },
@@ -17,14 +32,14 @@ export async function GET(
                     include: {
                         project: true,
                         developer: true,
-                    }
+                    },
                 },
                 agency: true,
                 agent: true,
                 payments: {
-                    orderBy: { paymentDate: 'desc' }
-                }
-            }
+                    orderBy: { paymentDate: 'desc' },
+                },
+            },
         });
 
         if (!reservation) {
@@ -37,26 +52,36 @@ export async function GET(
     }
 }
 
-// PATCH /api/reservations/[id] - Mettre à jour une réservation (Statut, Validation, etc.)
+// PATCH /api/reservations/[id] - Mettre à jour une réservation (ADMIN/AGENT)
 export async function PATCH(
     request: NextRequest,
     { params }: { params: { id: string } }
 ) {
+    const auth = requireAuth(request, ['ADMIN', 'AGENT']);
+    if (auth.response) return auth.response;
+
     try {
         const body = await request.json();
-        const { status, cancellationReason, cancellationType } = body;
+        const validation = patchReservationSchema.safeParse(body);
+        if (!validation.success) {
+            return NextResponse.json(
+                { success: false, error: 'Données invalides', details: validation.error.errors },
+                { status: 400 }
+            );
+        }
 
-        // Si on valide ou annule, il faut peut-être mettre à jour le statut de la parcelle
+        const { status } = validation.data;
+
         const currentReservation = await prisma.plotReservation.findUnique({
             where: { id: params.id },
-            select: { plotId: true, status: true }
+            select: { plotId: true, status: true },
         });
 
         if (!currentReservation) {
             return NextResponse.json({ error: 'Réservation non trouvée' }, { status: 404 });
         }
 
-        const data: any = { ...body };
+        const data: any = { ...validation.data };
         if (status === 'VALIDATED') data.validatedAt = new Date();
         if (status === 'COMPLETED') data.completedAt = new Date();
         if (status === 'CANCELLED') data.cancelledAt = new Date();
@@ -66,16 +91,15 @@ export async function PATCH(
             data,
         });
 
-        // Logique de stock parcelle (Simplifiée)
         if (status === 'CANCELLED') {
             await prisma.developerPlot.update({
                 where: { id: currentReservation.plotId },
-                data: { status: 'AVAILABLE', reservedAt: null }
+                data: { status: 'AVAILABLE', reservedAt: null },
             });
         } else if (status === 'VALIDATED' || status === 'COMPLETED') {
             await prisma.developerPlot.update({
                 where: { id: currentReservation.plotId },
-                data: { status: status === 'COMPLETED' ? 'SOLD' : 'RESERVED' }
+                data: { status: status === 'COMPLETED' ? 'SOLD' : 'RESERVED' },
             });
         }
 

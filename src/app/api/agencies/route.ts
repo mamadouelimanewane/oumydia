@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { requireAuth } from '@/lib/auth-guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,8 +34,11 @@ export async function GET(request: NextRequest) {
     }
 }
 
-// POST /api/agencies - Créer une agence
+// POST /api/agencies - Créer une agence (ADMIN)
 export async function POST(request: NextRequest) {
+    const auth = requireAuth(request, ['ADMIN']);
+    if (auth.response) return auth.response;
+
     try {
         const body = await request.json();
 

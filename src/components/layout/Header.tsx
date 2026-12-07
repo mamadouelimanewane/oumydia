@@ -125,6 +125,7 @@ export default function Header() {
 
                                         <div className={styles.separator} />
             <div style={{ padding: '12px 24px 4px', fontSize: '12px', color: '#666', fontWeight: 'bold', textTransform: 'uppercase' }}>Je suis un pro</div>
+                                        <Link href="/promoteur" className={styles.dropdownItem}>Espace Promoteur</Link>
                                         <Link href="/pros/solutions" className={styles.dropdownItem}>Solutions pour agents</Link>
                                         <Link href="/pros/solutions" className={styles.dropdownItem}>Publicité agent</Link>
                                         <Link href="/pros/resources" className={styles.dropdownItem}>Centre de ressources</Link>
@@ -138,6 +139,7 @@ export default function Header() {
                                 </details>
                             </nav>
                             <div className={styles.utilities}>
+                                <Link href="/promoteur">Espace Promoteur</Link>
                                 <Link href="/diaspora">Diaspora</Link>
                                 <Link href="/extranet-communes">Communes</Link>
                                 <Link href="/blockchain">Blockchain</Link>
