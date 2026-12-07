@@ -5,13 +5,13 @@
     "scripts":  {
                     "dev":  "next dev -p 3001",
                     "build":  "next build",
-                    "vercel-build":  "prisma generate && prisma db push --skip-generate && node prisma/seed.ts && next build",
+                    "vercel-build":  "prisma generate && prisma db push --skip-generate && node prisma/seed.cjs && next build",
                     "start":  "next start",
                     "lint":  "next lint",
                     "postinstall":  "prisma generate --generator client"
                 },
     "prisma":  {
-                   "seed":  "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
+                   "seed":  "node prisma/seed.cjs"
                },
     "dependencies":  {
                          "@capacitor/android":  "^8.0.0",
