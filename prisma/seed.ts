@@ -3,493 +3,735 @@ const bcrypt = require('bcryptjs');
 
 const prisma = new PrismaClient();
 
-async function main() {
-    console.log('Démarrage du peuplement de la base de données (Senegal Context)...');
+async function ensureUser(data) {
+    return prisma.user.upsert({
+        where: { email: data.email },
+        update: {},
+        create: data,
+    });
+}
 
-    try {
-        await prisma.favorite.deleteMany();
-        await prisma.message.deleteMany();
-        await prisma.transaction.deleteMany();
-        await prisma.property.deleteMany();
-        await prisma.user.deleteMany();
-        console.log('Anciennes données supprimées.');
-    } catch (e) {
-        console.log('Note: Premier lancement ou base vide.');
-    }
+async function main() {
+    console.log('Vérification et peuplement idempotent NOUR IMMO (PostgreSQL)...');
 
     const hashedPassword = await bcrypt.hash('password123', 10);
+    const adminPassword = await bcrypt.hash(process.env.SEED_ADMIN_PASSWORD || 'NourImmo@2026!', 10);
 
-    // 1. Création des Utilisateurs (Profils locaux)
-    const agent1 = await prisma.user.create({
-        data: {
-            email: 'moussa.diop@diwaan.sn',
-            name: 'Moussa Diop',
-            password: hashedPassword,
-            role: 'AGENT',
-            phone: '77 555 01 01',
-            avatar: 'https://images.unsplash.com/photo-1531384441138-2736e62e0919?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80',
-        },
+    // 1. Utilisateurs (idempotent via upsert sur email)
+    const agent1 = await ensureUser({
+        email: 'moussa.diop@diwaan.sn',
+        name: 'Moussa Diop',
+        password: hashedPassword,
+        role: 'AGENT',
+        phone: '77 555 01 01',
+        avatar: 'https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=256&q=80',
     });
 
-    const agent2 = await prisma.user.create({
-        data: {
-            email: 'aissatou.fall@immo-dakar.sn',
-            name: 'Aïssatou Fall',
-            password: hashedPassword,
-            role: 'AGENT',
-            phone: '76 222 02 02',
-            avatar: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80',
-        },
+    const agent2 = await ensureUser({
+        email: 'aissatou.fall@immo-dakar.sn',
+        name: 'Aïssatou Fall',
+        password: hashedPassword,
+        role: 'AGENT',
+        phone: '76 222 02 02',
+        avatar: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=256&q=80',
     });
 
-    const owner1 = await prisma.user.create({
-        data: {
-            email: 'ibrahima.sow@gmail.com',
-            name: 'Ibrahima Sow',
-            password: hashedPassword,
-            role: 'OWNER',
-            phone: '70 333 03 03',
-        },
+    const owner1 = await ensureUser({
+        email: 'ibrahima.sow@gmail.com',
+        name: 'Ibrahima Sow',
+        password: hashedPassword,
+        role: 'OWNER',
+        phone: '70 333 03 03',
     });
 
-    // --- Nouveaux Propriétaires ---
-    const owner2 = await prisma.user.create({
-        data: {
-            email: 'sokhna.dieng@gmail.com',
-            name: 'Sokhna Dieng',
-            password: hashedPassword,
-            role: 'OWNER',
-            phone: '77 444 04 04',
-            avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=256&q=80',
-        },
+    const owner2 = await ensureUser({
+        email: 'sokhna.dieng@gmail.com',
+        name: 'Sokhna Dieng',
+        password: hashedPassword,
+        role: 'OWNER',
+        phone: '77 444 04 04',
+        avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=256&q=80',
     });
 
-    const owner3 = await prisma.user.create({
-        data: {
-            email: 'cheikh.ndiaye@outlook.com',
-            name: 'Cheikh Ndiaye',
-            password: hashedPassword,
-            role: 'OWNER',
-            phone: '78 555 05 05',
-        },
+    const owner3 = await ensureUser({
+        email: 'cheikh.ndiaye@outlook.com',
+        name: 'Cheikh Ndiaye',
+        password: hashedPassword,
+        role: 'OWNER',
+        phone: '78 555 05 05',
     });
 
-    const user1 = await prisma.user.create({
-        data: {
-            email: 'fatou.konate@yahoo.fr',
-            name: 'Fatou Konaté',
-            password: hashedPassword,
-            role: 'USER',
-        },
+    await ensureUser({
+        email: 'fatou.konate@yahoo.fr',
+        name: 'Fatou Konaté',
+        password: hashedPassword,
+        role: 'USER',
     });
 
-    const admin = await prisma.user.create({
-        data: {
-            email: 'admin@diwaan.sn',
-            name: 'Super Admin',
-            password: hashedPassword,
-            role: 'ADMIN',
-            phone: '77 000 00 00',
-        },
+    await ensureUser({
+        email: 'admin@noorimmo.sn',
+        name: 'Admin NOUR IMMO',
+        password: adminPassword,
+        role: 'ADMIN',
+        phone: '+221 77 000 00 00',
     });
 
-    console.log('Utilisateurs créés (dont Admin).');
+    const promoteurUser = await ensureUser({
+        email: 'promoteur@noorimmo.sn',
+        name: 'M. Diop (Sénégal Bâtir)',
+        password: hashedPassword,
+        role: 'DEVELOPER',
+        phone: '+221 77 540 22 10',
+    });
 
-    // 2. Création des Propriétés (Offres diversifiées)
-    const propertiesData = [
-        // --- VENTE (Haut de gamme) ---
-        {
-            title: 'Villa R+2 de Prestige aux Almadies',
-            description: 'Exceptionnelle villa contemporaine située dans la zone la plus prisée des Almadies. 5 chambres avec salles de bain attenantes, piscine à débordement, groupe électrogène, finitions marbre. Titre Foncier individuel.',
-            type: 'VILLA',
-            transactionType: 'SALE',
-            status: 'ACTIVE',
-            price: 425000000,
-            surface: 650,
-            bedrooms: 5,
-            bathrooms: 6,
-            floor: 0,
-            yearBuilt: 2022,
-            address: 'Route des Almadies, Derrière Philip Morris',
-            city: 'Dakar',
-            neighborhood: 'Almadies',
-            postalCode: '12000',
-            latitude: 14.7456,
-            longitude: -17.5144,
-            images: [
-                'https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-                'https://images.unsplash.com/photo-1613545325278-f24b0cae1224?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Piscine', 'Groupe Électrogène', 'Cuisine Équipée', 'Videophone', 'Garage Double'],
-            featured: true,
-            verified: true,
-            ownerId: agent1.id, // Agent listing
-            views: 1540
-        },
-        // --- LOCATION (Moyenne gamme / Familial) ---
-        {
-            title: 'Appartement F4 Standing à Sacré-Cœur 3',
-            description: 'Bel appartement spacieux au 2ème étage d\'un immeuble calme et sécurisé. 3 chambres, grand salon, cuisine placardée, chauffe-eau. Proche de la VDN et des écoles.',
-            type: 'APARTMENT',
-            transactionType: 'RENT',
-            status: 'ACTIVE',
-            price: 225000,
-            surface: 140,
-            bedrooms: 3,
-            bathrooms: 2,
-            floor: 2,
-            yearBuilt: 2018,
-            address: 'Sacré-Cœur 3 Extension',
-            city: 'Dakar',
-            neighborhood: 'Sacré-Cœur',
-            postalCode: '11500',
-            latitude: 14.7167,
-            longitude: -17.4667,
-            images: [
-                'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-                'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Gardiennage 24/7', 'Surpresseur', 'Balcon'],
-            featured: true,
-            verified: true,
-            ownerId: agent2.id,
-            views: 890
-        },
-        // --- VENTE (Investissement / Terrain) ---
-        {
-            title: 'Terrains Viabilisés à Diamniadio (Pôle Urbain)',
-            description: 'Opportunité à saisir. Terrains de 300m² viabilisés (eau, électricité) situés au cœur du Pôle Urbain de Diamniadio, à 5min de la gare TER. Idéal pour premier investissement.',
-            type: 'LAND',
-            transactionType: 'SALE',
-            status: 'ACTIVE',
-            price: 9000000,
-            surface: 300,
-            bedrooms: 0,
-            bathrooms: 0,
-            address: 'Cité des Fonctionnaires',
-            city: 'Diamniadio',
-            neighborhood: 'Diamniadio Nord',
-            postalCode: '20000',
-            latitude: 14.7250,
-            longitude: -17.2100,
-            images: [
-                'https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Titre Foncier', 'Viabilisé'],
-            featured: false,
-            verified: true,
-            ownerId: owner1.id,
-            views: 2100
-        },
-        // --- LOCATION (Étudiant / Jeune Cadre) ---
-        {
-            title: 'Studio Meublé Ouest Foire',
-            description: 'Joli studio américain meublé : lit double, frigo bar, TV, Wifi, climatisation. Quartier calme et accessible, proche de l\'aéroport LSS.',
-            type: 'STUDIO',
-            transactionType: 'RENT',
-            status: 'ACTIVE',
-            price: 100000,
-            surface: 35,
-            bedrooms: 1,
-            bathrooms: 1,
-            floor: 1,
-            address: 'Ouest Foire, derrière la brioche dorée',
-            city: 'Dakar',
-            neighborhood: 'Ouest Foire',
-            postalCode: '11000',
-            latitude: 14.7300,
-            longitude: -17.4800,
-            images: [
-                'https://images.unsplash.com/photo-1554995207-c18c203602cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Meublé', 'Wifi', 'Climatisation'],
-            featured: false,
-            verified: false,
-            ownerId: owner1.id,
-            views: 1200
-        },
-        // --- VENTE (Maison Familiale) ---
-        {
-            title: 'Maison R+1 à rénover Sicap Liberté 6',
-            description: 'Maison d\'angle R+1 sur 200m². Gros potentiel après rénovation. Proche du Terminus Liberté 5. Bail emphytéotique en cours de transformation.',
-            type: 'HOUSE',
-            transactionType: 'SALE',
-            status: 'ACTIVE',
-            price: 42500000,
-            surface: 200,
-            bedrooms: 4,
-            bathrooms: 2,
-            address: 'Liberté 6 Extension',
-            city: 'Dakar',
-            neighborhood: 'Sicap Liberté',
-            postalCode: '11000',
-            latitude: 14.7200,
-            longitude: -17.4500,
-            images: [
-                'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Cour', 'Angle de rue', 'Proche Transport'],
-            featured: false,
-            verified: true,
-            ownerId: agent2.id,
-            views: 650
-        },
-        // --- LOCATION (Appartement Standing Plateau) ---
-        {
-            title: 'Appartement Vue Mer Plateau',
-            description: 'Magnifique F5 au Plateau, étage élevé avec ascenseur. Vue imprenable sur Gorée. Sécurité 24h, parking sous-sol. Cuisine entièrement équipée.',
-            type: 'APARTMENT',
-            transactionType: 'RENT',
-            status: 'ACTIVE',
-            price: 650000,
-            surface: 220,
-            bedrooms: 3,
-            bathrooms: 3,
-            floor: 8,
-            address: 'Avenue Pasteur',
-            city: 'Dakar',
-            neighborhood: 'Dakar Plateau',
-            postalCode: '10000',
-            latitude: 14.6650,
-            longitude: -17.4300,
-            images: [
-                'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-                'https://images.unsplash.com/photo-1484154218962-a1c002085d2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Vue Mer', 'Ascenseur', 'Parking Sous-sol', 'Groupe'],
-            featured: true,
-            verified: true,
-            ownerId: agent1.id,
-            views: 2200
-        },
-        // --- VENTE (Saly) ---
-        {
-            title: 'Villa de Vacances à Saly Niakhniakhal',
-            description: 'Charmante villa pied dans l\'eau à Saly. Piscine privative, jardin tropical. Vendue meublée. Excellent rendement locatif saisonnier.',
-            type: 'VILLA',
-            transactionType: 'SALE',
-            status: 'ACTIVE',
-            price: 110000000,
-            surface: 800,
-            bedrooms: 4,
-            bathrooms: 4,
-            address: 'Route des Hôtels',
-            city: 'Saly',
-            neighborhood: 'Saly Niakhniakhal',
-            postalCode: '23000',
-            latitude: 14.4400,
-            longitude: -16.9900,
-            images: [
-                'https://images.unsplash.com/photo-1572120360610-d971b9d7767c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Pied dans l\'eau', 'Piscine', 'Meublé'],
-            featured: false,
-            verified: true,
-            ownerId: owner1.id,
-            views: 1800
-        },
-        // --- LOCATION (Maristes) ---
-        {
-            title: 'Appartement F3 Hann Maristes',
-            description: 'Appartement propre et accessible. 2 chambres, salon, balcon. Immeuble sécurisé proche du Cours Sainte Marie de Hann.',
-            type: 'APARTMENT',
-            transactionType: 'RENT',
-            status: 'ACTIVE',
-            price: 150000,
-            surface: 90,
-            bedrooms: 2,
-            bathrooms: 1,
-            floor: 3,
-            address: 'Maristes 2',
-            city: 'Dakar',
-            neighborhood: 'Hann Maristes',
-            postalCode: '11000',
-            latitude: 14.7300,
-            longitude: -17.4300,
-            images: [
-                'https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Gardiennage', 'Accessibilité'],
-            featured: false,
-            verified: false,
-            ownerId: agent2.id,
-            views: 750
-        },
-        // --- VENTE (Appartement VDN) ---
-        {
-            title: 'Appartement Neuf VDN Mermoz',
-            description: 'Programme neuf sur la VDN. Appartement F4 de standing avec domotique. Livraison fin 2026. Paiement échelonné possible.',
-            type: 'APARTMENT',
-            transactionType: 'SALE',
-            status: 'ACTIVE',
-            price: 82500000,
-            surface: 180,
-            bedrooms: 3,
-            bathrooms: 3,
-            floor: 5,
-            yearBuilt: 2024,
-            address: 'VDN Mermoz',
-            city: 'Dakar',
-            neighborhood: 'Mermoz',
-            postalCode: '11000',
-            latitude: 14.7100,
-            longitude: -17.4700,
-            images: [
-                'https://images.unsplash.com/photo-1502005229766-93976a171f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Domotique', 'Ascenseur', 'Salle de Sport'],
-            featured: true,
-            verified: true,
-            ownerId: agent1.id,
-            views: 3100
-        },
-        // --- VENTE (Thies) ---
-        {
-            title: 'Verger à Thiès (Pout)',
-            description: 'Verger de 2 hectares à Pout avec manguiers (variété Kent) en production. Forage fonctionnel, clôturé. Idéal agrobusiness.',
-            type: 'LAND',
-            transactionType: 'SALE',
-            status: 'ACTIVE',
-            price: 22500000,
-            surface: 20000,
-            bedrooms: 0,
-            bathrooms: 0,
-            address: 'Sortie Pout',
-            city: 'Thies',
-            neighborhood: 'Pout',
-            postalCode: '21000',
-            latitude: 14.7600,
-            longitude: -17.0500,
-            images: [
-                'https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Agricole', 'Forage', 'Clôturé'],
-            featured: false,
-            verified: true,
-            ownerId: owner1.id,
-            views: 400
-        },
-        // --- NOUVEAUTÉ : LOCATION (Mamelles) ---
-        {
-            title: 'Villa avec Piscine aux Mamelles',
-            description: 'Superbe villa moderne 4 chambres, jardin arboré et piscine, proche du Phare. Quartier résidentiel très calme.',
-            type: 'VILLA',
-            transactionType: 'RENT',
-            status: 'ACTIVE',
-            price: 750000,
-            surface: 300,
-            bedrooms: 4,
-            bathrooms: 4,
-            address: 'Cité Cheminots, Mamelles',
-            city: 'Dakar',
-            neighborhood: 'Mamelles',
-            postalCode: '12000',
-            latitude: 14.7350,
-            longitude: -17.5000,
-            images: [
-                'https://images.unsplash.com/photo-1600596542815-e325098d8521?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Piscine', 'Jardin', 'Calme'],
-            featured: true,
-            verified: true,
-            ownerId: owner2.id,
-            views: 1100
-        },
-        // --- NOUVEAUTÉ : VENTE (Point E) ---
-        {
-            title: 'Penthouse de Luxe Point E',
-            description: 'Penthouse unique au dernier étage. Vue panoramique sur Dakar. Jacuzzi, terrasse de 100m². Prestations haut de gamme.',
-            type: 'APARTMENT',
-            transactionType: 'SALE',
-            status: 'ACTIVE',
-            price: 225000000,
-            surface: 350,
-            bedrooms: 3,
-            bathrooms: 3,
-            floor: 10,
-            address: 'Rue de Kaolack',
-            city: 'Dakar',
-            neighborhood: 'Point E',
-            postalCode: '11000',
-            latitude: 14.6950,
-            longitude: -17.4600,
-            images: [
-                'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Penthouse', 'Jacuzzi', 'Terrasse'],
-            featured: true,
-            verified: true,
-            ownerId: agent1.id,
-            views: 2900
-        },
-        // --- NOUVEAUTÉ : VENTE (Lac Rose) ---
-        {
-            title: 'Terrain Bambilor - Lac Rose',
-            description: 'Parcelle de 500m2 titrée à Bambilor, à proximité du Lac Rose. Zone en plein développement, idéal construction future.',
-            type: 'LAND',
-            transactionType: 'SALE',
-            status: 'ACTIVE',
-            price: 3750000,
-            surface: 500,
-            bedrooms: 0,
-            bathrooms: 0,
-            address: 'Bambilor Centre',
-            city: 'Rufisque',
-            neighborhood: 'Lac Rose',
-            postalCode: '20000',
-            latitude: 14.7800,
-            longitude: -17.2500,
-            images: [
-                'https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Titre Foncier', 'Avenir'],
-            featured: false,
-            verified: true,
-            ownerId: owner3.id,
-            views: 560
-        },
-        // --- NOUVEAUTÉ : LOCATION (Bureau Sandaga) ---
-        {
-            title: 'Bureaux Open Space Plateau',
-            description: 'Surface de bureau 200m2 aménageable en plein centre ville. Fibre optique, sécurité, groupe électrogène. Parfait pour PME.',
-            type: 'COMMERCIAL',
-            transactionType: 'RENT',
-            status: 'ACTIVE',
-            price: 500000,
-            surface: 200,
-            bedrooms: 0,
-            bathrooms: 2,
-            floor: 4,
-            address: 'Avenue Pompidou',
-            city: 'Dakar',
-            neighborhood: 'Dakar Plateau',
-            postalCode: '10000',
-            latitude: 14.6700,
-            longitude: -17.4350,
-            images: [
-                'https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
-            ],
-            features: ['Bureaux', 'Centre Ville', 'Fibre'],
-            featured: false,
-            verified: true,
-            ownerId: agent2.id,
-            views: 800
+    // 2. Catalogue public des propriétés (si vide uniquement)
+    const existingPropCount = await prisma.property.count();
+    if (existingPropCount === 0) {
+        const propertiesData = [
+            {
+                title: 'Villa R+2 de Prestige aux Almadies',
+                description: 'Exceptionnelle villa contemporaine située dans la zone la plus prisée des Almadies. 5 chambres avec salles de bain attenantes, piscine à débordement, groupe électrogène, finitions marbre. Titre Foncier individuel.',
+                type: 'VILLA',
+                transactionType: 'SALE',
+                status: 'ACTIVE',
+                price: 425000000,
+                surface: 650,
+                bedrooms: 5,
+                bathrooms: 6,
+                floor: 0,
+                yearBuilt: 2022,
+                address: 'Route des Almadies, Derrière Philip Morris',
+                city: 'Dakar',
+                neighborhood: 'Almadies',
+                postalCode: '12000',
+                latitude: 14.7456,
+                longitude: -17.5144,
+                images: [
+                    'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1613545325278-f24b0cae1224?auto=format&fit=crop&w=800&q=80',
+                ],
+                features: ['Piscine', 'Groupe Électrogène', 'Cuisine Équipée', 'Videophone', 'Garage Double'],
+                featured: true,
+                verified: true,
+                ownerId: agent1.id,
+                views: 1540,
+            },
+            {
+                title: 'Appartement F4 Standing à Sacré-Cœur 3',
+                description: 'Bel appartement spacieux au 2ème étage d’un immeuble calme et sécurisé. 3 chambres, grand salon, cuisine placardée, chauffe-eau. Proche de la VDN et des écoles.',
+                type: 'APARTMENT',
+                transactionType: 'RENT',
+                status: 'ACTIVE',
+                price: 225000,
+                surface: 140,
+                bedrooms: 3,
+                bathrooms: 2,
+                floor: 2,
+                yearBuilt: 2018,
+                address: 'Sacré-Cœur 3 Extension',
+                city: 'Dakar',
+                neighborhood: 'Sacré-Cœur',
+                postalCode: '11500',
+                latitude: 14.7167,
+                longitude: -17.4667,
+                images: [
+                    'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
+                ],
+                features: ['Gardiennage 24/7', 'Surpresseur', 'Balcon'],
+                featured: true,
+                verified: true,
+                ownerId: agent2.id,
+                views: 890,
+            },
+            {
+                title: 'Terrains Viabilisés à Diamniadio (Pôle Urbain)',
+                description: 'Terrains de 300m² viabilisés (eau, électricité) situés au cœur du Pôle Urbain de Diamniadio, à 5min de la gare TER.',
+                type: 'LAND',
+                transactionType: 'SALE',
+                status: 'ACTIVE',
+                price: 9000000,
+                surface: 300,
+                bedrooms: 0,
+                bathrooms: 0,
+                address: 'Cité des Fonctionnaires',
+                city: 'Diamniadio',
+                neighborhood: 'Diamniadio Nord',
+                postalCode: '20000',
+                latitude: 14.725,
+                longitude: -17.21,
+                images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80'],
+                features: ['Titre Foncier', 'Viabilisé'],
+                featured: false,
+                verified: true,
+                ownerId: owner1.id,
+                views: 2100,
+            },
+            {
+                title: 'Studio Meublé Ouest Foire',
+                description: 'Joli studio américain meublé : lit double, frigo bar, TV, Wifi, climatisation. Quartier calme et accessible, proche de l’aéroport.',
+                type: 'STUDIO',
+                transactionType: 'RENT',
+                status: 'ACTIVE',
+                price: 100000,
+                surface: 35,
+                bedrooms: 1,
+                bathrooms: 1,
+                floor: 1,
+                address: 'Ouest Foire, derrière la brioche dorée',
+                city: 'Dakar',
+                neighborhood: 'Ouest Foire',
+                postalCode: '11000',
+                latitude: 14.73,
+                longitude: -17.48,
+                images: ['https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=800&q=80'],
+                features: ['Meublé', 'Wifi', 'Climatisation'],
+                featured: false,
+                verified: false,
+                ownerId: owner1.id,
+                views: 1200,
+            },
+            {
+                title: 'Maison R+1 à rénover Sicap Liberté 6',
+                description: 'Maison d’angle R+1 sur 200m². Gros potentiel après rénovation. Proche du Terminus Liberté 5.',
+                type: 'HOUSE',
+                transactionType: 'SALE',
+                status: 'ACTIVE',
+                price: 42500000,
+                surface: 200,
+                bedrooms: 4,
+                bathrooms: 2,
+                address: 'Liberté 6 Extension',
+                city: 'Dakar',
+                neighborhood: 'Sicap Liberté',
+                postalCode: '11000',
+                latitude: 14.72,
+                longitude: -17.45,
+                images: ['https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80'],
+                features: ['Cour', 'Angle de rue', 'Proche Transport'],
+                featured: false,
+                verified: true,
+                ownerId: agent2.id,
+                views: 650,
+            },
+            {
+                title: 'Appartement Vue Mer Plateau',
+                description: 'Magnifique F5 au Plateau, étage élevé avec ascenseur. Vue imprenable sur Gorée. Sécurité 24h, parking sous-sol.',
+                type: 'APARTMENT',
+                transactionType: 'RENT',
+                status: 'ACTIVE',
+                price: 650000,
+                surface: 220,
+                bedrooms: 3,
+                bathrooms: 3,
+                floor: 8,
+                address: 'Avenue Pasteur',
+                city: 'Dakar',
+                neighborhood: 'Dakar Plateau',
+                postalCode: '10000',
+                latitude: 14.665,
+                longitude: -17.43,
+                images: [
+                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1484154218962-a1c002085d2f?auto=format&fit=crop&w=800&q=80',
+                ],
+                features: ['Vue Mer', 'Ascenseur', 'Parking Sous-sol', 'Groupe'],
+                featured: true,
+                verified: true,
+                ownerId: agent1.id,
+                views: 2200,
+            },
+            {
+                title: 'Villa de Vacances à Saly Niakhniakhal',
+                description: 'Charmante villa pied dans l’eau à Saly. Piscine privative, jardin tropical. Vendue meublée.',
+                type: 'VILLA',
+                transactionType: 'SALE',
+                status: 'ACTIVE',
+                price: 110000000,
+                surface: 800,
+                bedrooms: 4,
+                bathrooms: 4,
+                address: 'Route des Hôtels',
+                city: 'Saly',
+                neighborhood: 'Saly Niakhniakhal',
+                postalCode: '23000',
+                latitude: 14.44,
+                longitude: -16.99,
+                images: ['https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=800&q=80'],
+                features: ['Pied dans l’eau', 'Piscine', 'Meublé'],
+                featured: false,
+                verified: true,
+                ownerId: owner1.id,
+                views: 1800,
+            },
+            {
+                title: 'Appartement Neuf VDN Mermoz',
+                description: 'Programme neuf sur la VDN. Appartement F4 de standing avec domotique. Livraison fin 2026.',
+                type: 'APARTMENT',
+                transactionType: 'SALE',
+                status: 'ACTIVE',
+                price: 82500000,
+                surface: 180,
+                bedrooms: 3,
+                bathrooms: 3,
+                floor: 5,
+                yearBuilt: 2024,
+                address: 'VDN Mermoz',
+                city: 'Dakar',
+                neighborhood: 'Mermoz',
+                postalCode: '11000',
+                latitude: 14.71,
+                longitude: -17.47,
+                images: ['https://images.unsplash.com/photo-1502005229766-93976a171f2d?auto=format&fit=crop&w=800&q=80'],
+                features: ['Domotique', 'Ascenseur', 'Salle de Sport'],
+                featured: true,
+                verified: true,
+                ownerId: agent1.id,
+                views: 3100,
+            },
+            {
+                title: 'Penthouse de Luxe Point E',
+                description: 'Penthouse unique au dernier étage. Vue panoramique sur Dakar. Jacuzzi, terrasse de 100m².',
+                type: 'APARTMENT',
+                transactionType: 'SALE',
+                status: 'ACTIVE',
+                price: 225000000,
+                surface: 350,
+                bedrooms: 3,
+                bathrooms: 3,
+                floor: 10,
+                address: 'Rue de Kaolack',
+                city: 'Dakar',
+                neighborhood: 'Point E',
+                postalCode: '11000',
+                latitude: 14.695,
+                longitude: -17.46,
+                images: ['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80'],
+                features: ['Penthouse', 'Jacuzzi', 'Terrasse'],
+                featured: true,
+                verified: true,
+                ownerId: agent1.id,
+                views: 2900,
+            },
+            {
+                title: 'Terrain Bambilor - Lac Rose',
+                description: 'Parcelle de 500m² titrée à Bambilor, à proximité du Lac Rose.',
+                type: 'LAND',
+                transactionType: 'SALE',
+                status: 'ACTIVE',
+                price: 3750000,
+                surface: 500,
+                bedrooms: 0,
+                bathrooms: 0,
+                address: 'Bambilor Centre',
+                city: 'Rufisque',
+                neighborhood: 'Lac Rose',
+                postalCode: '20000',
+                latitude: 14.78,
+                longitude: -17.25,
+                images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80'],
+                features: ['Titre Foncier', 'Avenir'],
+                featured: false,
+                verified: true,
+                ownerId: owner3.id,
+                views: 560,
+            },
+            {
+                title: 'Villa avec Piscine aux Mamelles',
+                description: 'Superbe villa moderne 4 chambres, jardin arboré et piscine, proche du Phare.',
+                type: 'VILLA',
+                transactionType: 'RENT',
+                status: 'ACTIVE',
+                price: 750000,
+                surface: 300,
+                bedrooms: 4,
+                bathrooms: 4,
+                address: 'Cité Cheminots, Mamelles',
+                city: 'Dakar',
+                neighborhood: 'Mamelles',
+                postalCode: '12000',
+                latitude: 14.735,
+                longitude: -17.5,
+                images: ['https://images.unsplash.com/photo-1600596542815-e325098d8521?auto=format&fit=crop&w=800&q=80'],
+                features: ['Piscine', 'Jardin', 'Calme'],
+                featured: true,
+                verified: true,
+                ownerId: owner2.id,
+                views: 1100,
+            },
+            {
+                title: 'Bureaux Open Space Plateau',
+                description: 'Surface de bureau 200m² aménageable en plein centre ville. Fibre optique, sécurité, groupe électrogène.',
+                type: 'COMMERCIAL',
+                transactionType: 'RENT',
+                status: 'ACTIVE',
+                price: 500000,
+                surface: 200,
+                bedrooms: 0,
+                bathrooms: 2,
+                floor: 4,
+                address: 'Avenue Pompidou',
+                city: 'Dakar',
+                neighborhood: 'Dakar Plateau',
+                postalCode: '10000',
+                latitude: 14.67,
+                longitude: -17.435,
+                images: ['https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'],
+                features: ['Bureaux', 'Centre Ville', 'Fibre'],
+                featured: false,
+                verified: true,
+                ownerId: agent2.id,
+                views: 800,
+            },
+        ];
+
+        for (const prop of propertiesData) {
+            await prisma.property.create({ data: prop });
         }
-    ];
-
-    for (const prop of propertiesData) {
-        await prisma.property.create({
-            data: prop
-        });
+        console.log(`${propertiesData.length} propriétés publiques créées.`);
     }
 
-    console.log(`${propertiesData.length} propriétés créées.`);
-    console.log('Peuplement terminé avec succès.');
+    // 3. Espace Promoteur NOUR IMMO (si aucun promoteur présent)
+    const existingDevCount = await prisma.developer.count();
+    if (existingDevCount === 0) {
+        const dev = await prisma.developer.create({
+            data: {
+                legalName: 'Sénégal Bâtir SARL',
+                tradeName: 'Sénégal Bâtir',
+                rccm: 'SN-DKR-2021-B-14892',
+                ninea: '008492104-2G3',
+                address: 'Route des Almadies, Dakar',
+                city: 'Dakar',
+                phone: '+221 77 540 22 10',
+                email: 'contact@senegalbatir.sn',
+                representativeName: 'M. Diop',
+                representativeTitle: 'Directeur Général',
+                representativePhone: '+221 77 540 22 10',
+                representativeEmail: 'promoteur@noorimmo.sn',
+                status: 'ACTIVE',
+                verified: true,
+                verifiedAt: new Date(),
+            },
+        });
+
+        await prisma.user.update({
+            where: { id: promoteurUser.id },
+            data: { developerId: dev.id },
+        });
+
+        const alizes = await prisma.developerProject.create({
+            data: {
+                developerId: dev.id,
+                name: 'Résidence Les Alizés',
+                description: 'Résidence moderne de 40 appartements (F2, F3, F4), avec piscine, salle de sport, parking et sécurité 24h/24.',
+                category: 'PROGRAM',
+                subType: 'Résidence',
+                location: 'Dakar, Almadies',
+                commune: 'Ngor - Almadies',
+                city: 'Dakar',
+                region: 'Dakar',
+                totalPlots: 8,
+                availablePlots: 5,
+                reservedPlots: 2,
+                soldPlots: 1,
+                progressPercent: 65,
+                priceFrom: 35000000,
+                surfaceRange: 'de 65 à 150 m²',
+                unitTypesSummary: 'F2 – F3 – F4',
+                amenities: ['Piscine', 'Salle de sport', 'Parking', 'Sécurité 24h/24', 'Ascenseur', 'Espace vert'],
+                coverImage: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80',
+                gallery: [
+                    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80',
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&h=800&fit=crop&q=80',
+                ],
+                status: 'ACTIVE',
+                verified: true,
+                published: true,
+                deliveryDate: new Date('2026-12-15'),
+            },
+        });
+
+        const noura = await prisma.developerProject.create({
+            data: {
+                developerId: dev.id,
+                name: 'Villas Noura',
+                description: 'Ensemble exclusif de 3 villas contemporaines avec piscine privative à Ngor.',
+                category: 'INDIVIDUAL',
+                subType: 'Villa',
+                location: 'Dakar, Ngor',
+                commune: 'Ngor',
+                city: 'Dakar',
+                region: 'Dakar',
+                totalPlots: 1,
+                availablePlots: 1,
+                reservedPlots: 0,
+                soldPlots: 0,
+                progressPercent: 85,
+                priceFrom: 145000000,
+                surfaceRange: '295 m²',
+                unitTypesSummary: 'Villa R+1',
+                amenities: ['Piscine', 'Parking', 'Sécurité 24h/24', 'Espace vert'],
+                coverImage: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&h=800&fit=crop&q=80',
+                gallery: ['https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&h=800&fit=crop&q=80'],
+                status: 'ACTIVE',
+                verified: true,
+                published: true,
+                deliveryDate: new Date('2026-09-30'),
+            },
+        });
+
+        await prisma.developerProject.create({
+            data: {
+                developerId: dev.id,
+                name: 'Lotissement Diamant',
+                description: '100 parcelles viabilisées avec titre foncier individuel et voirie bitumée.',
+                category: 'PROGRAM',
+                subType: 'Lotissement',
+                location: 'Dakar, Tivaouane Peulh',
+                commune: 'Tivaouane Peulh',
+                city: 'Dakar',
+                region: 'Dakar',
+                totalPlots: 100,
+                availablePlots: 82,
+                reservedPlots: 10,
+                soldPlots: 8,
+                progressPercent: 15,
+                priceFrom: 9500000,
+                surfaceRange: 'de 150 à 300 m²',
+                unitTypesSummary: 'Parcelles viabilisées',
+                amenities: ['Parking', 'Espace vert', 'Sécurité 24h/24'],
+                coverImage: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&h=800&fit=crop&q=80',
+                gallery: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&h=800&fit=crop&q=80'],
+                status: 'PLANNING',
+                verified: true,
+                published: false,
+                plannedStartDate: new Date('2026-10-01'),
+            },
+        });
+
+        const lotA101 = await prisma.developerPlot.create({
+            data: {
+                projectId: alizes.id,
+                developerId: dev.id,
+                plotNumber: 'A101',
+                building: 'Bât. A',
+                floor: 'Étage 1',
+                unitType: 'F3',
+                surfaceArea: 98,
+                price: 45000000,
+                bedrooms: 2,
+                bathrooms: 2,
+                livingRooms: 1,
+                kitchens: 1,
+                balconies: 1,
+                parking: true,
+                hasElevator: true,
+                hasAC: true,
+                status: 'AVAILABLE',
+                images: ['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=900&fit=crop'],
+                features: ['2 chambres', '2 salles d’eau', 'Parking', 'Ascenseur'],
+                documents: ['Plan_A101.pdf'],
+            },
+        });
+
+        await prisma.developerPlot.createMany({
+            data: [
+                {
+                    projectId: alizes.id,
+                    developerId: dev.id,
+                    plotNumber: 'A102',
+                    building: 'Bât. A',
+                    floor: 'Étage 1',
+                    unitType: 'F3',
+                    surfaceArea: 98,
+                    price: 45000000,
+                    status: 'RESERVED',
+                    images: ['https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900&fit=crop'],
+                    features: ['2 chambres', 'Parking'],
+                    documents: ['Plan_A102.pdf'],
+                },
+                {
+                    projectId: alizes.id,
+                    developerId: dev.id,
+                    plotNumber: 'A103',
+                    building: 'Bât. A',
+                    floor: 'Étage 1',
+                    unitType: 'F4',
+                    surfaceArea: 128,
+                    price: 60000000,
+                    bedrooms: 3,
+                    bathrooms: 2,
+                    status: 'SOLD',
+                    images: ['https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&fit=crop'],
+                    features: ['3 chambres', 'Parking', 'Ascenseur', 'Climatisation'],
+                    documents: ['Acte_Vente_A103.pdf'],
+                },
+                {
+                    projectId: alizes.id,
+                    developerId: dev.id,
+                    plotNumber: 'A104',
+                    building: 'Bât. A',
+                    floor: 'Étage 2',
+                    unitType: 'F2',
+                    surfaceArea: 72,
+                    price: 35000000,
+                    bedrooms: 1,
+                    bathrooms: 1,
+                    status: 'AVAILABLE',
+                    images: ['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900&fit=crop'],
+                    features: ['1 chambre', 'Balcon'],
+                    documents: ['Plan_A104.pdf'],
+                },
+                {
+                    projectId: noura.id,
+                    developerId: dev.id,
+                    plotNumber: 'Villa 2',
+                    building: 'Îlot Ngor',
+                    floor: 'R+1',
+                    unitType: 'Villa',
+                    surfaceArea: 295,
+                    price: 145000000,
+                    bedrooms: 4,
+                    bathrooms: 4,
+                    status: 'AVAILABLE',
+                    images: ['https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=900&fit=crop'],
+                    features: ['Piscine privée', 'Jardin'],
+                    documents: ['Titre_Foncier_Villa2.pdf'],
+                },
+            ],
+        });
+
+        await prisma.constructionStage.createMany({
+            data: [
+                { projectId: alizes.id, developerId: dev.id, name: 'Préparation', order: 1, status: 'COMPLETED', progressPercent: 100 },
+                { projectId: alizes.id, developerId: dev.id, name: 'Fondations', order: 2, status: 'COMPLETED', progressPercent: 100 },
+                { projectId: alizes.id, developerId: dev.id, name: 'Gros œuvre', order: 3, status: 'IN_PROGRESS', progressPercent: 65 },
+                { projectId: alizes.id, developerId: dev.id, name: 'Finitions', order: 4, status: 'PENDING', progressPercent: 0 },
+                { projectId: alizes.id, developerId: dev.id, name: 'Livraison', order: 5, status: 'PENDING', progressPercent: 0 },
+            ],
+        });
+
+        await prisma.constructionUpdate.create({
+            data: {
+                projectId: alizes.id,
+                developerId: dev.id,
+                title: 'Avancement du gros œuvre : 65 %',
+                description: 'Pose des menuiseries entamée aux niveaux R+1 et R+2 du Bâtiment A.',
+                progressPercent: 65,
+                photos: ['https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&fit=crop'],
+                authorName: 'Ing. Moussa Ndiaye',
+            },
+        });
+
+        await prisma.promoteurReservation.createMany({
+            data: [
+                {
+                    reference: 'RES-2026-0142',
+                    developerId: dev.id,
+                    projectId: alizes.id,
+                    plotId: lotA101.id,
+                    operationType: 'SALE',
+                    status: 'PENDING',
+                    clientName: 'Awa Ndiaye',
+                    clientEmail: 'awa.ndiaye@exemple.sn',
+                    clientPhone: '+221 77 312 45 90',
+                    amount: 45000000,
+                    documents: ['CNI_Awa_Ndiaye.pdf', 'Justificatif_Apport.pdf'],
+                    notes: 'Souhaite un échéancier sur 18 mois.',
+                },
+                {
+                    reference: 'RES-2026-0141',
+                    developerId: dev.id,
+                    projectId: noura.id,
+                    operationType: 'SALE',
+                    status: 'PENDING',
+                    clientName: 'Cheikh Fall',
+                    clientEmail: 'cheikh.fall@diaspora.fr',
+                    clientPhone: '+33 6 42 88 19 04',
+                    amount: 145000000,
+                    documents: ['Passeport_Cheikh_Fall.pdf'],
+                    notes: 'Client diaspora prêt à signer sous 10 jours.',
+                },
+            ],
+        });
+
+        await prisma.prospect.createMany({
+            data: [
+                {
+                    developerId: dev.id,
+                    projectId: alizes.id,
+                    plotId: lotA101.id,
+                    firstName: 'Ousmane',
+                    lastName: 'Diallo',
+                    email: 'ousmane.diallo@banque.sn',
+                    phone: '+221 77 401 23 89',
+                    searchType: 'SALE',
+                    targetLabel: 'Résidence Les Alizés — Lot A101 (F3)',
+                    estimatedBudget: 48000000,
+                    status: 'NEGOTIATION',
+                    assignedAgent: 'Khadija Mbaye',
+                    notes: 'Demande de simulation paiement échelonné.',
+                },
+                {
+                    developerId: dev.id,
+                    projectId: noura.id,
+                    firstName: 'Aminata',
+                    lastName: 'Gueye',
+                    email: 'aminata.gueye@diaspora.com',
+                    phone: '+1 514 882 3490',
+                    searchType: 'SALE',
+                    targetLabel: 'Villas Noura',
+                    estimatedBudget: 150000000,
+                    status: 'INTERESTED',
+                    assignedAgent: 'Mamadou Seck',
+                    notes: 'Brochure envoyée par e-mail.',
+                },
+            ],
+        });
+
+        await prisma.projectComplianceDocument.createMany({
+            data: [
+                {
+                    projectId: alizes.id,
+                    title: 'Permis de construire.pdf',
+                    category: 'JURIDIQUE',
+                    status: 'VALIDATED',
+                    authority: 'Ministère de l’Urbanisme',
+                    fileUrl: 'https://res.cloudinary.com/df4ukakpy/raw/upload/permis.pdf',
+                    fileSize: 2.4,
+                    uploadedBy: promoteurUser.id,
+                },
+                {
+                    projectId: alizes.id,
+                    title: 'Titre foncier.pdf',
+                    category: 'JURIDIQUE',
+                    status: 'VALIDATED',
+                    authority: 'Direction des Domaines',
+                    fileUrl: 'https://res.cloudinary.com/df4ukakpy/raw/upload/titre.pdf',
+                    fileSize: 1.8,
+                    uploadedBy: promoteurUser.id,
+                },
+            ],
+        });
+
+        console.log('Espace Promoteur NOUR IMMO peuplé avec succès.');
+    }
+
+    const summary = {
+        users: await prisma.user.count(),
+        properties: await prisma.property.count(),
+        developers: await prisma.developer.count(),
+        projects: await prisma.developerProject.count(),
+        plots: await prisma.developerPlot.count(),
+        reservations: await prisma.promoteurReservation.count(),
+        prospects: await prisma.prospect.count(),
+    };
+    console.log('SEED_SUMMARY:', JSON.stringify(summary));
 }
 
 main()
     .catch((e) => {
-        console.error(e);
+        console.error('Seed error:', e);
         process.exit(1);
     })
     .finally(async () => {
