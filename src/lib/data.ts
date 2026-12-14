@@ -513,6 +513,72 @@ export const properties: Property[] = [
             phone: '+221 78 999 00 11',
             image: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=200&h=200&fit=crop&crop=face'
         }
+    },
+    {
+        id: '21',
+        address: 'Almadies, Zone résidentielle',
+        city: 'Dakar',
+        state: 'DK',
+        zip: '12000',
+        price: 85000000,
+        beds: 0,
+        baths: 0,
+        sqft: 500,
+        type: 'Terrain',
+        imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800',
+        lat: 14.7465,
+        lng: -17.5132,
+        description: 'Terrain résidentiel viabilisé de 500 m² aux Almadies avec Titre Foncier individuel, accès bitumé, eau et électricité. Idéal villa ou immeuble R+2.',
+        features: ['Titre Foncier', 'Viabilisé', 'Résidentiel'],
+        agent: {
+            name: 'Oumar Fall',
+            phone: '+221 78 999 00 11',
+            image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face'
+        }
+    },
+    {
+        id: '22',
+        address: 'Diamniadio, Pôle Urbain',
+        city: 'Diamniadio',
+        state: 'DK',
+        zip: '20000',
+        price: 32000000,
+        beds: 0,
+        baths: 0,
+        sqft: 1000,
+        type: 'Terrain',
+        imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800',
+        lat: 14.725,
+        lng: -17.21,
+        description: 'Grand terrain de 1 000 m² viabilisé à Diamniadio, proche gare TER et sphères ministérielles. Lotissement résidentiel calme, TF en cours.',
+        features: ['TF en cours', 'Viabilisé', 'Résidentiel', 'Lotissement'],
+        agent: {
+            name: 'Fatou Ndiaye',
+            phone: '+221 76 890 12 34',
+            image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop&crop=face'
+        }
+    },
+    {
+        id: '23',
+        address: 'Route de Rufisque, Axe Commercial',
+        city: 'Dakar',
+        state: 'DK',
+        zip: '11000',
+        price: 65000000,
+        beds: 0,
+        baths: 0,
+        sqft: 1200,
+        type: 'Terrain',
+        imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800',
+        lat: 14.738,
+        lng: -17.345,
+        description: 'Terrain commercial stratégique de 1 200 m² en bordure d’axe principal. Parfait pour showroom, entrepôt ou immeuble de bureaux.',
+        features: ['Titre Foncier', 'Viabilisé', 'Commercial'],
+        agent: {
+            name: 'Ibrahima Diallo',
+            phone: '+221 77 888 99 00',
+            image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face'
+        }
     }
 ];
 

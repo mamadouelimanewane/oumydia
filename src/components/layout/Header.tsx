@@ -41,6 +41,7 @@ export default function Header() {
                                     <summary>{t.buy} <ChevronDown size={14} style={{ marginLeft: 4 }} /></summary>
                                     <div className={styles.dropdownMenu}>
                                         <Link href="/search" className={styles.dropdownItem}>Maisons à vendre</Link>
+                                        <Link href="/terrain" className={styles.dropdownItem}>Terrains à vendre</Link>
                                         <Link href="/search?filter=new" className={styles.dropdownItem}>Programmes neufs</Link>
                                         <Link href="/search?filter=coming_soon" className={styles.dropdownItem}>Bientôt disponible</Link>
                                         <Link href="/search?filter=open" className={styles.dropdownItem}>Portes ouvertes</Link>

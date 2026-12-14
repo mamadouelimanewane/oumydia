@@ -400,6 +400,113 @@ async function main() {
         console.log(`${propertiesData.length} propriétés publiques créées.`);
     }
 
+    // 2b. Terrains spécialisés (Résidentiel, Commercial, Agricole) - idempotent
+    const existingLandCount = await prisma.property.count({ where: { type: 'LAND' } });
+    if (existingLandCount < 4) {
+        const extraLands = [
+            {
+                title: 'Terrain résidentiel de 500 m² aux Almadies',
+                description: 'Terrain résidentiel viabilisé de 500 m² aux Almadies avec Titre Foncier individuel, prêt à bâtir.',
+                type: 'LAND',
+                transactionType: 'SALE',
+                status: 'ACTIVE',
+                price: 85000000,
+                surface: 500,
+                bedrooms: 0,
+                bathrooms: 0,
+                address: 'Zone résidentielle des Almadies',
+                city: 'Dakar',
+                neighborhood: 'Almadies',
+                postalCode: '12000',
+                latitude: 14.7465,
+                longitude: -17.5132,
+                images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80'],
+                features: ['Titre Foncier', 'Viabilisé', 'Résidentiel'],
+                featured: true,
+                verified: true,
+                ownerId: agent1.id,
+                views: 980,
+            },
+            {
+                title: 'Terrain de 1 000 m² à Diamniadio',
+                description: 'Terrain résidentiel et lotissement de 1 000 m² à Diamniadio, proche gare TER. TF en cours, zone viabilisée.',
+                type: 'LAND',
+                transactionType: 'SALE',
+                status: 'ACTIVE',
+                price: 32000000,
+                surface: 1000,
+                bedrooms: 0,
+                bathrooms: 0,
+                address: 'Pôle Urbain de Diamniadio',
+                city: 'Diamniadio',
+                neighborhood: 'Diamniadio',
+                postalCode: '20000',
+                latitude: 14.725,
+                longitude: -17.21,
+                images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80'],
+                features: ['TF en cours', 'Viabilisé', 'Résidentiel'],
+                featured: true,
+                verified: true,
+                ownerId: owner1.id,
+                views: 760,
+            },
+            {
+                title: 'Terrain commercial de 1 200 m² Route de Rufisque',
+                description: 'Parcelle commerciale stratégique en bordure d’axe principal pour entrepôt, showroom ou bureaux.',
+                type: 'LAND',
+                transactionType: 'SALE',
+                status: 'ACTIVE',
+                price: 65000000,
+                surface: 1200,
+                bedrooms: 0,
+                bathrooms: 0,
+                address: 'Route de Rufisque, Km 18',
+                city: 'Dakar',
+                neighborhood: 'Rufisque',
+                postalCode: '11000',
+                latitude: 14.738,
+                longitude: -17.345,
+                images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80'],
+                features: ['Titre Foncier', 'Viabilisé', 'Commercial'],
+                featured: false,
+                verified: true,
+                ownerId: agent2.id,
+                views: 540,
+            },
+            {
+                title: 'Terrain agricole de 2 500 m² Zone des Niayes',
+                description: 'Terrain agricole fertile de 2 500 m² dans la zone des Niayes à Thiès Nord avec accès eau et forage.',
+                type: 'LAND',
+                transactionType: 'SALE',
+                status: 'ACTIVE',
+                price: 18000000,
+                surface: 2500,
+                bedrooms: 0,
+                bathrooms: 0,
+                address: 'Thiès Nord, Zone des Niayes',
+                city: 'Thiès',
+                neighborhood: 'Niayes',
+                postalCode: '21000',
+                latitude: 14.8234,
+                longitude: -16.9123,
+                images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80'],
+                features: ['Délibération', 'Viabilisé', 'Agricole'],
+                featured: false,
+                verified: true,
+                ownerId: owner1.id,
+                views: 410,
+            },
+        ];
+
+        for (const land of extraLands) {
+            const exists = await prisma.property.findFirst({ where: { title: land.title } });
+            if (!exists) {
+                await prisma.property.create({ data: land });
+            }
+        }
+        console.log('Terrains spécialisés vérifiés/ajoutés.');
+    }
+
     // 3. Espace Promoteur NOUR IMMO (si aucun promoteur présent)
     const existingDevCount = await prisma.developer.count();
     if (existingDevCount === 0) {
