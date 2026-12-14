@@ -335,10 +335,21 @@
     font-size: 0.8125rem;
 }
 
+@media (max-width: 740px) {
+    .container {
+        bottom: calc(4.7rem + env(safe-area-inset-bottom, 0px));
+        right: 12px;
+    }
+    .floatBtn {
+        width: 46px;
+        height: 46px;
+    }
+}
+
 @media (max-width: 480px) {
     .chatWindow {
-        width: calc(100vw - 40px);
-        right: -20px;
-        height: 80vh;
+        width: calc(100vw - 24px);
+        right: 0;
+        height: 75vh;
     }
 }

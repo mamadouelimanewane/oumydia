@@ -6,6 +6,7 @@ import {
     Building2,
     Check,
     CheckCircle2,
+    ChevronDown,
     Coins,
     Heart,
     Home,
@@ -314,7 +315,7 @@ export default function TerrainPage() {
 
                     <div className={hero.filtersRow}>
                         <div className={hero.filterPill}>
-                            <MapPin size={16} aria-hidden="true" />
+                            <MapPin size={15} aria-hidden="true" />
                             <select
                                 aria-label="Localisation"
                                 value={LOCATION_OPTIONS.includes(filters.city) ? filters.city : ''}
@@ -327,10 +328,11 @@ export default function TerrainPage() {
                                     </option>
                                 ))}
                             </select>
+                            <ChevronDown size={13} className={hero.pillChevron} aria-hidden="true" />
                         </div>
 
                         <div className={hero.filterPill}>
-                            <Layers size={16} aria-hidden="true" />
+                            <Layers size={15} aria-hidden="true" />
                             <select
                                 aria-label="Superficie"
                                 value={SURFACE_OPTIONS.some((o) => o.value === filters.surface) ? filters.surface : ''}
@@ -342,10 +344,11 @@ export default function TerrainPage() {
                                     </option>
                                 ))}
                             </select>
+                            <ChevronDown size={13} className={hero.pillChevron} aria-hidden="true" />
                         </div>
 
                         <div className={hero.filterPill}>
-                            <Coins size={16} aria-hidden="true" />
+                            <Coins size={15} aria-hidden="true" />
                             <select
                                 aria-label="Prix"
                                 value={PRICE_OPTIONS.some((o) => o.value === filters.price) ? filters.price : ''}
@@ -357,6 +360,7 @@ export default function TerrainPage() {
                                     </option>
                                 ))}
                             </select>
+                            <ChevronDown size={13} className={hero.pillChevron} aria-hidden="true" />
                         </div>
                     </div>
 
