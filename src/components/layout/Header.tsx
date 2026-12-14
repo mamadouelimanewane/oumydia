@@ -23,6 +23,7 @@ export default function Header() {
                     <Link href="/search">{t.buy}</Link>
                     <Link href="/search?filter=rent">{t.rent}</Link>
                     <Link href="/diaspora">Diaspora</Link>
+                    <Link href="/promoteur">Espace Promoteur</Link>
                 </nav>
                 <div className={styles.actions}>
                     <Link href="/dashboard" className={styles.account}>Mon espace</Link>

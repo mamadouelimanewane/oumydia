@@ -77,3 +77,5 @@
     }
     .shortcuts a:nth-child(n+6) svg { width: 22px; height: 22px; }
 }
+.highlights{scroll-margin-top:90px}
+.investAnchor{display:inline-block;margin-top:8px;color:white;font-weight:650;font-size:.82rem;padding:3px 7px;border-radius:6px;background:#0b2848cc}.investAnchor:focus-visible{outline-color:var(--accent)}

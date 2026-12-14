@@ -37,7 +37,7 @@ export default function HomeHighlights() {
     const [index, setIndex] = useState(0);
     const slide = slides[index];
 
-    return <section className={styles.highlights} aria-label="Services Noor Immo">
+    return <section className={styles.highlights} id="investissez" aria-label="Services Noor Immo">
         <div className={styles.banner} id="home-highlight" aria-live="polite">
             <Image src={slide.image} alt="" fill priority={index === 0} sizes="(max-width: 740px) 100vw, 1180px" />
             <div className={styles.bannerContent}>

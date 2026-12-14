@@ -1,26 +1,29 @@
-export default function BuildersPage() {
-    return (
-        <div className="container" style={{ padding: '60px 24px' }}>
-            <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '24px' }}>Constructeurs de Maisons au Sénégal</h1>
-            <p style={{ marginBottom: '40px', color: '#666' }}>Trouvez le partenaire idéal pour bâtir la maison de vos rêves.</p>
+'use client';
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '30px' }}>
-                {[1, 2, 3].map(i => (
-                    <div key={i} style={{ border: '1px solid #ddd', borderRadius: '12px', overflow: 'hidden' }}>
-                        <div style={{ height: '200px', background: '#ccc', position: 'relative' }}>
-                            <span style={{ position: 'absolute', top: 12, left: 12, background: 'white', padding: '4px 8px', borderRadius: 4, fontSize: 12, fontWeight: 'bold' }}>TOP CONSTRUCTEUR</span>
-                        </div>
-                        <div style={{ padding: '24px' }}>
-                            <h3 style={{ fontWeight: 'bold', fontSize: '20px', marginBottom: '8px' }}>Batimat Sénégal {i}</h3>
-                            <p style={{ color: '#666', fontSize: '14px', marginBottom: '16px' }}>Spécialiste Villas & Immeubles • Dakar, Saly</p>
-                            <div style={{ display: 'flex', gap: '12px' }}>
-                                <button className="btn btn-primary" style={{ flex: 1 }}>Demander devis</button>
-                                <button className="btn btn-outline" style={{ flex: 1 }}>Projets</button>
-                            </div>
-                        </div>
-                    </div>
-                ))}
-            </div>
+import Link from 'next/link';
+import { useState, type CSSProperties } from 'react';
+import { normalizeSearch } from '@/lib/guide-directory';
+import ui from '../../directory.module.css';
+
+const topics = [
+    {title:'Préparer le chantier', description:'Définir le programme, le budget et le calendrier.', href:'/guides/construction', position:{top:'70%',left:'53%'}},
+    {title:'Suivre les travaux', description:'Consulter les étapes et les mises à jour de vos chantiers.', href:'/promoteur/chantiers', position:{top:'53%',left:'70%'}},
+    {title:'Trouver un terrain', description:'Comparer les parcelles proposées à la vente.', href:'/terrain', position:{top:'74%',left:'82%'}},
+];
+export default function BuildersPage() {
+    const [query,setQuery] = useState('');
+    const results=topics.filter(item=>normalizeSearch(item.title+' '+item.description).includes(normalizeSearch(query)));
+    return <>
+        <header className={ui.hero} style={{'--photo':'url(/images/construction-noor.png)',position:'relative'} as CSSProperties}>
+            <div className={ui.wrap}><h1>Construction et BTP au Sénégal</h1><p>Préparez votre projet et suivez les étapes du chantier.</p></div>
+            {topics.map((item,i)=><a key={item.title} href={'#chantier-'+i} aria-label={item.title} className={ui.marker} style={item.position} onClick={()=>setQuery('')}>{i+1}</a>)}
+        </header>
+        <div className={ui.wrap+' '+ui.body}>
+            <div className={ui.controls}><input type="search" aria-label="Rechercher une ressource de construction" placeholder="Rechercher un chantier, un terrain, une étape…" value={query} onChange={e=>setQuery(e.target.value)}/></div>
+            <div className={ui.grid}>{results.map(item=><article className={ui.card+' '+ui.copy} key={item.title} id={'chantier-'+topics.indexOf(item)}>
+                <h2>{item.title}</h2><p>{item.description}</p><Link className="btn btn-primary" href={item.href}>Ouvrir</Link>
+            </article>)}</div>
+            {results.length===0 && <p role="status" className={ui.state}>Aucune ressource trouvée.</p>}
         </div>
-    );
+    </>;
 }

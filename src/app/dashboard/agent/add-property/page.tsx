@@ -62,11 +62,23 @@ export default function AddPropertyPage() {
         setIsSubmitting(true);
         setError('');
 
+        const description = formData.description.trim();
+        const title = (formData.title || `${formData.type} à ${formData.city}`).trim();
+        if (title.length < 10) {
+            setError('Le titre doit contenir au moins 10 caractères.');
+            setIsSubmitting(false);
+            return;
+        }
+        if (description.length < 50) {
+            setError('La description doit contenir au moins 50 caractères.');
+            setIsSubmitting(false);
+            return;
+        }
+
         try {
-            // Mapping for API
             const payload = {
-                title: formData.title || `${formData.type} à ${formData.city}`,
-                description: formData.description || 'Pas de description',
+                title,
+                description,
                 type: formData.type,
                 transactionType: formData.transactionType,
                 price: Number(formData.price),

@@ -72,7 +72,17 @@ export default function MesProjetsPage() {
     return (
         <div className={ui.pageStack}>
             {/* Action Créer un projet */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between', alignItems: 'center' }}>
+                        <div className={ui.searchInputWrap} style={{ maxWidth: 260 }}>
+                            <Search size={16} className={ui.searchIcon} />
+                            <input
+                                type="search"
+                                className={`${ui.input} ${ui.searchInput}`}
+                                placeholder="Rechercher un projet..."
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                            />
+                        </div>
                 <Link href="/promoteur/projets/nouveau" className={ui.btnViolet}>
                     <Plus size={17} /> Créer un projet
                 </Link>
@@ -183,16 +193,7 @@ export default function MesProjetsPage() {
                     </div>
 
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', flex: '1 1 360px', justifyContent: 'flex-end' }}>
-                        <div className={ui.searchInputWrap} style={{ maxWidth: 260 }}>
-                            <Search size={16} className={ui.searchIcon} />
-                            <input
-                                type="search"
-                                className={`${ui.input} ${ui.searchInput}`}
-                                placeholder="Rechercher un projet..."
-                                value={search}
-                                onChange={(e) => setSearch(e.target.value)}
-                            />
-                        </div>
+
 
                         <select
                             className={ui.select}

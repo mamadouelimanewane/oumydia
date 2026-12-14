@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
+import Link from 'next/link';
+import ui from '../../../directory.module.css';
 import { useRouter } from 'next/navigation';
 import ImageUpload from '@/components/ImageUpload';
 import { api } from '@/lib/api-client';
@@ -8,7 +10,7 @@ import { useAuth } from '@/context/AuthContext';
 
 export default function ListRentalPage() {
     const router = useRouter();
-    const { isAuthenticated, user } = useAuth();
+    const { isAuthenticated } = useAuth();
     const [step, setStep] = useState(1);
     const [loading, setLoading] = useState(false);
     const [images, setImages] = useState<string[]>([]);
@@ -38,8 +40,16 @@ export default function ListRentalPage() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        if (step === 1) {
-            setStep(2);
+        if (step < 4) {
+            if (step === 1 && (formData.title.trim().length < 10 || formData.description.trim().length < 50)) {
+                alert('Indiquez un titre de 10 caractères et une description de 50 caractères au minimum.');
+                return;
+            }
+            if (step === 2 && images.length === 0) {
+                alert('Ajoutez au moins une photo.');
+                return;
+            }
+            setStep(step + 1);
             return;
         }
 
@@ -54,12 +64,23 @@ export default function ListRentalPage() {
             return;
         }
 
+        const title = (formData.title || `${formData.type} à louer - ${formData.city}`).trim();
+        if (title.length < 10) {
+            alert("Le titre doit contenir au moins 10 caractères.");
+            return;
+        }
+
+        if (formData.description.trim().length < 50) {
+            alert("La description doit contenir au moins 50 caractères.");
+            return;
+        }
+
         setLoading(true);
 
         try {
             const payload = {
-                title: formData.title || `${formData.type} à louer - ${formData.city}`,
-                description: formData.description || `Superbe ${formData.type.toLowerCase()} situé à ${formData.neighborhood}, ${formData.city}.`,
+                title,
+                description: formData.description.trim() + (formData.deposit ? '\nDépôt de garantie : ' + Number(formData.deposit).toLocaleString('fr-FR') + ' FCFA.' : ''),
                 type: formData.type,
                 transactionType: 'RENT',
                 price: parseFloat(formData.price),
@@ -76,7 +97,7 @@ export default function ListRentalPage() {
 
             if (response.success) {
                 alert("Annonce publiée avec succès !");
-                router.push('/dashboard/agent');
+                router.push('/rent/manager/listings');
             }
         } catch (error: any) {
             console.error(error);
@@ -90,12 +111,20 @@ export default function ListRentalPage() {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    return (
-        <div className="container" style={{ padding: '60px 24px', maxWidth: '800px' }}>
-            <h1 style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '24px' }}>Publier votre location</h1>
+    const stages = ['Détails du bien', 'Photos', 'Options', 'Publication'];
 
-            <div style={{ padding: '40px', border: '1px solid #ddd', borderRadius: '12px' }}>
-                <h2 style={{ marginBottom: '24px' }}>{step === 1 ? 'Détails du bien' : 'Photos du bien'}</h2>
+    return (
+        <div>
+            <header className={ui.hero} style={{'--photo':'url(/images/hero-dakar.png)'} as CSSProperties}><div className={ui.wrap}>
+                <Link href="/rent/manager">← Gestion locative</Link><h1>Publier votre location</h1><p>Décrivez votre bien, ajoutez des photos et vérifiez l’annonce avant publication.</p>
+            </div></header>
+            <div className={ui.wrap+' '+ui.body}>
+            <ol className={ui.controls} style={{listStyle:'none',justifyContent:'space-between'}}>
+                {stages.map((label,index)=><li key={label} aria-current={index+1===step ? 'step' : undefined} className={ui.chip}>{index+1}. {label}</li>)}
+            </ol>
+
+            <div style={{ padding: 'clamp(14px, 4vw, 38px)', background: 'white', border: '1px solid var(--border)', borderRadius: '16px' }}>
+                <h2 style={{ marginBottom: '24px' }}>{stages[step - 1]}</h2>
 
                 <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '24px' }}>
                     {step === 1 ? (
@@ -144,7 +173,7 @@ export default function ListRentalPage() {
                                 />
                             </div>
 
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 205px), 1fr))', gap: '24px' }}>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>Ville</label>
                                     <input
@@ -172,7 +201,7 @@ export default function ListRentalPage() {
                             </div>
 
                             {/* Prix et Surface */}
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 205px), 1fr))', gap: '24px' }}>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>Loyer Mensuel (FCFA)</label>
                                     <input
@@ -200,7 +229,7 @@ export default function ListRentalPage() {
                             </div>
 
                             {/* Détails */}
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 205px), 1fr))', gap: '24px' }}>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>Chambres</label>
                                     <input
@@ -239,7 +268,7 @@ export default function ListRentalPage() {
                                 />
                             </div>
                         </>
-                    ) : (
+                    ) : step === 2 ? (
                         <div>
                             <p style={{ marginBottom: '16px' }}>Ajoutez de belles photos pour attirer plus de locataires.</p>
                             <ImageUpload
@@ -248,15 +277,24 @@ export default function ListRentalPage() {
                                 images={images}
                             />
                         </div>
+                    ) : step === 3 ? (
+                        <div>
+                            <label htmlFor="deposit">Dépôt de garantie (facultatif, en FCFA)</label>
+                            <input id="deposit" name="deposit" type="number" min="0" value={formData.deposit} onChange={handleChange} style={{display:'block',padding:12,border:'1px solid var(--border)',borderRadius:8}} />
+                        </div>
+                    ) : (
+                        <div><strong>{formData.title}</strong><p>{formData.address}, {formData.city}</p><p>{Number(formData.price).toLocaleString('fr-FR')} FCFA / mois · {formData.surface} m² · {images.length} photo(s)</p>
+                            {formData.deposit && <p>Dépôt de garantie · {Number(formData.deposit).toLocaleString('fr-FR')} FCFA</p>}
+                        </div>
                     )}
 
-                    <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
-                        {step === 2 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '20px' }}>
+                        {step > 1 && (
                             <button
                                 type="button"
-                                onClick={() => setStep(1)}
+                                onClick={() => setStep(step - 1)}
                                 className="btn"
-                                style={{ padding: '16px 32px', border: '1px solid #ddd', background: 'white' }}
+                                style={{ padding: '12px 16px', border: '1px solid #ddd', background: 'white' }}
                             >
                                 Retour
                             </button>
@@ -265,8 +303,8 @@ export default function ListRentalPage() {
                             type="submit"
                             className="btn btn-primary"
                             style={{
-                                padding: '16px 32px',
-                                background: loading ? '#ccc' : '#006AFF',
+                                padding: '12px 16px',
+                                background: loading ? '#64748b' : 'var(--nav)',
                                 color: 'white',
                                 border: 'none',
                                 borderRadius: '8px',
@@ -274,10 +312,11 @@ export default function ListRentalPage() {
                             }}
                             disabled={loading}
                         >
-                            {loading ? 'Publication...' : (step === 1 ? 'Continuer vers les photos' : 'Publier l\'annonce')}
+                            {loading ? 'Publication…' : step === 4 ? 'Publier l’annonce' : 'Continuer vers ' + stages[step].toLowerCase()}
                         </button>
                     </div>
                 </form>
+            </div>
             </div>
         </div>
     );

@@ -14,8 +14,17 @@ async function ensureUser(data) {
 async function main() {
     console.log('Vérification et peuplement idempotent NOUR IMMO (PostgreSQL)...');
 
-    const hashedPassword = await bcrypt.hash('password123', 10);
-    const adminPassword = await bcrypt.hash(process.env.SEED_ADMIN_PASSWORD || 'NourImmo@2026!', 10);
+    const demoPassword = process.env.SEED_DEMO_PASSWORD;
+    const adminPasswordPlain = process.env.SEED_ADMIN_PASSWORD;
+    if (!demoPassword || !adminPasswordPlain) {
+        throw new Error('SEED_DEMO_PASSWORD et SEED_ADMIN_PASSWORD sont requis pour lancer le seed.');
+    }
+    if (demoPassword.length < 8 || adminPasswordPlain.length < 12) {
+        throw new Error('SEED_DEMO_PASSWORD doit faire au moins 8 caractères, SEED_ADMIN_PASSWORD au moins 12.');
+    }
+
+    const hashedPassword = await bcrypt.hash(demoPassword, 10);
+    const adminPassword = await bcrypt.hash(adminPasswordPlain, 10);
 
     // 1. Utilisateurs (idempotent via upsert sur email)
     const agent1 = await ensureUser({

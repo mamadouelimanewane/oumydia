@@ -1,12 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { verifyToken } from '@/lib/jwt';
-import { propertySchema } from '@/lib/validators';
+import { propertySchema, toPropertyCreateData } from '@/lib/validators';
+
+const publicOwnerSelect = {
+    id: true,
+    name: true,
+    phone: true,
+    avatar: true,
+} as const;
 
 export const dynamic = 'force-dynamic';
 
 // GET /api/properties - Liste des propriétés avec filtres
 export async function GET(request: NextRequest) {
+    if (!process.env.POSTGRES_URL) {
+        return NextResponse.json({ success: false, error: 'Catalogue temporairement indisponible.' }, { status: 503 });
+    }
     try {
         const searchParams = request.nextUrl.searchParams;
 
@@ -100,16 +110,7 @@ export async function GET(request: NextRequest) {
                     { createdAt: 'desc' },
                 ],
                 include: {
-                    owner: {
-                        select: {
-                            id: true,
-                            name: true,
-                            email: true,
-                            phone: true,
-                            avatar: true,
-                            role: true,
-                        },
-                    },
+                    owner: { select: publicOwnerSelect },
                 },
             }),
             prisma.property.count({ where }),
@@ -175,9 +176,9 @@ export async function POST(request: NextRequest) {
         // Créer la propriété
         const property = await prisma.property.create({
             data: {
-                ...validation.data,
+                ...toPropertyCreateData(validation.data),
                 ownerId: payload.userId,
-                status: 'DRAFT', // Sera activée après validation admin
+                status: 'DRAFT',
             },
             include: {
                 owner: {

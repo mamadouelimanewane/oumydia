@@ -47,6 +47,7 @@ export const authApi = {
         password: string;
         name: string;
         phone?: string;
+        role?: 'USER' | 'AGENT' | 'OWNER';
     }) => {
         const data = await fetchApi<{
             success: boolean;

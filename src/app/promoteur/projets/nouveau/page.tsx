@@ -41,7 +41,7 @@ function NouveauProjetWizardInner() {
         amenities: ['Parking', 'Sécurité 24h/24'] as string[],
         coverImage: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80',
         videoUrl: '',
-        administrativeDocs: ['Titre foncier', 'Permis de construire', 'Plans architecturaux'],
+        administrativeDocs: [] as string[],
         priceFrom: 35000000,
         surfaceRange: 'de 65 à 150 m²',
         publishNow: true,
@@ -82,7 +82,7 @@ function NouveauProjetWizardInner() {
         <div className={ui.pageStack}>
             {/* Stepper 6 étapes */}
             <div className={ui.card}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', gap: 8 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 105px), 1fr))', gap: 8 }}>
                     {STEPS.map((label, idx) => {
                         const done = idx < step;
                         const active = idx === step;
@@ -318,7 +318,7 @@ function NouveauProjetWizardInner() {
                             </div>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                                 {lots.map((lot, idx) => (
-                                    <div key={idx} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr 1fr auto', gap: 8, alignItems: 'center' }}>
+                                    <div key={idx} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 105px), 1fr))', gap: 8, alignItems: 'center' }}>
                                         <input
                                             className={ui.input}
                                             value={lot.plotNumber}
@@ -387,12 +387,19 @@ function NouveauProjetWizardInner() {
                             />
                         </div>
                         <div style={{ padding: 14, borderRadius: 12, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
-                            <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 8 }}>Dossier juridique obligatoire</div>
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                                {form.administrativeDocs.map((doc) => (
-                                    <span key={doc} className={`${ui.badge} ${ui.badgeGreen}`}>✓ {doc}</span>
+                            <fieldset style={{border:0}}>
+                                <legend>Documents disponibles (facultatif)</legend>
+                                {['Titre foncier', 'Permis de construire', 'Plans architecturaux'].map(doc => (
+                                    <label key={doc} className={ui.badge}>
+                                        <input type="checkbox" checked={form.administrativeDocs.includes(doc)} onChange={event => {
+                                            const checked = event.target.checked;
+                                            setForm(current => ({...current, administrativeDocs: checked
+                                                ? [...current.administrativeDocs, doc]
+                                                : current.administrativeDocs.filter(item => item !== doc)}));
+                                        }}/> {doc}
+                                    </label>
                                 ))}
-                            </div>
+                            </fieldset>
                         </div>
                     </div>
                 )}
@@ -432,7 +439,7 @@ function NouveauProjetWizardInner() {
                 )}
 
                 {/* Navigation assistant */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 24, paddingTop: 16, borderTop: '1px solid #e6ebf4' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between', marginTop: 24, paddingTop: 16, borderTop: '1px solid #e6ebf4' }}>
                     <button
                         type="button"
                         className={ui.btnOutline}
@@ -442,7 +449,7 @@ function NouveauProjetWizardInner() {
                         <ArrowLeft size={15} /> Précédent
                     </button>
 
-                    <div style={{ display: 'flex', gap: 10 }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                         {step < STEPS.length - 1 ? (
                             <button type="button" className={ui.btnViolet} onClick={() => setStep((s) => s + 1)}>
                                 Étape suivante <ArrowRight size={15} />

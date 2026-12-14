@@ -55,8 +55,8 @@ export default function PromoteurDashboardPage() {
     const kpis = [
         {
             label: 'Projets actifs',
+            href: '/promoteur/projets',
             value: activeProjects,
-            delta: '+1',
             bg: '#f5f3ff',
             iconBg: '#ede9fe',
             iconColor: '#6d28d9',
@@ -64,8 +64,8 @@ export default function PromoteurDashboardPage() {
         },
         {
             label: 'Biens publiés',
+            href: '/promoteur/biens',
             value: totalUnits,
-            delta: '+12',
             bg: '#eff6ff',
             iconBg: '#dbeafe',
             iconColor: '#2563eb',
@@ -73,6 +73,7 @@ export default function PromoteurDashboardPage() {
         },
         {
             label: 'Biens disponibles',
+            href: '/promoteur/biens',
             value: availableUnits,
             bg: '#ecfdf5',
             iconBg: '#d1fae5',
@@ -81,6 +82,7 @@ export default function PromoteurDashboardPage() {
         },
         {
             label: 'Réservations',
+            href: '/promoteur/reservations',
             value: reservationsBadgeCount,
             bg: '#fffbeb',
             iconBg: '#fef3c7',
@@ -89,6 +91,7 @@ export default function PromoteurDashboardPage() {
         },
         {
             label: 'Ventes réalisées',
+            href: '/promoteur/rapports',
             value: soldUnits,
             bg: '#f5f3ff',
             iconBg: '#e9d5ff',
@@ -97,8 +100,8 @@ export default function PromoteurDashboardPage() {
         },
         {
             label: 'Prospects',
+            href: '/promoteur/prospects',
             value: prospects.length,
-            delta: '+9',
             bg: '#f0f9ff',
             iconBg: '#e0f2fe',
             iconColor: '#0284c7',
@@ -106,15 +109,21 @@ export default function PromoteurDashboardPage() {
         },
     ];
 
-    const salesCurvePoints = [
-        { month: 'Jan', val: 10 },
-        { month: 'Fév', val: 15 },
-        { month: 'Mar', val: 20 },
-        { month: 'Avr', val: 22 },
-        { month: 'Mai', val: 26 },
-        { month: 'Juin', val: 32 },
-    ];
-
+    const sales = reservations.filter(item => item.operationType === 'SALE' && item.status === 'COMPLETED');
+    const now = new Date();
+    const salesCurvePoints = Array.from({ length: 6 }, (_, index) => {
+        const from = new Date(now.getFullYear(), now.getMonth() + index - 5, 1);
+        const until = new Date(from.getFullYear(), from.getMonth() + 1, 1);
+        return { month: from.toLocaleDateString('fr-FR', { month: 'short' }), val: sales.filter(item => {
+            const date = item.decidedAt ? new Date(item.decidedAt) : null;
+            return date && date >= from && date < until;
+        }).length };
+    });
+    const maxSales = Math.max(1, ...salesCurvePoints.map(point => point.val));
+    const pointY = (value: number) => 112 - value / maxSales * 87;
+    const salesPath = salesCurvePoints.map((point, index) =>
+        (index ? 'L ' : 'M ') + (40 + index * 52) + ' ' + pointY(point.val)).join(' ');
+    const salesTotal = sales.reduce((total, item) => total + item.amount, 0);
     return (
         <div className={ui.pageStack}>
             {/* Bandeau bienvenue */}
@@ -124,20 +133,48 @@ export default function PromoteurDashboardPage() {
                         Bienvenue, <span>{profile.representativeName}</span>
                     </h2>
                     <p className={ui.welcomeSub}>
-                        Suivez la performance de vos projets immobiliers sur NOUR IMMO.
+                        Gérer vos projets et vos travaux.
                     </p>
                 </div>
                 <img
                     src={projects[0]?.coverImage || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=900'}
-                    alt="Aperçu résidence NOUR IMMO"
+                    alt=""
                     className={ui.welcomeImg}
                 />
             </section>
 
+                {/* Actions rapides */}
+                <div className={ui.card}>
+                    <div className={ui.cardHeader}>
+                        <h3 className={ui.cardTitle}>Actions rapides</h3>
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                        <Link href="/promoteur/projets/nouveau" className={ui.btnViolet} style={{ padding: '14px 10px' }}>
+                            <Plus size={16} /> Créer un projet
+                        </Link>
+                        <Link
+                            href="/promoteur/biens?new=1"
+                            className={ui.btnSoftViolet}
+                            style={{ padding: '14px 10px', background: '#eff6ff', borderColor: '#bfdbfe', color: '#1d4ed8' }}
+                        >
+                            <Home size={16} /> Ajouter un bien
+                        </Link>
+                        <Link
+                            href="/promoteur/chantiers"
+                            className={ui.btnSoftViolet}
+                            style={{ padding: '14px 10px', background: '#fffbeb', borderColor: '#fde68a', color: '#b45309' }}
+                        >
+                            <HardHat size={16} /> Mettre à jour les travaux
+                        </Link>
+                        <Link href="/promoteur/reservations" className={ui.btnSoftViolet} style={{ padding: '14px 10px' }}>
+                            <CalendarCheck2 size={16} /> Gérer les réservations
+                        </Link>
+                    </div>
+                </div>
             {/* 6 KPIs */}
             <section className={ui.kpiGrid6} aria-label="Indicateurs clés">
-                {kpis.map(({ label, value, delta, bg, iconBg, iconColor, icon: Icon }) => (
-                    <div key={label} className={ui.kpiCard} style={{ background: bg }}>
+                {kpis.map(({ label, value, href, bg, iconBg, iconColor, icon: Icon }) => (
+                    <Link href={href} key={label} className={ui.kpiCard} style={{ background: bg }}>
                         <div className={ui.kpiIcon} style={{ background: iconBg, color: iconColor }}>
                             <Icon size={21} />
                         </div>
@@ -145,10 +182,9 @@ export default function PromoteurDashboardPage() {
                             <div className={ui.kpiLabel}>{label}</div>
                             <div className={ui.kpiValueRow}>
                                 <span className={ui.kpiValue}>{value}</span>
-                                {delta && <span className={ui.kpiDelta}>{delta}</span>}
                             </div>
                         </div>
-                    </div>
+                    </Link>
                 ))}
             </section>
 
@@ -157,7 +193,7 @@ export default function PromoteurDashboardPage() {
                 {/* Donut Taux de commercialisation */}
                 <div className={ui.card}>
                     <div className={ui.cardHeader}>
-                        <h3 className={ui.cardTitle}>Taux de commercialisation</h3>
+                        <h3 className={ui.cardTitle}>Taux de commercialisation</h3><span>Ventes finalisées · {formatFCFA(salesTotal)}</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
                         <div style={{ position: 'relative', width: 132, height: 132, flexShrink: 0 }}>
@@ -242,11 +278,11 @@ export default function PromoteurDashboardPage() {
                             <line key={y} x1="32" y1={y} x2="305" y2={y} stroke="#eef2f7" strokeWidth="1" />
                         ))}
                         <path
-                            d="M 40 90 L 92 75 L 144 62 L 196 54 L 248 44 L 300 26 L 300 112 L 40 112 Z"
+                            d={salesPath + " L 300 112 L 40 112 Z"}
                             fill="url(#nourArea)"
                         />
                         <path
-                            d="M 40 90 L 92 75 L 144 62 L 196 54 L 248 44 L 300 26"
+                            d={salesPath}
                             fill="none"
                             stroke="#6d28d9"
                             strokeWidth="3"
@@ -254,7 +290,7 @@ export default function PromoteurDashboardPage() {
                         />
                         {salesCurvePoints.map((pt, i) => {
                             const x = 40 + i * 52;
-                            const y = 112 - pt.val * 2.65;
+                            const y = pointY(pt.val);
                             return (
                                 <g key={pt.month}>
                                     <circle cx={x} cy={y} r="4.5" fill="#6d28d9" stroke="#ffffff" strokeWidth="2" />
@@ -267,34 +303,6 @@ export default function PromoteurDashboardPage() {
                     </svg>
                 </div>
 
-                {/* Actions rapides */}
-                <div className={ui.card}>
-                    <div className={ui.cardHeader}>
-                        <h3 className={ui.cardTitle}>Actions rapides</h3>
-                    </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                        <Link href="/promoteur/projets/nouveau" className={ui.btnViolet} style={{ padding: '14px 10px' }}>
-                            <Plus size={16} /> Créer un projet
-                        </Link>
-                        <Link
-                            href="/promoteur/biens?new=1"
-                            className={ui.btnSoftViolet}
-                            style={{ padding: '14px 10px', background: '#eff6ff', borderColor: '#bfdbfe', color: '#1d4ed8' }}
-                        >
-                            <Home size={16} /> Ajouter un bien
-                        </Link>
-                        <Link
-                            href="/promoteur/chantiers"
-                            className={ui.btnSoftViolet}
-                            style={{ padding: '14px 10px', background: '#fffbeb', borderColor: '#fde68a', color: '#b45309' }}
-                        >
-                            <HardHat size={16} /> Mettre à jour les travaux
-                        </Link>
-                        <Link href="/promoteur/reservations" className={ui.btnSoftViolet} style={{ padding: '14px 10px' }}>
-                            <CalendarCheck2 size={16} /> Gérer les réservations
-                        </Link>
-                    </div>
-                </div>
             </section>
 
             {/* Mes projets récents + Dernières demandes de réservation */}

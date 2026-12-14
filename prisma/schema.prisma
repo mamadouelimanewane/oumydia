@@ -422,6 +422,8 @@ model DeveloperProject {
   prospects          Prospect[]
   promoteurReservations PromoteurReservation[]
   
+  repairRequests ProjectRepairRequest[]
+
   @@map("developer_projects")
 }
 
@@ -1052,3 +1054,24 @@ enum ProspectStatus {
 }
 
 
+
+enum RepairRequestStatus {
+  OPEN
+  IN_PROGRESS
+  COMPLETED
+}
+
+model ProjectRepairRequest {
+  id            String              @id @default(cuid())
+  projectId     String
+  title         String
+  notes         String?
+  estimatedCost Int
+  actualCost    Int?
+  status        RepairRequestStatus @default(OPEN)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  project       DeveloperProject    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  @@index([projectId, status])
+  @@map("project_repair_requests")
+}

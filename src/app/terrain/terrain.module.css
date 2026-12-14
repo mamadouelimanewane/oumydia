@@ -1,0 +1,51 @@
+.banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-image: linear-gradient(90deg, #082542 8%, #082542ed 31%, #08254248 68%, transparent), linear-gradient(0deg, #082542cf, transparent 44%), var(--photo);
+}
+.accent { color: var(--accent); }
+.plot {
+    position: absolute;
+    z-index: -1;
+    right: 3%;
+    bottom: 21%;
+    width: 44%;
+    height: 28%;
+}
+.plot::before, .plot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(4% 42%, 56% 4%, 99% 35%, 48% 95%);
+}
+.plot::before { background: #fff9e8; clip-path: polygon(evenodd, 4% 42%, 56% 4%, 99% 35%, 48% 95%, 4% 42%, 8% 42%, 48% 90%, 95% 36%, 56% 9%, 8% 42%); }
+.plot::after {
+    inset: 3px 6px;
+    background: #e9b84249;
+
+}
+.pin {
+    position: absolute;
+    top: 14%;
+    left: 48%;
+    width: clamp(23px, 4.4vw, 46px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -70%) rotate(-45deg);
+    border-radius: 50% 50% 50% 0;
+    background: var(--accent);
+    box-shadow: 0 3px 10px #10243a55;
+}
+.pin::after {
+    content: '';
+    position: absolute;
+    inset: 31%;
+    border-radius: 50%;
+    background: #755723;
+}
+@media (max-width: 600px) {
+    .banner { background-position: center, center, 68% 57%; }
+    .banner h1 { max-width: 12ch; }
+    .banner p { max-width: 31ch; }
+    .plot { right: -1%; width: 48%; bottom: 25%; }
+}

@@ -15,13 +15,22 @@ const FlyoverMap = dynamic(() => import('@/components/map/FlyoverMap'), { ssr: f
 
 export const revalidate = 0;
 
+function isStaticExampleId(id: string) {
+    return /^\d+$/.test(id);
+}
+
 async function loadListing(id: string) {
-    if (/^[a-f\d]{24}$/i.test(id)) {
-        const listing = await prisma.property.findFirst({
-            where: { id, status: 'ACTIVE' },
-            include: { owner: { select: { name: true, phone: true, avatar: true } } },
-        });
-        return listing ? { ...listing, demo: false } : null;
+    if (!isStaticExampleId(id)) {
+        try {
+            const listing = await prisma.property.findFirst({
+                where: { id, status: 'ACTIVE' },
+                include: { owner: { select: { name: true, phone: true, avatar: true } } },
+            });
+            if (listing) return { ...listing, demo: false };
+        } catch (error) {
+            console.error('Listing lookup failed', error);
+        }
+        return null;
     }
     const example = [...properties, ...rentalProperties].find(item => item.id === id);
     if (!example) return null;

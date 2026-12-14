@@ -7,8 +7,8 @@ import Link from 'next/link';
 
 export default function RegisterPage() {
     const { register } = useAuth();
-    const [name, setName] = useState('Mamadou Dia');
-    const [email, setEmail] = useState('mamadoueliman.dia@gmail.com');
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [role, setRole] = useState('OWNER');
     const [error, setError] = useState('');
@@ -83,7 +83,8 @@ export default function RegisterPage() {
                         <input
                             type="password"
                             required
-                            placeholder="Minimum 6 caractères"
+                            minLength={8}
+                            placeholder="Minimum 8 caractères"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             style={{ width: '100%', padding: '12px', border: '1px solid #ddd', borderRadius: '8px', outline: 'none', fontSize: '16px' }}

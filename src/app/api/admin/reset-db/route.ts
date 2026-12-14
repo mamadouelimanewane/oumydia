@@ -18,17 +18,10 @@ export async function POST(request: NextRequest) {
         });
 
         if (!adminUser) {
-            // Créer un admin par défaut si n'existe pas
-            adminUser = await prisma.user.create({
-                data: {
-                    email: 'admin@diwaan.sn',
-                    password: '$2b$10$dummy', // Hash dummy
-                    name: 'Admin Noor Immo',
-                    role: 'ADMIN',
-                    phone: '+221 77 000 00 00'
-                }
-            });
-            console.log('✅ Utilisateur admin créé');
+            return NextResponse.json(
+                { success: false, error: 'Aucun administrateur en base. Réinitialisation annulée.' },
+                { status: 409 }
+            );
         }
 
         // Étape 2 : Supprimer TOUTES les anciennes propriétés

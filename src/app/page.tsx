@@ -10,7 +10,7 @@ const paths = [
     { label: 'Louer', href: '/search?filter=rent', icon: Key },
     { label: 'Investir', href: '/diaspora', icon: Coins },
     { label: 'Construire', href: '/pros/builders', icon: Construction },
-    { label: 'Terrain', href: '/search?type=LAND', icon: Trees },
+    { label: 'Terrain', href: '/terrain', icon: Trees },
     { label: 'Guides', href: '/guides', icon: BookOpen },
     { label: 'Assistant IA', href: '/legal-assistant', icon: Bot },
     { label: 'Agents', href: '/agents', icon: Users },
@@ -29,6 +29,7 @@ export default function HomePage() {
                         <input name="q" type="search" aria-label="Rechercher un bien, un quartier, une ville" placeholder="Un bien, un quartier, une ville…" />
                         <button type="submit" aria-label="Rechercher"><SlidersHorizontal size={23} aria-hidden="true" /></button>
                     </form>
+                    <a className={styles.investAnchor} href="#investissez">Investissez au Sénégal ↓</a>
                 </div>
             </section>
             <div className={styles.shell}>

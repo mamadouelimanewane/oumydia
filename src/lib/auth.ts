@@ -13,6 +13,8 @@ export async function verifyPassword(
     return bcrypt.compare(password, hashedPassword);
 }
 
+const publicRoles = ['USER', 'AGENT', 'OWNER'] as const;
+
 export async function createUser(data: {
     email: string;
     password: string;
@@ -21,12 +23,17 @@ export async function createUser(data: {
     role?: string;
 }) {
     const hashedPassword = await hashPassword(data.password);
+    const role = publicRoles.includes(data.role as typeof publicRoles[number])
+        ? (data.role as typeof publicRoles[number])
+        : 'USER';
 
     const user = await prisma.user.create({
         data: {
-            ...data,
+            email: data.email,
+            name: data.name,
+            phone: data.phone,
             password: hashedPassword,
-            role: (data.role as any) || 'USER',
+            role,
         },
         select: {
             id: true,

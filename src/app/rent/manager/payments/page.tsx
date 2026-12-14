@@ -273,20 +273,20 @@ export default function PaymentsPage() {
         <div style={{ padding: '32px 24px', minHeight: '100vh', background: 'var(--muted)', fontFamily: 'Inter, system-ui, sans-serif' }}>
 
             {/* Page header */}
-            <div style={{ marginBottom: '32px' }}>
-                <h1 style={{ fontSize: '28px', fontWeight: '700', color: '#0F172A', margin: 0 }}>
+            <div className='workspace-banner'>
+                <h1 style={{ fontSize: '28px', fontWeight: '700', color: 'inherit', margin: 0 }}>
                     Gestion des Paiements
                 </h1>
-                <p style={{ color: '#64748B', marginTop: '6px', fontSize: '14px' }}>
+                <p>
                     Suivi et gestion de tous les paiements
                 </p>
             </div>
 
             {/* Stats bar */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '16px', marginBottom: '28px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 155px), 1fr))', gap: '16px', marginBottom: '28px' }}>
                 <div style={{ background: 'white', borderRadius: '12px', padding: '20px', boxShadow: '0 1px 3px rgba(0,0,0,0.07)', borderLeft: '4px solid #3B82F6' }}>
                     <p style={{ fontSize: '12px', color: '#64748B', margin: '0 0 6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total paiements</p>
-                    <p style={{ fontSize: '28px', fontWeight: '700', color: '#0F172A', margin: 0 }}>{stats.total}</p>
+                    <p style={{ fontSize: '28px', fontWeight: '700', color: 'inherit', margin: 0 }}>{stats.total}</p>
                 </div>
                 <div style={{ background: 'white', borderRadius: '12px', padding: '20px', boxShadow: '0 1px 3px rgba(0,0,0,0.07)', borderLeft: '4px solid #F59E0B' }}>
                     <p style={{ fontSize: '12px', color: '#64748B', margin: '0 0 6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>En attente</p>

@@ -32,6 +32,7 @@ const NAV_ITEMS = [
     { href: '/promoteur/reservations', label: 'Réservations', icon: CalendarCheck2 },
     { href: '/promoteur/prospects', label: 'Clients et prospects', icon: Users },
     { href: '/promoteur/chantiers', label: 'Suivi des constructions', icon: HardHat },
+    { href: '/promoteur/reparations', label: 'Coût des réparations', icon: FileSpreadsheet },
     { href: '/promoteur/commercialisation', label: 'Commercialisation', icon: TrendingUp },
     { href: '/promoteur/documents', label: 'Médias et documents', icon: FolderOpen },
     { href: '/promoteur/equipe', label: 'Équipe commerciale', icon: UserCheck },

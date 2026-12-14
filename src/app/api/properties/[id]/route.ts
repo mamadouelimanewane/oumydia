@@ -3,6 +3,13 @@ export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
 import { verifyToken } from '@/lib/jwt';
 
+const publicOwnerSelect = {
+    id: true,
+    name: true,
+    phone: true,
+    avatar: true,
+} as const;
+
 // GET /api/properties/[id] - Obtenir une propriété
 export async function GET(
     request: NextRequest,
@@ -12,16 +19,7 @@ export async function GET(
         const property = await prisma.property.findUnique({
             where: { id: params.id },
             include: {
-                owner: {
-                    select: {
-                        id: true,
-                        name: true,
-                        email: true,
-                        phone: true,
-                        avatar: true,
-                        role: true,
-                    },
-                },
+                owner: { select: publicOwnerSelect },
             },
         });
 
