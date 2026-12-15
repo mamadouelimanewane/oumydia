@@ -70,7 +70,7 @@ export default function GuidesPage() {
         <div className={styles.page}>
             <header
                 className={styles.banner}
-                style={{ '--photo': 'url(/images/hero-dakar.png)' } as CSSProperties}
+                style={{ '--photo': 'url(/images/guide-achat-villa.jpg)' } as CSSProperties}
             >
                 <div className={`${styles.wrap} ${styles.bannerGrid}`}>
                     <div className={styles.heroCopy}>
@@ -141,8 +141,8 @@ export default function GuidesPage() {
                                 type="search"
                                 value={query}
                                 onChange={(e) => setQuery(e.target.value)}
-                                aria-label="Rechercher un guide, un thème ou une procédure"
-                                placeholder="Rechercher un guide, thème ou procédure..."
+                                aria-label="Rechercher un guide, une procédure"
+                                placeholder="Rechercher un guide, une procédure..."
                                 className={styles.searchInput}
                             />
                             {query && (

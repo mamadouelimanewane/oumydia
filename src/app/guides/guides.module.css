@@ -311,13 +311,13 @@
     position: relative;
     z-index: 10;
     margin-top: -22px;
-    padding: 11px 12px;
-    border-radius: 20px;
+    padding: 6px 7px 6px 14px;
+    border-radius: 18px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    box-shadow: 0 12px 28px rgba(7, 30, 56, 0.11);
+    box-shadow: 0 10px 26px rgba(7, 30, 56, 0.12);
     display: grid;
-    gap: 10px;
+    gap: 8px;
 }
 
 .searchRow {
@@ -332,16 +332,13 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    padding: 9px 12px;
-    border-radius: 14px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
 }
 
 .inputWrap:focus-within {
-    background: #ffffff;
-    border-color: #0f2a4a;
+    background: transparent;
 }
 
 .searchIcon {
@@ -355,7 +352,7 @@
     border: 0;
     background: transparent;
     color: #0f172a;
-    font-size: clamp(0.77rem, 3.15vw, 0.94rem);
+    font-size: clamp(0.8rem, 3.3vw, 0.94rem);
     font-weight: 500;
     outline: none;
 }
@@ -380,10 +377,10 @@
 .filterToggle {
     display: inline-grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     flex: none;
-    border-radius: 14px;
+    border-radius: 12px;
     border: 1px solid #eab308;
     background: #f4c44e;
     color: #071e38;
@@ -532,48 +529,42 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    gap: 4px;
-    padding: 4px 2px;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    text-align: center;
-    color: #1e293b;
-}
-
-.themeIconBox {
-    width: 100%;
-    max-width: 64px;
-    aspect-ratio: 1.18 / 1;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 4px;
+    min-height: 70px;
     border-radius: 14px;
     border: 1.5px solid #e2e8f0;
     background: #ffffff;
     box-shadow: 0 3px 10px rgba(7, 30, 56, 0.05);
-    display: grid;
-    place-items: center;
+    cursor: pointer;
+    text-align: center;
     color: #0f2a4a;
     transition: all 0.16s ease;
 }
 
+.themeIconBox {
+    display: grid;
+    place-items: center;
+    color: #0f2a4a;
+    flex: none;
+}
+
 @media (min-width: 680px) {
     .themeBtn {
-        gap: 6px;
-        padding: 8px 4px;
-    }
-    .themeIconBox {
-        max-width: 78px;
-        aspect-ratio: 1.15 / 1;
+        gap: 7px;
+        padding: 14px 8px;
+        min-height: 88px;
         border-radius: 16px;
     }
 }
 
-.themeBtn:hover .themeIconBox {
+.themeBtn:hover {
     border-color: #d4a23a;
     transform: translateY(-2px);
 }
 
-.themeBtn[aria-pressed='true'] .themeIconBox {
+.themeBtn[aria-pressed='true'] {
     background: #fef3c7;
     border-color: #e9b842;
     color: #071e38;
@@ -581,9 +572,9 @@
 }
 
 .themeLabel {
-    font-size: clamp(0.66rem, 2.35vw, 0.8rem);
+    font-size: clamp(0.64rem, 2.3vw, 0.78rem);
     font-weight: 700;
-    line-height: 1.22;
+    line-height: 1.18;
     color: #1e293b;
     overflow-wrap: break-word;
 }
@@ -635,7 +626,9 @@
     overflow: hidden;
     box-shadow: 0 6px 18px rgba(7, 30, 56, 0.06);
     display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 11px;
+    padding: 10px;
     transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
@@ -648,22 +641,25 @@
 .mediaBox {
     position: relative;
     background: #0b2545;
-    min-height: 126px;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 98px;
 }
 
 .mediaBox img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
 }
 
 .cardBody {
-    padding: 12px 13px;
+    padding: 2px 2px 2px 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
 }
 
@@ -762,9 +758,12 @@
     .guideCard {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: 175px minmax(0, 1fr);
+        gap: 0;
+        padding: 0;
     }
     .mediaBox {
         min-height: 175px;
+        border-radius: 0;
     }
     .cardBody {
         padding: 16px;

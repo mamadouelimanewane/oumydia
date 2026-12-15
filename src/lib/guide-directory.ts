@@ -30,7 +30,7 @@ export const guides: GuideItem[] = [
         category: 0,
         title: 'Comment acheter un bien immobilier au Sénégal ?',
         description: 'Étapes clés, vérifications notariales, coûts globaux et conseils pratiques pour sécuriser votre acquisition.',
-        image: '/images/hero-dakar.png',
+        image: '/images/guide-achat-villa.jpg',
         readTime: '15 min',
         minutes: 15,
         legalRef: 'Code Civil & Notariat',
