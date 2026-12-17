@@ -30,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       signed_release: ${{ steps.version.outputs.version != '' }}
+      version_tag: ${{ steps.version.outputs.tag }}
 
     steps:
     - name: Checkout code
@@ -52,6 +53,7 @@ jobs:
           exit 1
         fi
         echo "version=${VERSION_TAG#v}" >> "$GITHUB_OUTPUT"
+        echo "tag=$VERSION_TAG" >> "$GITHUB_OUTPUT"
         echo "code=$code" >> "$GITHUB_OUTPUT"
 
     - name: Setup Node.js
@@ -170,16 +172,39 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
         NOOR_RELEASE_TAG: ${{ inputs.release_tag }}
-        NOOR_UPGRADE_FROM_TAG: ${{ inputs.upgrade_from_tag }}
       run: |
         mkdir -p "$RUNNER_TEMP/noor-apk"
         gh release download --repo "$GITHUB_REPOSITORY" --pattern 'Noor-Immo-*.apk' --output "$RUNNER_TEMP/noor-apk/app-release.apk" -- "$NOOR_RELEASE_TAG"
         sha256sum "$RUNNER_TEMP/noor-apk/app-release.apk"
-        if [[ -n "$NOOR_UPGRADE_FROM_TAG" ]]; then
-          test "$NOOR_UPGRADE_FROM_TAG" != "$NOOR_RELEASE_TAG"
-          gh release download --repo "$GITHUB_REPOSITORY" --pattern 'Noor-Immo-*.apk' --output "$RUNNER_TEMP/noor-apk/app-previous.apk" -- "$NOOR_UPGRADE_FROM_TAG"
-          sha256sum "$RUNNER_TEMP/noor-apk/app-previous.apk"
+    - name: Download previous published APK for the upgrade test
+      id: previous
+      if: needs.build.outputs.signed_release == 'true' || inputs.upgrade_from_tag != ''
+      env:
+        GH_TOKEN: ${{ github.token }}
+        NOOR_RELEASE_TAG: ${{ needs.build.outputs.version_tag || inputs.release_tag }}
+        NOOR_UPGRADE_FROM_TAG: ${{ inputs.upgrade_from_tag }}
+      shell: bash
+      run: |
+        test -n "$NOOR_RELEASE_TAG"
+        previous_tag="$NOOR_UPGRADE_FROM_TAG"
+        if [[ -z "$previous_tag" ]]; then
+          previous_tag=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq -r --arg current "$NOOR_RELEASE_TAG" '
+              def version: ltrimstr("v") | split(".") | map(tonumber);
+              ($current | version) as $target |
+              [.[][] | select(.draft == false and .prerelease == false) |
+                .tag_name | select(test("^v[0-9]+[.][0-9]+[.][0-9]+$")) |
+                {tag: ., number: version} | select(.number < $target)] |
+              max_by(.number) | .tag // empty')
         fi
+        if [[ -z "$previous_tag" || "$previous_tag" == "$NOOR_RELEASE_TAG" ]]; then
+          echo "::error::No previous published version for $NOOR_RELEASE_TAG"
+          exit 1
+        fi
+        echo "Testing upgrade from $previous_tag to $NOOR_RELEASE_TAG"
+        gh release download --repo "$GITHUB_REPOSITORY" --pattern 'Noor-Immo-*.apk' --output "$RUNNER_TEMP/noor-apk/app-previous.apk" -- "$previous_tag"
+        sha256sum "$RUNNER_TEMP/noor-apk/app-previous.apk"
+        echo "tag=$previous_tag" >> "$GITHUB_OUTPUT"
     - name: Prepare Android emulator
       run: |
         echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -194,8 +219,8 @@ jobs:
         npm install --prefix "$RUNNER_TEMP/noor-smoke" --no-save --no-package-lock playwright-core@1.66.1
     - name: Test four assistants in the Android WebView
       env:
-        NOOR_RELEASE_TAG: ${{ inputs.release_tag }}
-        NOOR_UPGRADE_FROM_TAG: ${{ inputs.upgrade_from_tag }}
+        NOOR_RELEASE_TAG: ${{ needs.build.outputs.version_tag || inputs.release_tag }}
+        NOOR_UPGRADE_FROM_TAG: ${{ steps.previous.outputs.tag }}
       run: |
         export PATH="$ANDROID_HOME/platform-tools:$PATH"
         adb version
@@ -249,6 +274,6 @@ jobs:
         mv "$RUNNER_TEMP/noor-apk/app-release.apk" "$apk"
         url=$(gh release create "$VERSION_TAG" "$apk" --repo "$GITHUB_REPOSITORY" --verify-tag \
           --title "Noor Immo ${VERSION_TAG#v}" \
-          --notes "APK Android signé. Les quatre assistants ont été testés dans cet APK sur un émulateur Android avant publication.")
+          --notes "APK Android signé. La mise à jour depuis la version précédente et les quatre assistants ont été testés sur un émulateur Android avant publication.")
         printf '%s\n' "$url"
         printf '[Télécharger l’APK signé](%s)\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$VERSION_TAG/${apk##*/}" >> "$GITHUB_STEP_SUMMARY"
