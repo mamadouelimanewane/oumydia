@@ -12,7 +12,7 @@ const paths = [
     { label: 'Construire', href: '/pros/builders', icon: Construction },
     { label: 'Terrain', href: '/terrain', icon: Trees },
     { label: 'Guides', href: '/guides', icon: BookOpen },
-    { label: 'Assistant IA', href: '/legal-assistant', icon: Bot },
+    { label: 'Assistant IA', href: '/assistants', icon: Bot },
     { label: 'Agents', href: '/agents', icon: Users },
 ];
 

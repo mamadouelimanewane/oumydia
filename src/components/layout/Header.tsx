@@ -113,7 +113,7 @@ export default function Header() {
                                 </details>
 
                                 <div className={styles.navItem}>
-                                    <Link href="/legal-assistant" className={styles.navLink}>Assistant IA</Link>
+                                    <Link href="/assistants" className={styles.navLink}>Assistant IA</Link>
                                 </div>
 
                                 <details className={styles.navItem}>

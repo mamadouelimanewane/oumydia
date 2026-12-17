@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 import { prisma } from '@/lib/prisma';
+import { assistants, isAssistantId } from '@/lib/immo-assistants';
 
 // Initialize OpenAI SDK configured for DeepSeek
 const openai = process.env.DEEPSEEK_API_KEY
@@ -53,11 +54,24 @@ If you need to call a tool, you MUST reply ONLY with a valid JSON format for the
 
 export async function POST(req: NextRequest) {
     try {
-        const { messages } = await req.json();
+        const body = await req.json().catch(() => null);
+        const messages = body?.messages;
+        const agentId: unknown = body?.agent;
+        if ((agentId !== undefined && !isAssistantId(agentId)) || !Array.isArray(messages) ||
+            messages.length === 0 || messages.length > 30 || !messages.every(message =>
+                (message?.role === 'user' || message?.role === 'assistant') &&
+                typeof message.content === 'string' && message.content.length <= 12000) ||
+            messages[messages.length - 1].role !== 'user') {
+            return NextResponse.json({ error: 'Conversation ou assistant invalide.' }, { status: 400 });
+        }
+        const assistant = isAssistantId(agentId) ? assistants[agentId] : null;
+        const safeMessages = messages.map(({ role, content }) => ({role, content}));
 
         if (!openai) {
             // Simulated AI logic if no API key is present
-            return simulatedResponse(messages);
+            return assistant
+                ? NextResponse.json({ message: 'Le service IA est indisponible. Utilisez la ressource proposée ci-dessous pour avancer.' })
+                : simulatedResponse(safeMessages);
         }
 
         // Generic tag matching patterns for cleaning DSML
@@ -65,8 +79,11 @@ export async function POST(req: NextRequest) {
         const singleTagStrip = /<[^>]*?(?:DSML|function_calls|invoke|parameter)[^>]*?>/gi;
 
         let currentMessages: any[] = [
-            { role: "system", content: SYSTEM_PROMPT },
-            ...messages
+            { role: "system", content: assistant
+                ? "Tu es l’assistant " + assistant.name + " de Noor Immo au Sénégal. " + assistant.prompt +
+                  " Réponds dans la langue de la demande. Distingue les faits, les hypothèses et les points à vérifier. Ne demande jamais des identifiants, pièces personnelles ou données bancaires."
+                : SYSTEM_PROMPT },
+            ...safeMessages
         ];
 
         let uiData = null;
