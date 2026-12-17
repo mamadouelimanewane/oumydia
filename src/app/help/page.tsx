@@ -84,47 +84,47 @@ export default function HelpPage() {
                     <div style={{ overflowX: 'auto', display: 'flex', gap: '20px', paddingBottom: '20px' }}>
                         {/* Article 1 */}
                         <div style={{ minWidth: '300px', border: '1px solid #eee', padding: '24px', borderRadius: '8px' }}>
-                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Comment créer un compte professionnel immobilier sur Zillow Group ?</h3>
-                            <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Pour créer un compte immobilier professionnel sur Zillow, rendez-vous sur leur site web, inscrivez-vous avec votre adresse e-mail et votre mot de passe, sélectionnez le type de compte professionnel...</p>
-                            <Link href="#" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
+                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Comment créer un compte Noor Immo ?</h3>
+                            <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Ouvrez le formulaire et renseignez les informations demandées.</p>
+                            <Link href="/register" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
                         </div>
 
                         {/* Article 2 */}
                         <div style={{ minWidth: '300px', border: '1px solid #eee', padding: '24px', borderRadius: '8px' }}>
                             <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Comment réinitialiser mon mot de passe ?</h3>
-                            <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Si vous avez oublié votre mot de passe, demandez une réinitialisation pour recevoir un courriel contenant un lien vous permettant d'en créer un nouveau.</p>
-                            <Link href="#" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
+                            <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Si vous avez oublié votre mot de passe, contactez le support Noor Immo.</p>
+                            <Link href="/contact" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
                         </div>
 
                         {/* Article 3 */}
                         <div style={{ minWidth: '300px', border: '1px solid #eee', padding: '24px', borderRadius: '8px' }}>
                             <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Mon annonce n'apparaît pas / J'ai un problème avec une annonce</h3>
-                            <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Zillow affiche les annonces provenant de sources telles que le MLS et les courtiers. Les utilisateurs doivent activer les annonces à la source.</p>
-                            <Link href="#" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
+                            <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Vérifiez le statut de votre annonce dans votre espace, puis contactez le support si nécessaire.</p>
+                            <Link href="/contact" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
                         </div>
 
                         {/* Article 4 */}
                         <div style={{ minWidth: '300px', border: '1px solid #eee', padding: '24px', borderRadius: '8px' }}>
-                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Que signifie travailler avec un agent sur Zillow ?</h3>
-                            <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Collaborer avec un agent Zillow vous apporte un soutien tout au long de votre recherche immobilière. Vous pouvez poser des questions...</p>
-                            <Link href="#" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
+                            <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Que signifie travailler avec un agent sur Noor Immo ?</h3>
+                            <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Consultez les profils et les spécialités pour trouver un agent adapté à votre projet.</p>
+                            <Link href="/agents" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
                         </div>
 
                         {/* Article 5 */}
                         <div style={{ minWidth: '300px', border: '1px solid #eee', padding: '24px', borderRadius: '8px' }}>
                             <h3 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--primary)' }}>Où se trouve mon annonce de vente entre particuliers ?</h3>
-                            <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Toutes les annonces de vente entre particuliers sur Zillow font l'objet d'un processus de vérification...</p>
-                            <Link href="#" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
+                            <p style={{ fontSize: '14px', color: '#444', lineHeight: '1.5', marginBottom: '16px' }}>Retrouvez les étapes de préparation dans le guide du vendeur.</p>
+                            <Link href="/guides/vendeur" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '14px', textDecoration: 'none' }}>Aller à l'article →</Link>
                         </div>
                     </div>
                     <div style={{ marginTop: '20px', textAlign: 'center' }}>
-                        <Link href="#" style={{ display: 'inline-block', padding: '10px 24px', border: '1px solid #006AFF', borderRadius: '4px', color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold' }}>Parcourir tous les sujets</Link>
+                        <Link href="/guides" style={{ display: 'inline-block', padding: '10px 24px', border: '1px solid #006AFF', borderRadius: '4px', color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold' }}>Parcourir tous les sujets</Link>
                     </div>
                 </div>
 
                 {/* Contact Section */}
-                <div style={{ display: 'flex', alignItems: 'center', background: '#fff', border: '1px solid #eee', borderRadius: '8px', padding: '40px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-                    <div style={{ flex: '0 0 300px', height: '200px', position: 'relative', marginRight: '40px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', background: '#fff', border: '1px solid #eee', borderRadius: '8px', padding: '40px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
+                    <div style={{ flex: '0 1 300px', height: '200px', position: 'relative', marginRight: 0 }}>
                         <Image src="/images/help/support_team.png" alt="Équipe de soutien" fill style={{ objectFit: 'contain' }} />
                     </div>
                     <div>

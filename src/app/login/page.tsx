@@ -106,7 +106,7 @@ export default function LoginPage() {
                 </form>
 
                 <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '14px', color: '#666' }}>
-                    <p style={{ marginBottom: '8px' }}>Mot de passe oublié ? <a href="#" style={{ color: 'var(--primary)', textDecoration: 'none' }}>Réinitialiser</a></p>
+                    <p style={{ marginBottom: '8px' }}>Mot de passe oublié ? <a href="/contact" style={{ color: 'var(--primary)', textDecoration: 'none' }}>Contacter le support</a></p>
                     <p>Pas encore de compte ? <Link href="/register" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 'bold' }}>S'inscrire</Link></p>
                 </div>
             </div>

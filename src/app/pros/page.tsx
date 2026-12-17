@@ -22,7 +22,7 @@ export default function ProsPage() {
                     <p style={{ color: '#666', marginBottom: 16 }}>
                         Générez plus de leads qualifiés et gérez votre pipeline de vente avec notre CRM intégré.
                     </p>
-                    <Link href="#" style={{ color: 'var(--primary)', fontWeight: 600 }}>Solutions Agents &rarr;</Link>
+                    <Link href="/pros/solutions" style={{ color: 'var(--primary)', fontWeight: 600 }}>Solutions Agents &rarr;</Link>
                 </div>
 
                 <div style={{ padding: 24, border: '1px solid var(--border)', borderRadius: 12 }}>
@@ -40,7 +40,7 @@ export default function ProsPage() {
                     <p style={{ color: '#666', marginBottom: 16 }}>
                         Rejoignez notre réseau de photographes certifiés et recevez des missions près de chez vous.
                     </p>
-                    <Link href="#" style={{ color: 'var(--primary)', fontWeight: 600 }}>Devenir Partenaire &rarr;</Link>
+                    <Link href="/contact" style={{ color: 'var(--primary)', fontWeight: 600 }}>Devenir Partenaire &rarr;</Link>
                 </div>
             </div>
 
@@ -48,10 +48,10 @@ export default function ProsPage() {
                 <div>
                     <h2 style={{ fontSize: 28, fontWeight: 'bold', marginBottom: 16 }}>Ressources Utiles</h2>
                     <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                        <li><Link href="#" style={{ color: 'var(--foreground)' }}>📄 Modèles de flyers et brochures</Link></li>
-                        <li><Link href="#" style={{ color: 'var(--foreground)' }}>📜 Scripts de vente pour agents</Link></li>
-                        <li><Link href="#" style={{ color: 'var(--foreground)' }}>📊 Business Plan Immobilier</Link></li>
-                        <li><Link href="#" style={{ color: 'var(--foreground)' }}>🎓 Centre de formation (Webinaires)</Link></li>
+                        <li><Link href="/pros/resources" style={{ color: 'var(--foreground)' }}>📄 Modèles de flyers et brochures</Link></li>
+                        <li><Link href="/pros/resources" style={{ color: 'var(--foreground)' }}>📜 Scripts de vente pour agents</Link></li>
+                        <li><Link href="/pros/resources/business-plan" style={{ color: 'var(--foreground)' }}>📊 Business Plan Immobilier</Link></li>
+                        <li><Link href="/guides" style={{ color: 'var(--foreground)' }}>🎓 Guides immobiliers</Link></li>
                     </ul>
                 </div>
                 <div style={{ textAlign: 'center' }}>

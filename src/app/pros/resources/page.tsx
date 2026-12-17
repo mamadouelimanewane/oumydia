@@ -21,7 +21,6 @@ export default function ProResourcesPage() {
                     <div style={{ padding: '24px' }}>
                         <h3 style={{ fontWeight: 'bold', marginBottom: '12px' }}>Scripts de Vente</h3>
                         <p style={{ color: '#666', marginBottom: '20px' }}>Ce qu'il faut dire pour convaincre les propriétaires et acheteurs hésitants.</p>
-                        <a href="#" className="btn btn-outline" style={{ display: 'block', textAlign: 'center' }}>Voir les scripts</a>
                     </div>
                 </div>
 
@@ -30,7 +29,6 @@ export default function ProResourcesPage() {
                     <div style={{ padding: '24px' }}>
                         <h3 style={{ fontWeight: 'bold', marginBottom: '12px' }}>Modèles de Flyers</h3>
                         <p style={{ color: '#666', marginBottom: '20px' }}>Designs professionnels prêts à imprimer pour vos journées portes ouvertes.</p>
-                        <a href="#" className="btn btn-outline" style={{ display: 'block', textAlign: 'center' }}>Accéder aux templates</a>
                     </div>
                 </div>
             </div>

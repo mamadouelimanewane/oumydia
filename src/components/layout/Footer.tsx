@@ -28,7 +28,7 @@ export default function Footer() {
                         <Link href="/search">Acheter une Maison</Link>
                         <Link href="/rent">Louer un Appartement</Link>
                         <Link href="/sell">Vendre mon Bien</Link>
-                        <Link href="/search">Terrains à Vendre</Link>
+                        <Link href="/terrain">Terrains à Vendre</Link>
                     </div>
 
                     <div className={styles.column}>
