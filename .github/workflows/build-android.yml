@@ -12,6 +12,10 @@ on:
         description: GitHub release tag for the signed APK to test
         type: string
         required: false
+      upgrade_from_tag:
+        description: Install this older signed release before testing the update
+        type: string
+        required: false
       verify_version:
         description: Build and test this version without publishing (vX.Y.Z)
         type: string
@@ -166,10 +170,16 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
         NOOR_RELEASE_TAG: ${{ inputs.release_tag }}
+        NOOR_UPGRADE_FROM_TAG: ${{ inputs.upgrade_from_tag }}
       run: |
         mkdir -p "$RUNNER_TEMP/noor-apk"
         gh release download --repo "$GITHUB_REPOSITORY" --pattern 'Noor-Immo-*.apk' --output "$RUNNER_TEMP/noor-apk/app-release.apk" -- "$NOOR_RELEASE_TAG"
         sha256sum "$RUNNER_TEMP/noor-apk/app-release.apk"
+        if [[ -n "$NOOR_UPGRADE_FROM_TAG" ]]; then
+          test "$NOOR_UPGRADE_FROM_TAG" != "$NOOR_RELEASE_TAG"
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern 'Noor-Immo-*.apk' --output "$RUNNER_TEMP/noor-apk/app-previous.apk" -- "$NOOR_UPGRADE_FROM_TAG"
+          sha256sum "$RUNNER_TEMP/noor-apk/app-previous.apk"
+        fi
     - name: Prepare Android emulator
       run: |
         echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -183,6 +193,9 @@ jobs:
         test -f "$ANDROID_AVD_HOME/noor-smoke.ini"
         npm install --prefix "$RUNNER_TEMP/noor-smoke" --no-save --no-package-lock playwright-core@1.66.1
     - name: Test four assistants in the Android WebView
+      env:
+        NOOR_RELEASE_TAG: ${{ inputs.release_tag }}
+        NOOR_UPGRADE_FROM_TAG: ${{ inputs.upgrade_from_tag }}
       run: |
         export PATH="$ANDROID_HOME/platform-tools:$PATH"
         adb version
@@ -190,7 +203,22 @@ jobs:
         timeout 240 bash -ec 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done' || { cat "$RUNNER_TEMP/noor-emulator.log"; exit 1; }
         adb shell input keyevent 82
         timeout 45 bash -c 'until adb shell ping -c 1 -W 1 noorsene.vercel.app 2>&1 | grep -q "^PING "; do sleep 2; done'
-        if [ -f "$RUNNER_TEMP/noor-apk/app-release.apk" ]; then
+        if [ -n "$NOOR_UPGRADE_FROM_TAG" ]; then
+          adb install "$RUNNER_TEMP/noor-apk/app-previous.apk"
+          adb shell am start -W -n sn.diwaan.app/.MainActivity
+          adb shell dumpsys package sn.diwaan.app > "$RUNNER_TEMP/noor-before.txt"
+          grep -E 'versionName=|versionCode=|firstInstallTime=' "$RUNNER_TEMP/noor-before.txt"
+          adb install -r "$RUNNER_TEMP/noor-apk/app-release.apk"
+          adb shell dumpsys package sn.diwaan.app > "$RUNNER_TEMP/noor-after.txt"
+          grep -E 'versionName=|versionCode=|firstInstallTime=' "$RUNNER_TEMP/noor-after.txt"
+          before_install=$(grep -m 1 'firstInstallTime=' "$RUNNER_TEMP/noor-before.txt")
+          after_install=$(grep -m 1 'firstInstallTime=' "$RUNNER_TEMP/noor-after.txt")
+          test "$before_install" = "$after_install"
+          before_code=$(sed -n 's/^[[:space:]]*versionCode=\([0-9]*\).*/\1/p' "$RUNNER_TEMP/noor-before.txt" | head -1)
+          after_code=$(sed -n 's/^[[:space:]]*versionCode=\([0-9]*\).*/\1/p' "$RUNNER_TEMP/noor-after.txt" | head -1)
+          test "$after_code" -gt "$before_code"
+          sed 's/^[[:space:]]*//' "$RUNNER_TEMP/noor-after.txt" | grep -Fx "versionName=${NOOR_RELEASE_TAG#v}"
+        elif [ -f "$RUNNER_TEMP/noor-apk/app-release.apk" ]; then
           adb install "$RUNNER_TEMP/noor-apk/app-release.apk"
         else
           adb install "$RUNNER_TEMP/noor-apk/app-debug.apk"
