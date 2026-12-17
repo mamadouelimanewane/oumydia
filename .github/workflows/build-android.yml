@@ -3,6 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [ master, main ]
+    tags: ['v*.*.*']
   pull_request:
     branches: [ master, main ]
   workflow_dispatch:
@@ -11,15 +12,43 @@ on:
         description: GitHub release tag for the signed APK to test
         type: string
         required: false
+      verify_version:
+        description: Build and test this version without publishing (vX.Y.Z)
+        type: string
+        required: false
+
+permissions:
+  contents: read
 
 jobs:
   build:
     if: inputs.release_tag == ''
     runs-on: ubuntu-latest
-    
+    outputs:
+      signed_release: ${{ steps.version.outputs.version != '' }}
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
+
+    - name: Validate release version
+      id: version
+      if: github.ref_type == 'tag' || inputs.verify_version != ''
+      env:
+        VERSION_TAG: ${{ inputs.verify_version || github.ref_name }}
+      shell: bash
+      run: |
+        if [[ ! "$VERSION_TAG" =~ ^v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]; then
+          echo "::error::Expected tag vX.Y.Z with each number between 0 and 999"
+          exit 1
+        fi
+        code=$(( BASH_REMATCH[1] * 1000000 + BASH_REMATCH[2] * 1000 + BASH_REMATCH[3] ))
+        if (( code <= 1000000 )); then
+          echo "::error::Release version must be newer than v1.0.0"
+          exit 1
+        fi
+        echo "version=${VERSION_TAG#v}" >> "$GITHUB_OUTPUT"
+        echo "code=$code" >> "$GITHUB_OUTPUT"
 
     - name: Setup Node.js
       uses: actions/setup-node@v4
@@ -49,10 +78,12 @@ jobs:
       run: chmod +x android/gradlew
 
     - name: Build Debug APK
+      if: steps.version.outputs.version == ''
       working-directory: android
       run: ./gradlew assembleDebug
 
     - name: Upload APK
+      if: steps.version.outputs.version == ''
       uses: actions/upload-artifact@v4
       with:
         name: noor-immo-debug
@@ -62,15 +93,56 @@ jobs:
 
     - name: Build Release APK (unsigned)
       working-directory: android
-      run: ./gradlew assembleRelease
+      env:
+        VERSION_NAME: ${{ steps.version.outputs.version }}
+        VERSION_CODE: ${{ steps.version.outputs.code }}
+      run: |
+        args=()
+        if [[ -n "$VERSION_NAME" ]]; then
+          args+=("-PnoorVersionName=$VERSION_NAME" "-PnoorVersionCode=$VERSION_CODE")
+        fi
+        ./gradlew assembleRelease "${args[@]}"
 
     - name: Upload Release APK
+      if: steps.version.outputs.version == ''
       uses: actions/upload-artifact@v4
       with:
         name: noor-immo-release
         path: android/app/build/outputs/apk/release/app-release-unsigned.apk
         if-no-files-found: error
         retention-days: 30
+
+    - name: Sign and verify release APK
+      if: steps.version.outputs.version != ''
+      env:
+        NOOR_KEYSTORE_BASE64: ${{ secrets.NOOR_ANDROID_KEYSTORE_BASE64 }}
+        NOOR_KEYSTORE_PASSWORD: ${{ secrets.NOOR_ANDROID_KEYSTORE_PASSWORD }}
+      shell: bash
+      run: |
+        test -n "$NOOR_KEYSTORE_BASE64"
+        test -n "$NOOR_KEYSTORE_PASSWORD"
+        umask 077
+        keystore=$(mktemp "$RUNNER_TEMP/noor-keystore.XXXXXX")
+        trap 'rm -f -- "$keystore"' EXIT
+        printf '%s' "$NOOR_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+        tools="$ANDROID_HOME/build-tools/36.0.0"
+        "$tools/zipalign" -f -P 16 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/noor-aligned.apk"
+        "$tools/apksigner" sign --ks "$keystore" --ks-type PKCS12 --ks-key-alias noor-immo-release \
+          --ks-pass env:NOOR_KEYSTORE_PASSWORD --key-pass env:NOOR_KEYSTORE_PASSWORD --v4-signing-enabled false \
+          --out "$RUNNER_TEMP/app-release.apk" "$RUNNER_TEMP/noor-aligned.apk"
+        "$tools/zipalign" -c -P 16 4 "$RUNNER_TEMP/app-release.apk"
+        "$tools/apksigner" verify --verbose --print-certs "$RUNNER_TEMP/app-release.apk" | tee "$RUNNER_TEMP/noor-signature.txt"
+        grep -Fx 'Signer #1 certificate SHA-256 digest: 988dca6ab15d7e7311a5b0c5dc00605ff27ad2e3a3889e2f9aaa2a95a36ea664' "$RUNNER_TEMP/noor-signature.txt"
+        sha256sum "$RUNNER_TEMP/app-release.apk"
+
+    - name: Upload signed APK for emulator testing
+      if: steps.version.outputs.version != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: noor-immo-signed
+        path: ${{ runner.temp }}/app-release.apk
+        if-no-files-found: error
+        retention-days: 7
 
   android-assistant-smoke:
     if: ${{ !cancelled() && github.event_name != 'pull_request' && (needs.build.result == 'success' || (needs.build.result == 'skipped' && inputs.release_tag != '')) }}
@@ -80,9 +152,14 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - uses: actions/download-artifact@v4
-      if: inputs.release_tag == ''
+      if: inputs.release_tag == '' && needs.build.outputs.signed_release != 'true'
       with:
         name: noor-immo-debug
+        path: ${{ runner.temp }}/noor-apk
+    - uses: actions/download-artifact@v4
+      if: needs.build.outputs.signed_release == 'true'
+      with:
+        name: noor-immo-signed
         path: ${{ runner.temp }}/noor-apk
     - name: Download signed APK from GitHub Releases
       if: inputs.release_tag != ''
@@ -123,3 +200,27 @@ jobs:
         timeout 60 bash -c 'until adb shell cat /proc/net/unix | grep -F "@$1"; do sleep 2; done' -- "$socket"
         adb forward tcp:9222 "localabstract:$socket"
         NODE_PATH="$RUNNER_TEMP/noor-smoke/node_modules" node .github/scripts/android-assistants.cjs || { adb logcat -d -s Capacitor Capacitor/Console chromium | tail -100; exit 1; }
+
+  publish-release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [build, android-assistant-smoke]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/download-artifact@v4
+      with:
+        name: noor-immo-signed
+        path: ${{ runner.temp }}/noor-apk
+    - name: Publish tested APK
+      env:
+        GH_TOKEN: ${{ github.token }}
+        VERSION_TAG: ${{ github.ref_name }}
+      run: |
+        apk="$RUNNER_TEMP/noor-apk/Noor-Immo-${VERSION_TAG#v}.apk"
+        mv "$RUNNER_TEMP/noor-apk/app-release.apk" "$apk"
+        url=$(gh release create "$VERSION_TAG" "$apk" --repo "$GITHUB_REPOSITORY" --verify-tag \
+          --title "Noor Immo ${VERSION_TAG#v}" \
+          --notes "APK Android signé. Les quatre assistants ont été testés dans cet APK sur un émulateur Android avant publication.")
+        printf '%s\n' "$url"
+        printf '[Télécharger l’APK signé](%s)\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$VERSION_TAG/${apk##*/}" >> "$GITHUB_STEP_SUMMARY"
