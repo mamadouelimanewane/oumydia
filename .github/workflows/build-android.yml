@@ -71,6 +71,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      ANDROID_AVD_HOME: ${{ runner.temp }}/noor-avd
     steps:
     - uses: actions/checkout@v4
     - uses: actions/download-artifact@v4
@@ -83,12 +85,16 @@ jobs:
         sudo udevadm control --reload-rules
         sudo udevadm trigger --name-match=kvm
         "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
-        echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --name noor-smoke --package "system-images;android-35;google_apis;x86_64"
+        mkdir -p "$ANDROID_AVD_HOME"
+        echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name noor-smoke --path "$ANDROID_AVD_HOME/noor-smoke.avd" --package "system-images;android-35;google_apis;x86_64"
+        test -f "$ANDROID_AVD_HOME/noor-smoke.ini"
         npm install --prefix "$RUNNER_TEMP/noor-smoke" --no-save --no-package-lock playwright-core@1.66.1
     - name: Test four assistants in the Android WebView
       run: |
+        export PATH="$ANDROID_HOME/platform-tools:$PATH"
+        adb version
         "$ANDROID_HOME/emulator/emulator" -avd noor-smoke -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > "$RUNNER_TEMP/noor-emulator.log" 2>&1 &
-        timeout 240 bash -c 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done' || { cat "$RUNNER_TEMP/noor-emulator.log"; exit 1; }
+        timeout 240 bash -ec 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done' || { cat "$RUNNER_TEMP/noor-emulator.log"; exit 1; }
         adb shell input keyevent 82
         adb install "$RUNNER_TEMP/noor-apk/app-debug.apk"
         adb shell am start -W -n sn.diwaan.app/.MainActivity
