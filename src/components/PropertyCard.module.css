@@ -14,4 +14,4 @@
 .address, .stats, .stats span { display: flex; align-items: center; gap: 4px; }
 .address { color: var(--text-secondary); font-size: .73rem; line-height: 1.22; }
 .address svg, .stats svg { flex: none; }
-.stats { flex-wrap: wrap; gap: 5px 9px; margin-top: 7px; font-weight: 650; font-size: .72rem; }
+.stats { flex-wrap: wrap; gap: 5px 9px; margin-top: 7px; font-weight: 650; font-size: .72rem; }.landTags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.landTags span{background:var(--muted);border-radius:999px;padding:3px 7px;font-size:.69rem}

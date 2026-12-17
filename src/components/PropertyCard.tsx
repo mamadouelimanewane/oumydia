@@ -30,6 +30,8 @@ interface PropertyData {
     surface?: number;
     type?: string;
     verified?: boolean;
+    featured?: boolean;
+    features?: string[];
 }
 
 export default function PropertyCard({ property }: { property: PropertyData }) {
@@ -39,6 +41,8 @@ export default function PropertyCard({ property }: { property: PropertyData }) {
     const title = property.title || (property.type && (typeLabels[property.type] || property.type)) || 'Bien immobilier';
     const location = [property.neighborhood || property.address, property.city].filter(Boolean).join(', ');
     const price = property.pricePerMonth ?? property.price;
+    const land = property.type === "LAND" || property.type === "Terrain";
+    const labels = land ? (property.features || []).filter(feature => /^(titre foncier|tf en cours|viabilis[ée]|non viabilis[ée]|bail|délibération)$/i.test(feature.trim())) : [];
     const stats = [
         { icon: Bed, label: 'chambres', value: property.bedrooms ?? property.beds },
         { icon: Bath, label: 'salles d’eau', value: property.bathrooms ?? property.baths },
@@ -50,7 +54,7 @@ export default function PropertyCard({ property }: { property: PropertyData }) {
             <Link href={'/homes/' + property.id} className={styles.link}>
                 <div className={styles.imageContainer}>
                     <img src={image} alt="" loading="lazy" className={styles.image} />
-                    {property.verified && <span className={styles.badge}><Check size={13} aria-hidden="true" /> Vérifié</span>}
+                    {property.verified ? <span className={styles.badge}><Check size={13} aria-hidden="true" /> Vérifié</span> : land && property.featured && <span className={styles.badge}>À la une</span>}
                 </div>
                 <div className={styles.content}>
                     {price != null && <p className={styles.price}>{price.toLocaleString('fr-FR')} FCFA
@@ -59,10 +63,11 @@ export default function PropertyCard({ property }: { property: PropertyData }) {
                     <p className={styles.title}>{title}</p>
                     {location && <p className={styles.address}><MapPin size={15} aria-hidden="true" />{location}</p>}
                     <div className={styles.stats}>
-                        {stats.map(({ icon: Icon, label, value, unit }) => value != null && <span key={label} aria-label={label + ' : ' + value + (unit || '')}>
+                        {stats.filter(stat => !land || stat.label === "surface").map(({ icon: Icon, label, value, unit }) => value != null && <span key={label} aria-label={label + ' : ' + value + (unit || '')}>
                             <Icon size={16} aria-hidden="true" />{value}{unit}
                         </span>)}
                     </div>
+                    {labels.length > 0 && <p className={styles.landTags}>{labels.map(label => <span key={label}>{label}</span>)}</p>}
                 </div>
             </Link>
             <button className={styles.favorite} type="button" aria-pressed={favorite}
