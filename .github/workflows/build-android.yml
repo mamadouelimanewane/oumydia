@@ -101,4 +101,4 @@ jobs:
         socket="webview_devtools_remote_$(adb shell pidof -s sn.diwaan.app | tr -d '\r')"
         timeout 60 bash -c 'until adb shell cat /proc/net/unix | grep -F "@$1"; do sleep 2; done' -- "$socket"
         adb forward tcp:9222 "localabstract:$socket"
-        NODE_PATH="$RUNNER_TEMP/noor-smoke/node_modules" node .github/scripts/android-assistants.cjs
+        NODE_PATH="$RUNNER_TEMP/noor-smoke/node_modules" node .github/scripts/android-assistants.cjs || { adb logcat -d -s Capacitor Capacitor/Console chromium | tail -100; exit 1; }

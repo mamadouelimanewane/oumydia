@@ -10,9 +10,11 @@ const assistants = [
 
 async function verifyAssistants() {
     const browser = await chromium.connectOverCDP('http://127.0.0.1:9222', { timeout: 30_000, noDefaults: true });
+    let page;
     try {
         const [context] = browser.contexts();
-        const page = context.pages()[0] ?? await context.waitForEvent('page', { timeout: 30_000 });
+        page = context.pages()[0] ?? await context.waitForEvent('page', { timeout: 30_000 });
+        await page.waitForURL('https://noorsene.vercel.app/', { waitUntil: 'domcontentloaded', timeout: 30_000 });
         const shortcuts = page.getByRole('navigation', { name: 'Parcours immobiliers' });
         await shortcuts.getByRole('link', { name: 'Assistant IA', exact: true }).click({ timeout: 45_000 });
         await page.waitForURL('https://noorsene.vercel.app/assistants');
@@ -38,6 +40,12 @@ async function verifyAssistants() {
             await reply.waitFor({ state: 'visible' });
             console.log(`${name} : réponse affichée dans la WebView (${message.length} caractères)`);
         }
+    } catch (error) {
+        if (page) {
+            const description = await page.locator('body').innerText({ timeout: 3000 }).catch(() => '');
+            console.error('WebView URL:', page.url(), '\nPage:', description.slice(0, 1000));
+        }
+        throw error;
     } finally {
         await browser.close();
     }
