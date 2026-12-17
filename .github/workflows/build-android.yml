@@ -71,8 +71,6 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      ANDROID_AVD_HOME: ${{ runner.temp }}/noor-avd
     steps:
     - uses: actions/checkout@v4
     - uses: actions/download-artifact@v4
@@ -85,6 +83,8 @@ jobs:
         sudo udevadm control --reload-rules
         sudo udevadm trigger --name-match=kvm
         "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+        export ANDROID_AVD_HOME="$RUNNER_TEMP/noor-avd"
+        echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
         mkdir -p "$ANDROID_AVD_HOME"
         echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name noor-smoke --path "$ANDROID_AVD_HOME/noor-smoke.avd" --package "system-images;android-35;google_apis;x86_64"
         test -f "$ANDROID_AVD_HOME/noor-smoke.ini"
