@@ -9,7 +9,7 @@ const assistants = [
 ];
 
 async function verifyAssistants() {
-    const browser = await chromium.connectOverCDP('http://127.0.0.1:9222', { timeout: 30_000 });
+    const browser = await chromium.connectOverCDP('http://127.0.0.1:9222', { timeout: 30_000, noDefaults: true });
     try {
         const [context] = browser.contexts();
         const page = context.pages()[0] ?? await context.waitForEvent('page', { timeout: 30_000 });
