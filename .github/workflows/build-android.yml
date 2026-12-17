@@ -109,9 +109,10 @@ jobs:
       run: |
         export PATH="$ANDROID_HOME/platform-tools:$PATH"
         adb version
-        "$ANDROID_HOME/emulator/emulator" -avd noor-smoke -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > "$RUNNER_TEMP/noor-emulator.log" 2>&1 &
+        "$ANDROID_HOME/emulator/emulator" -avd noor-smoke -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -dns-server 8.8.8.8,1.1.1.1 > "$RUNNER_TEMP/noor-emulator.log" 2>&1 &
         timeout 240 bash -ec 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done' || { cat "$RUNNER_TEMP/noor-emulator.log"; exit 1; }
         adb shell input keyevent 82
+        timeout 45 bash -c 'until adb shell ping -c 1 -W 1 noorsene.vercel.app 2>&1 | grep -q "^PING "; do sleep 2; done'
         if [ -f "$RUNNER_TEMP/noor-apk/app-release.apk" ]; then
           adb install "$RUNNER_TEMP/noor-apk/app-release.apk"
         else
