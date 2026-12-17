@@ -122,8 +122,8 @@
         background-position: center, center, 72% 52%;
         padding: 18px 0 42px;
     }
-    .banner h1 {
-        max-width: 14ch;
+    .banner .headline {
+        max-width: min(14ch, 59%);
         font-size: clamp(1.45rem, 6.4vw, 2.1rem);
         line-height: 1.08;
     }

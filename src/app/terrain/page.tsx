@@ -277,7 +277,7 @@ export default function TerrainPage() {
                     <span className={hero.eyebrow}>
                         <Layers size={15} /> Terrains au Sénégal
                     </span>
-                    <h1>
+                    <h1 className={hero.headline}>
                         Trouvez le terrain idéal pour <span className={hero.accent}>votre projet</span>.
                     </h1>
                     <ul className={hero.trust}>
