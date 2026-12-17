@@ -49,7 +49,7 @@ jobs:
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
-        name: diwaan-immo-debug
+        name: noor-immo-debug
         path: android/app/build/outputs/apk/debug/app-debug.apk
         if-no-files-found: error
         retention-days: 30
@@ -61,7 +61,38 @@ jobs:
     - name: Upload Release APK
       uses: actions/upload-artifact@v4
       with:
-        name: diwaan-immo-release
+        name: noor-immo-release
         path: android/app/build/outputs/apk/release/app-release-unsigned.apk
         if-no-files-found: error
         retention-days: 30
+
+  android-assistant-smoke:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/download-artifact@v4
+      with:
+        name: noor-immo-debug
+        path: ${{ runner.temp }}/noor-apk
+    - name: Prepare Android emulator
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+        sdkmanager "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+        echo no | avdmanager create avd --name noor-smoke --package "system-images;android-35;google_apis;x86_64"
+        npm install --prefix "$RUNNER_TEMP/noor-smoke" --no-save --no-package-lock playwright-core@1.66.1
+    - name: Test four assistants in the Android WebView
+      run: |
+        "$ANDROID_HOME/emulator/emulator" -avd noor-smoke -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > "$RUNNER_TEMP/noor-emulator.log" 2>&1 &
+        timeout 240 bash -c 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done' || { cat "$RUNNER_TEMP/noor-emulator.log"; exit 1; }
+        adb shell input keyevent 82
+        adb install "$RUNNER_TEMP/noor-apk/app-debug.apk"
+        adb shell am start -W -n sn.diwaan.app/.MainActivity
+        socket="webview_devtools_remote_$(adb shell pidof -s sn.diwaan.app | tr -d '\r')"
+        timeout 60 bash -c 'until adb shell cat /proc/net/unix | grep -F "@$1"; do sleep 2; done' -- "$socket"
+        adb forward tcp:9222 "localabstract:$socket"
+        NODE_PATH="$RUNNER_TEMP/noor-smoke/node_modules" node .github/scripts/android-assistants.cjs
