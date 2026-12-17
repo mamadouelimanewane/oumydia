@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   webDir: 'out',
   server: {
     // Pour utiliser l'app web déployée sur Vercel
-    url: 'https://diwaan-immo-android.vercel.app',
+    url: 'https://noorsene.vercel.app',
     cleartext: true
   },
   android: {
