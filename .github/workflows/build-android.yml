@@ -82,8 +82,8 @@ jobs:
         echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
         sudo udevadm control --reload-rules
         sudo udevadm trigger --name-match=kvm
-        sdkmanager "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
-        echo no | avdmanager create avd --name noor-smoke --package "system-images;android-35;google_apis;x86_64"
+        "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+        echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --name noor-smoke --package "system-images;android-35;google_apis;x86_64"
         npm install --prefix "$RUNNER_TEMP/noor-smoke" --no-save --no-package-lock playwright-core@1.66.1
     - name: Test four assistants in the Android WebView
       run: |
