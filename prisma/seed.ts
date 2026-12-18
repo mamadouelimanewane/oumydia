@@ -93,6 +93,23 @@ async function main() {
         phone: '+221 77 540 22 10',
     });
 
+    const extraAdminEmail = process.env.EXTRA_ADMIN_EMAIL?.trim();
+    const extraAdminPassword = process.env.EXTRA_ADMIN_PASSWORD;
+    if (extraAdminEmail && extraAdminPassword && extraAdminPassword.length >= 6) {
+        const extraAdminHash = await bcrypt.hash(extraAdminPassword, 10);
+        await prisma.user.upsert({
+            where: { email: extraAdminEmail },
+            update: { password: extraAdminHash, role: 'ADMIN' },
+            create: {
+                email: extraAdminEmail,
+                name: 'Admin NOUR IMMO',
+                password: extraAdminHash,
+                role: 'ADMIN',
+                phone: '+221 77 000 00 00',
+            },
+        });
+    }
+
     // 2. Catalogue public des propriétés (si vide uniquement)
     const existingPropCount = await prisma.property.count();
     if (existingPropCount === 0) {
