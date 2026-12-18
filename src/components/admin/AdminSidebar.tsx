@@ -52,11 +52,11 @@ export default function AdminSidebar() {
                     {/* Partenariat - NOUVEAU */}
                     <div style={{ padding: '8px 24px', fontSize: '11px', opacity: 0.5, fontWeight: 'bold', marginTop: '16px' }}>PARTENARIAT 🆕</div>
                     <NavItem href="/admin/partnership/developers" icon="🏗️" label="Promoteurs" />
-                    <NavItem href="/admin/partnership/agencies" icon="🏢" label="Agences" />
-                    <NavItem href="/admin/partnership/partnerships" icon="📄" label="Contrats" />
-                    <NavItem href="/admin/partnership/projects" icon="🏗️" label="Projets" />
-                    <NavItem href="/admin/partnership/plots" icon="📦" label="Parcelles" />
-                    <NavItem href="/admin/partnership/reservations" icon="📋" label="Réservations" />
+                    <NavItem href="/agency/dashboard" icon="🏢" label="Agences" />
+                    <NavItem href="/admin/legal" icon="📄" label="Contrats" />
+                    <NavItem href="/promoteur/projets" icon="🏗️" label="Projets" />
+                    <NavItem href="/promoteur/biens" icon="📦" label="Parcelles" />
+                    <NavItem href="/promoteur/reservations" icon="📋" label="Réservations" />
                     <NavItem href="/admin/workflows/projet-senegal" icon="📑" label="Roadmap Promoteur" />
 
                     {/* Système */}

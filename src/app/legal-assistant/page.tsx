@@ -90,7 +90,7 @@ export default function LegalAssistantPage() {
                             </h3>
                             <ul style={{ listStyle: 'none', padding: 0 }}>
                                 <li style={{ marginBottom: '12px' }}>
-                                    <Link href="/documents/loi-64-46.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
+                                    <Link href="/guides/foncier" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
                                         <Book size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Loi n° 64-46 du 17 juin 1964</div>
@@ -99,7 +99,7 @@ export default function LegalAssistantPage() {
                                     </Link>
                                 </li>
                                 <li style={{ marginBottom: '12px' }}>
-                                    <Link href="/documents/loi-2011-07.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
+                                    <Link href="/guides/foncier" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
                                         <Book size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Loi n° 2011-07 du 30 mars 2011</div>
@@ -108,7 +108,7 @@ export default function LegalAssistantPage() {
                                     </Link>
                                 </li>
                                 <li style={{ marginBottom: '12px' }}>
-                                    <Link href="/documents/code-urbanisme-2023.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
+                                    <Link href="/guides/permis-construire-senegal" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
                                         <Book size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Code de l'Urbanisme (2023)</div>
@@ -117,7 +117,7 @@ export default function LegalAssistantPage() {
                                     </Link>
                                 </li>
                                 <li style={{ marginBottom: '12px' }}>
-                                    <Link href="/documents/decret-1932.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
+                                    <Link href="/guides/juridique" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
                                         <Book size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Décret du 26 juillet 1932</div>
@@ -126,7 +126,7 @@ export default function LegalAssistantPage() {
                                     </Link>
                                 </li>
                                 <li style={{ marginBottom: '12px' }}>
-                                    <Link href="/documents/code-domaine-etat.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
+                                    <Link href="/guides/foncier" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
                                         <Book size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Code du Domaine de l'État</div>
@@ -144,7 +144,7 @@ export default function LegalAssistantPage() {
                             </h3>
                             <ul style={{ listStyle: 'none', padding: 0 }}>
                                 <li style={{ marginBottom: '12px' }}>
-                                    <Link href="/documents/decret-2009-1450.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
+                                    <Link href="/guides/permis-construire-senegal" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
                                         <FileText size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Décret n° 2009-1450</div>
@@ -153,7 +153,7 @@ export default function LegalAssistantPage() {
                                     </Link>
                                 </li>
                                 <li style={{ marginBottom: '12px' }}>
-                                    <Link href="/documents/decret-72-1288.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
+                                    <Link href="/guides/foncier" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
                                         <FileText size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Décret n° 72-1288</div>
@@ -162,7 +162,7 @@ export default function LegalAssistantPage() {
                                     </Link>
                                 </li>
                                 <li style={{ marginBottom: '12px' }}>
-                                    <Link href="/documents/bareme-transactions.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
+                                    <Link href="/guides/acheteur" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
                                         <FileText size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Barème des Transactions</div>
@@ -171,7 +171,7 @@ export default function LegalAssistantPage() {
                                     </Link>
                                 </li>
                                 <li style={{ marginBottom: '12px' }}>
-                                    <Link href="/documents/arrete-valeurs-venales.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
+                                    <Link href="/market-trends" style={{ display: 'flex', gap: '10px', textDecoration: 'none', color: 'inherit', alignItems: 'start' }}>
                                         <FileText size={18} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
                                         <div>
                                             <div style={{ fontWeight: '600', fontSize: '14px' }}>Arrêté Valeurs Vénales</div>

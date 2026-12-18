@@ -118,27 +118,28 @@ export default function AdminDashboard() {
                     </div>
                     <div style={{ height: '300px', position: 'relative' }}>
                         {/* Simple SVG Chart */}
-                        <svg width="100%" height="100%" style={{ display: 'block' }}>
+                        <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ display: 'block', overflow: 'visible' }}>
                             {/* Grid */}
                             {[0, 1, 2, 3, 4].map(i => (
-                                <line key={i} x1="0" y1={`${i * 25}%`} x2="100%" y2={`${i * 25}%`} stroke="#E5E7EB" strokeWidth="1" />
+                                <line key={i} x1="0" y1={i * 25} x2="100" y2={i * 25} stroke="#E5E7EB" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
                             ))}
                             {/* Line */}
                             <polyline
                                 fill="none"
                                 stroke="#006AFF"
                                 strokeWidth="3"
+                                vectorEffect="non-scaling-stroke"
                                 points={chartData.map((val, idx) => {
                                     const x = (idx / (chartData.length - 1)) * 100;
                                     const y = 100 - ((val / maxValue) * 80) - 10;
-                                    return `${x}%,${y}%`;
+                                    return `${x.toFixed(2)},${y.toFixed(2)}`;
                                 }).join(' ')}
                             />
                             {/* Points */}
                             {chartData.map((val, idx) => {
                                 const x = (idx / (chartData.length - 1)) * 100;
                                 const y = 100 - ((val / maxValue) * 80) - 10;
-                                return <circle key={idx} cx={`${x}%`} cy={`${y}%`} r="4" fill="#006AFF" />;
+                                return <circle key={idx} cx={x} cy={y} r="1.4" fill="#006AFF" />;
                             })}
                         </svg>
                         {/* Labels */}

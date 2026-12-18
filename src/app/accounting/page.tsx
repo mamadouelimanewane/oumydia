@@ -330,7 +330,7 @@ export default function AccountingPage() {
                             <tbody>
                                 {journalEntries.map(entry => (
                                     <tr key={entry.id} style={{ borderBottom: '1px solid #f5f5f5' }}>
-                                        <td style={{ padding: '16px', color: '#666' }}>{new Date(entry.date).toLocaleDateString('fr-FR')}</td>
+                                        <td style={{ padding: '16px', color: '#666' }}>{entry.date.split('-').reverse().join('/')}</td>
                                         <td style={{ padding: '16px', fontWeight: '500' }}>{entry.libelle}</td>
                                         <td style={{ padding: '16px' }}>
                                             <div style={{ fontSize: '12px', color: '#666' }}>{entry.debit}</div>
@@ -341,7 +341,7 @@ export default function AccountingPage() {
                                             <div style={{ fontSize: '14px', fontWeight: '500' }}>{entry.creditLib}</div>
                                         </td>
                                         <td style={{ padding: '16px', textAlign: 'right', fontFamily: 'monospace', fontWeight: 'bold', color: 'var(--text-primary)' }}>
-                                            {parseInt(entry.montant).toLocaleString()} FCFA
+                                            {parseInt(entry.montant, 10).toLocaleString('fr-FR')} FCFA
                                         </td>
                                         <td style={{ padding: '16px', textAlign: 'center', fontFamily: 'monospace', fontSize: '12px', color: '#666' }}>{entry.piece}</td>
                                     </tr>
@@ -376,13 +376,13 @@ export default function AccountingPage() {
                                         <td style={{ padding: '12px', fontFamily: 'monospace', fontWeight: 'bold' }}>{compte}</td>
                                         <td style={{ padding: '12px' }}>{data.libelle}</td>
                                         <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'monospace' }}>
-                                            {data.debit > 0 ? data.debit.toLocaleString() : '-'}
+                                            {data.debit > 0 ? data.debit.toLocaleString('fr-FR') : '-'}
                                         </td>
                                         <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'monospace' }}>
-                                            {data.credit > 0 ? data.credit.toLocaleString() : '-'}
+                                            {data.credit > 0 ? data.credit.toLocaleString('fr-FR') : '-'}
                                         </td>
                                         <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'monospace', fontWeight: 'bold', color: solde >= 0 ? '#05CD99' : '#E31A1A' }}>
-                                            {Math.abs(solde).toLocaleString()} {solde >= 0 ? 'D' : 'C'}
+                                            {Math.abs(solde).toLocaleString('fr-FR')} {solde >= 0 ? 'D' : 'C'}
                                         </td>
                                     </tr>
                                 );
