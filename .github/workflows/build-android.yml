@@ -16,6 +16,10 @@ on:
         description: Install this older signed release before testing the update
         type: string
         required: false
+      full_app_check:
+        description: Also test public navigation and main user journeys
+        type: boolean
+        default: false
       verify_version:
         description: Build and test this version without publishing (vX.Y.Z)
         type: string
@@ -221,6 +225,7 @@ jobs:
       env:
         NOOR_RELEASE_TAG: ${{ needs.build.outputs.version_tag || inputs.release_tag }}
         NOOR_UPGRADE_FROM_TAG: ${{ steps.previous.outputs.tag }}
+        NOOR_FULL_APP_CHECK: ${{ inputs.full_app_check }}
       run: |
         export PATH="$ANDROID_HOME/platform-tools:$PATH"
         adb version
@@ -252,7 +257,16 @@ jobs:
         socket="webview_devtools_remote_$(adb shell pidof -s sn.diwaan.app | tr -d '\r')"
         timeout 60 bash -c 'until adb shell cat /proc/net/unix | grep -F "@$1"; do sleep 2; done' -- "$socket"
         adb forward tcp:9222 "localabstract:$socket"
-        NODE_PATH="$RUNNER_TEMP/noor-smoke/node_modules" node .github/scripts/android-assistants.cjs || { adb logcat -d -s Capacitor Capacitor/Console chromium | tail -100; exit 1; }
+        export NODE_PATH="$RUNNER_TEMP/noor-smoke/node_modules"
+        status=0
+        node .github/scripts/android-assistants.cjs || status=1
+        if [ "$NOOR_FULL_APP_CHECK" = "true" ]; then
+          node .github/scripts/android-public-journeys.cjs || status=1
+        fi
+        if [ "$status" -ne 0 ]; then
+          adb logcat -d -s Capacitor Capacitor/Console chromium | tail -100
+          exit "$status"
+        fi
 
   publish-release:
     if: github.event_name == 'push' && github.ref_type == 'tag'
