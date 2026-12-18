@@ -67,9 +67,9 @@ export default function VirtualTour() {
                         onMouseDown={() => setIsAutoRotating(false)}
                         onTouchStart={() => setIsAutoRotating(false)}
                     >
-                        {/* Replicated image for infinite scroll effect - using placeholder if local file is missing */}
-                        <img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="360 View" className={styles.panorama} />
-                        <img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="360 View" className={styles.panorama} />
+                        {/* Replicated image for infinite scroll effect */}
+                        <img src="/images/guide-achat-villa.jpg" alt="360 View" className={styles.panorama} />
+                        <img src="/images/guide-achat-villa.jpg" alt="360 View" className={styles.panorama} />
                     </div>
 
                     <div className={styles.overlay}>

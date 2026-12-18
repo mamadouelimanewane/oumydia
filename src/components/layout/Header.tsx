@@ -22,6 +22,7 @@ export default function Header() {
                 <nav className={styles.quick} aria-label="Navigation principale">
                     <Link href="/search">{t.buy}</Link>
                     <Link href="/search?filter=rent">{t.rent}</Link>
+                    <Link href="/programmes">Programmes</Link>
                     <Link href="/diaspora">Diaspora</Link>
                     <Link href="/promoteur">Espace Promoteur</Link>
                 </nav>
@@ -42,7 +43,7 @@ export default function Header() {
                                     <div className={styles.dropdownMenu}>
                                         <Link href="/search" className={styles.dropdownItem}>Maisons à vendre</Link>
                                         <Link href="/terrain" className={styles.dropdownItem}>Terrains à vendre</Link>
-                                        <Link href="/search?filter=new" className={styles.dropdownItem}>Programmes neufs</Link>
+                                        <Link href="/programmes" className={styles.dropdownItem}>Programmes neufs &amp; Plan des lots</Link>
                                         <Link href="/search?filter=coming_soon" className={styles.dropdownItem}>Bientôt disponible</Link>
                                         <Link href="/search?filter=open" className={styles.dropdownItem}>Portes ouvertes</Link>
                                         <div className={styles.separator} />

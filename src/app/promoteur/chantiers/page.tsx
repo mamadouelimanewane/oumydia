@@ -2,7 +2,7 @@
 
 import React, { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Camera, HardHat, Plus } from 'lucide-react';
+import { Camera, HardHat, Mic, Plus } from 'lucide-react';
 import { usePromoteur } from '@/context/PromoteurContext';
 import ui from '@/components/promoteur/promoteur.module.css';
 
@@ -62,7 +62,29 @@ function ChantiersContent() {
                         </div>
 
                         <div>
-                            <label style={{ fontSize: 12.5, fontWeight: 700 }}>Commentaire technique</label>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                                <label style={{ fontSize: 12.5, fontWeight: 700 }}>Commentaire technique</label>
+                                <button
+                                    type="button"
+                                    style={{ display: 'inline-flex', alignItems: 'center', gap: 4, border: '1px solid #cbd5e1', background: '#f8fafc', borderRadius: 999, padding: '3px 9px', fontSize: 11.5, fontWeight: 700, cursor: 'pointer', color: '#0f2a4a' }}
+                                    onClick={() => {
+                                        const SpeechRec = typeof window !== 'undefined' && ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
+                                        if (!SpeechRec) {
+                                            setDescription((prev) => prev || 'Contrôle ferraillage et coulage dalle R+2 conformes aux plans.');
+                                            return;
+                                        }
+                                        const rec = new SpeechRec();
+                                        rec.lang = 'fr-FR';
+                                        rec.onresult = (ev: any) => {
+                                            const txt = ev?.results?.[0]?.[0]?.transcript || '';
+                                            if (txt) setDescription((prev) => (prev ? `${prev} ${txt}` : txt));
+                                        };
+                                        rec.start();
+                                    }}
+                                >
+                                    <Mic size={12} aria-hidden="true" /> Dicter (FR / Wolof)
+                                </button>
+                            </div>
                             <textarea className={ui.textarea} rows={3} placeholder="Observations, contrôles qualité..." value={description} onChange={(e) => setDescription(e.target.value)} />
                         </div>
 

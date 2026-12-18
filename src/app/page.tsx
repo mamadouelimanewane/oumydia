@@ -9,7 +9,7 @@ const paths = [
     { label: 'Acheter', href: '/search', icon: Home },
     { label: 'Louer', href: '/search?filter=rent', icon: Key },
     { label: 'Investir', href: '/diaspora', icon: Coins },
-    { label: 'Construire', href: '/pros/builders', icon: Construction },
+    { label: 'Programmes', href: '/programmes', icon: Construction },
     { label: 'Terrain', href: '/terrain', icon: Trees },
     { label: 'Guides', href: '/guides', icon: BookOpen },
     { label: 'Assistant IA', href: '/assistants', icon: Bot },

@@ -6,6 +6,7 @@ import Brand from '@/components/layout/Brand';
 import Gallery from '@/components/Gallery';
 import ContactForm from '@/components/ContactForm';
 import PropertyActions from './PropertyActions';
+import PropertyIntelligencePanel from '@/components/noor/PropertyIntelligencePanel';
 import { properties, rentalProperties } from '@/lib/data';
 import { prisma } from '@/lib/prisma';
 import styles from './page.module.css';
@@ -96,6 +97,21 @@ export default async function PropertyPage({ params }: { params: { id: string } 
                         </section>
                     </div>
                 </article>
+                <PropertyIntelligencePanel
+                    property={{
+                        id: property.id,
+                        title: property.title,
+                        price: property.price,
+                        surface: property.surface,
+                        city: property.city,
+                        address: property.address,
+                        neighborhood: (property as any).neighborhood || null,
+                        type: (property as any).type || null,
+                        transactionType: property.transactionType,
+                        verified: property.verified,
+                        features: property.features,
+                    }}
+                />
                 <details className={styles.panel}>
                     <summary>Visite virtuelle 3D</summary><VirtualTour />
                 </details>

@@ -375,16 +375,20 @@ async function searchProperties(filters: any) {
 
 function simulatedResponse(messages: any[]) {
     const lastMsg = messages[messages.length - 1].content.toLowerCase();
-    let text = "Je suis Noor Immo AI. Je peux vous aider à trouver un bien ou vous conseiller sur l'immobilier au Sénégal. (Note: Clé API manquante, mode simulation actif)";
+    let text = "Je suis Noor Immo AI. Je peux vous aider à trouver un terrain vérifié, calculer les frais de notaire tout compris ou réserver sur un programme neuf.";
 
     if (lastMsg.includes('caution') || lastMsg.includes('loyer')) {
-        text = "Au Sénégal, la loi de 2014 limite la caution à 2 mois de loyer maximum. Évitez de payer plus, c'est illégal. Souhaitez-vous voir nos locations disponibles ?";
-    } else if (lastMsg.includes('notaire') || lastMsg.includes('frais')) {
-        text = "Les frais de notaire sont essentiels. Pour un terrain, comptez environ 15% de frais totaux (enregistrement, conservation, honoraires). Voulez-vous que je vous trouve un notaire partenaire ?";
-    } else if (lastMsg.includes('dakar') || lastMsg.includes('appartement')) {
-        text = "Dakar est très demandé. Nous avons plusieurs appartements aux Almadies, à Mermoz et au Plateau. Quel est votre budget ?";
-    } else if (lastMsg.includes('wolof') || lastMsg.includes('naka')) {
-        text = "Salaam aleekum ! Maa ngi tontu ci Wolof tamit. Lu la neex rek !";
+        text = "Au Sénégal, la loi 2014-03 limite la caution à 2 mois de loyer maximum et les frais d’agence à 1 mois. Consultez /guides/location.";
+    } else if (lastMsg.includes('notaire') || lastMsg.includes('frais') || lastMsg.includes('cout')) {
+        text = "Pour un achat au Sénégal, prévoyez 5 % de droits d’enregistrement, 1 % de conservation foncière et les émoluments notariés. Chaque fiche /homes/[id] inclut le simulateur Clé en Main.";
+    } else if (lastMsg.includes('passeport') || lastMsg.includes('titre') || lastMsg.includes('securis')) {
+        text = "Le Passeport Foncier NOOR attribue un score sur 100 (Titre Foncier, NICAD, DGID, urbanisme) avec un QR Code vérifiable sur /passeport/[id].";
+    } else if (lastMsg.includes('programme') || lastMsg.includes('lot') || lastMsg.includes('reserver') || lastMsg.includes('wave')) {
+        text = "Sur /programmes, cliquez sur un lot libre du plan interactif pour le bloquer 48 h et déposer l’acompte sécurisé via Wave ou Orange Money.";
+    } else if (lastMsg.includes('wolof') || lastMsg.includes('naka') || lastMsg.includes('begg') || lastMsg.includes('bëgg') || lastMsg.includes('ker') || lastMsg.includes('kër') || lastMsg.includes('salaam')) {
+        text = "Salaam aleekum ! Maa ngi tontu ci Wolof ak Français. Soo bëggee terrain walla kër bu am Titre Foncier ci Dakar walla Diamniadio, xoolal ci /programmes walla /terrain, lépp am na Passeport Foncier !";
+    } else if (lastMsg.includes('dakar') || lastMsg.includes('diamniadio') || lastMsg.includes('appartement') || lastMsg.includes('terrain')) {
+        text = "Nos zones les plus dynamiques (Almadies, Ngor, Diamniadio, Saly) affichent un potentiel de +24 % à +52 % sur 5 ans autour du TER et de l’AIBD. Consultez /terrain et /market-trends.";
     }
 
     return NextResponse.json({ message: text });

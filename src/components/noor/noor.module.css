@@ -1,0 +1,275 @@
+.cardStack {
+    display: grid;
+    gap: 18px;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: clamp(16px, 3vw, 24px);
+    box-shadow: 0 8px 24px rgba(7, 30, 56, 0.06);
+}
+
+.panelHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.panelTitle {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: clamp(1.05rem, 3.2vw, 1.25rem);
+    font-weight: 800;
+    color: #0f2a4a;
+}
+
+.scoreBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    background: #fef3c7;
+    color: #854d0e;
+    border: 1px solid #f4c44e;
+}
+
+.scoreBadgeGood {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+/* Passport Layout */
+.passportGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+
+@media (min-width: 680px) {
+    .passportGrid {
+        grid-template-columns: minmax(0, 1fr) 156px;
+    }
+}
+
+.pillars {
+    display: grid;
+    gap: 10px;
+}
+
+.pillarRow {
+    display: grid;
+    gap: 4px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.pillarTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #0f2a4a;
+}
+
+.pillarBar {
+    height: 6px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.pillarFill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0f2a4a, #e9b842);
+}
+
+.pillarDetail {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #475569;
+}
+
+.qrBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 16px;
+    background: #f8fafc;
+    border: 1.5px dashed #cbd5e1;
+    text-align: center;
+}
+
+.qrCode {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0f2a4a;
+}
+
+.linkBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #0f2a4a;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.linkBtnGold {
+    background: #f4c44e;
+    color: #071e38;
+}
+
+/* Deal Detector */
+.dealGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.statTile {
+    padding: 12px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.statLabel {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.statValue {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0f2a4a;
+}
+
+.infraList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+}
+
+.infraChip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eef4fb;
+    color: #0f2a4a;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* All-in Calculator & Co-Investment */
+.calcGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+@media (min-width: 720px) {
+    .calcGrid {
+        grid-template-columns: 1.15fr 0.85fr;
+    }
+}
+
+.feeRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.86rem;
+    color: #334155;
+}
+
+.feeTotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0f2a4a;
+}
+
+.controlBox {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    display: grid;
+    gap: 11px;
+}
+
+.label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.select,
+.input {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.86rem;
+}
+
+.toggleRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chipBtn {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.chipBtn[aria-pressed='true'] {
+    background: #0f2a4a;
+    border-color: #0f2a4a;
+    color: #ffffff;
+}

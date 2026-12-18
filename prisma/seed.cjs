@@ -291,7 +291,7 @@ async function main() {
                 postalCode: '11000',
                 latitude: 14.71,
                 longitude: -17.47,
-                images: ['https://images.unsplash.com/photo-1502005229766-93976a171f2d?auto=format&fit=crop&w=800&q=80'],
+                images: ['/images/hero-dakar.png'],
                 features: ['Domotique', 'Ascenseur', 'Salle de Sport'],
                 featured: true,
                 verified: true,
@@ -361,7 +361,7 @@ async function main() {
                 postalCode: '12000',
                 latitude: 14.735,
                 longitude: -17.5,
-                images: ['https://images.unsplash.com/photo-1600596542815-e325098d8521?auto=format&fit=crop&w=800&q=80'],
+                images: ['/images/guide-achat-villa.jpg'],
                 features: ['Piscine', 'Jardin', 'Calme'],
                 featured: true,
                 verified: true,
@@ -831,6 +831,21 @@ async function main() {
         });
 
         console.log('Espace Promoteur NOUR IMMO peuplé avec succès.');
+    }
+
+    // Réparation idempotente des anciennes URLs Unsplash dépréciées en base
+    const brokenReplacements = [
+        ['https://images.unsplash.com/photo-1502005229766-93976a171f2d?auto=format&fit=crop&w=800&q=80', '/images/hero-dakar.png'],
+        ['https://images.unsplash.com/photo-1600596542815-e325098d8521?auto=format&fit=crop&w=800&q=80', '/images/guide-achat-villa.jpg'],
+    ];
+    for (const [brokenUrl, fixedUrl] of brokenReplacements) {
+        const outdated = await prisma.property.findMany({ where: { images: { has: brokenUrl } }, select: { id: true, images: true } });
+        for (const row of outdated) {
+            await prisma.property.update({
+                where: { id: row.id },
+                data: { images: row.images.map((u) => (u === brokenUrl ? fixedUrl : u)) },
+            });
+        }
     }
 
     const summary = {

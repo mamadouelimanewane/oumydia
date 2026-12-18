@@ -24,7 +24,12 @@ export default function DiasporaPage() {
             <ol><li>Définissez le budget et la zone recherchée.</li><li>Sélectionnez un bien et organisez une visite.</li><li>Faites vérifier les documents et convenez des modalités de paiement.</li><li>Préparez la signature et le suivi éventuel des travaux.</li></ol>
             <section id="opportunites" style={{scrollMarginTop:90}}>
                 <h2>Nos opportunités d’investissement</h2>
-                <div className={ui.actions}><Link className="btn btn-primary" href="/search">Voir les biens</Link><Link className="btn btn-outline" href="/terrain">Explorer les terrains</Link><Link className="btn btn-outline" href="/contact">Parler de mon projet</Link></div>
+                <div className={ui.actions}>
+                    <Link className="btn btn-primary" href="/programmes">Programmes &amp; Plan des lots live</Link>
+                    <Link className="btn btn-outline" href="/terrain">Explorer les terrains</Link>
+                    <Link className="btn btn-outline" href="/market-trends">Détecteur prix m² &amp; Plus-value</Link>
+                    <Link className="btn btn-outline" href="/dashboard">Suivi Séquestre &amp; Chantier</Link>
+                </div>
             </section>
         </div>
     </>;
